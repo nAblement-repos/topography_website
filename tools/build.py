@@ -205,10 +205,6 @@ def topo(kind, cls="", parallax=None):
 
 FOOTER = f'''<footer class="site-footer">
   {topo("band", "site-footer__topo")}
-  <div class="wrap site-footer__lead">
-    <p class="site-footer__statement">Environmental compliance solutions for the maritime industry, from ballast water to biofouling.</p>
-    <a class="btn btn--line" href="contact.html">Start a conversation {ARROW}</a>
-  </div>
   <div class="wrap site-footer__top">
     <div class="site-footer__brand">
       <img src="assets/logo/Topography-Logo-White-Knockout.svg" alt="Topography Consulting LLC" width="152" height="132" loading="lazy">
@@ -243,17 +239,12 @@ FOOTER = f'''<footer class="site-footer">
 '''
 
 
-def cta(tone="forest", title="Let&rsquo;s discuss your <em>compliance</em> needs.",
-        text="Tell us about your vessels, your technology or the regulation in front of you. Every engagement starts with a conversation."):
+def cta(tone="forest", title="Let&rsquo;s discuss your <em>compliance</em> needs."):
     return f'''<section class="cta cta--{tone} on-dark">
   {topo("peak", "cta__topo", parallax="0.12")}
   <div class="wrap cta__grid">
-    <div class="cta__main">
-      {label("", "Contact", "reveal")}
-      <h2 class="cta__title reveal">{title}</h2>
-    </div>
+    <h2 class="cta__title reveal">{title}</h2>
     <div class="cta__side">
-      <p class="reveal">{text}</p>
       <dl class="cta__direct reveal">
         <div><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
         <div><dt>Phone</dt><dd><a href="tel:{PHONE_HREF}">{PHONE_DISPLAY}</a></dd></div>
@@ -292,17 +283,13 @@ def jsonld():
 # =====================================================================
 EXPERTISE = [
     ("ballast-water", "Ballast Water Management", "port-ship", "62% 50%",
-     "Guidance on the IMO Ballast Water Management Convention, US Coast Guard regulations and the EPA Vessel General Permit, from management plans and contingency planning to day-to-day compliance.",
-     "Ballast water services"),
+     "IMO Convention, US Coast Guard and EPA requirements, from management plans to day-to-day compliance."),
     ("biofouling", "Biofouling Management", "reef-wall", "40% 50%",
-     "Hull biofouling is the other main pathway for aquatic invasive species. We help clients prepare as international requirements take shape, with direct involvement in developing them.",
-     "Biofouling services"),
+     "Preparing for international hull biofouling requirements as they develop."),
     ("regulatory", "Regulatory Compliance", "open-ocean", "50% 50%",
-     "Clear answers on IMO, USCG, EPA, national, regional and classification society requirements, from a specialist who takes part in regulatory work at the IMO.",
-     "Regulatory frameworks"),
-    ("programs", "Compliance Programs and Project Management", "coast-aerial", "50% 40%",
-     "Compliance programs, training and monitoring for ships, with the project management to put them in place from scope to completion.",
-     "Programs and project management"),
+     "IMO, USCG, EPA, national, regional and classification society requirements."),
+    ("programs", "Compliance Programs", "coast-aerial", "50% 40%",
+     "Programs, training and monitoring for ships, managed from scope to completion."),
 ]
 
 exp_articles = "".join(f'''
@@ -311,13 +298,13 @@ exp_articles = "".join(f'''
         <p class="exp__n" aria-hidden="true">{i + 1:02d}</p>
         <h3 class="exp__title">{title}</h3>
         <p class="exp__text">{text}</p>
-        <a class="link" href="services.html#{key}">{more} {ARROW}</a>
-      </article>''' for i, (key, title, img, pos, text, more) in enumerate(EXPERTISE))
+        <a class="link" href="services.html#{key}">Learn more {ARROW}</a>
+      </article>''' for i, (key, title, img, pos, text) in enumerate(EXPERTISE))
 exp_media = "".join(f'''
           <div class="exp__img{' is-active' if i == 0 else ''}" data-exp-img="{i}">{pic(img, "", "(min-width: 1000px) 42vw, 1px", pos=pos)}</div>'''
-                    for i, (key, title, img, pos, text, more) in enumerate(EXPERTISE))
+                    for i, (key, title, img, pos, text) in enumerate(EXPERTISE))
 exp_ticks = "".join(f'<li class="{"is-active" if i == 0 else ""}" data-exp-tick="{i}"><span>{i + 1:02d}</span>{title}</li>'
-                    for i, (key, title, img, pos, text, more) in enumerate(EXPERTISE))
+                    for i, (key, title, img, pos, text) in enumerate(EXPERTISE))
 
 FRAMEWORKS = ["International Maritime Organization (IMO)", "IMO Ballast Water Management Convention",
               "United States Coast Guard (USCG)", "US Environmental Protection Agency (EPA)",
@@ -339,7 +326,7 @@ home = head("Topography Consulting | Maritime Environmental Compliance",
       {label("", "Environmental Compliance Solutions", "hero__label")}
       <h1 class="hero__title"><span class="l">Navigating</span> <span class="l">complexity.</span> <span class="l l--em"><em>Charting</em> solutions.</span></h1>
       <div class="hero__foot">
-        <p class="hero__lede">Independent environmental compliance consulting for the global maritime industry, specializing in ballast water and biofouling management.</p>
+        <p class="hero__lede">Ballast water and biofouling compliance for the global maritime industry.</p>
         <div class="actions">
           <a class="btn" href="services.html">Explore Services {ARROW}</a>
           <a class="link" href="contact.html">Get in Touch</a>
@@ -355,7 +342,6 @@ home = head("Topography Consulting | Maritime Environmental Compliance",
         <li><a href="services.html#biofouling"><span>02</span>Biofouling</a></li>
         <li><a href="services.html#regulatory"><span>03</span>Regulatory compliance</a></li>
       </ol>
-      <p>Sedona, Arizona <span aria-hidden="true">&middot;</span> Serving clients globally</p>
     </div>
   </div>
 </section>
@@ -363,15 +349,12 @@ home = head("Topography Consulting | Maritime Environmental Compliance",
 <section class="intro">
   {topo("chart", "intro__topo", parallax="-0.06")}
   <div class="wrap intro__grid">
-    {label("01", "The practice", "reveal intro__label")}
-    <div class="intro__body">
-      <p class="statement reveal">Topography Consulting helps the maritime industry meet complex environmental regulations, with <span class="hl">specialized expertise</span>, practical guidance and solutions built around each client.</p>
-      <ul class="facts">
-        <li class="reveal"><strong>26<small>years</small></strong><span>in ballast water management and aquatic invasive species</span></li>
-        <li class="reveal"><strong>IMO</strong><span>direct participation in international regulatory work</span></li>
-        <li class="reveal"><strong>Global</strong><span>clients, regulators and service networks worldwide</span></li>
-      </ul>
-    </div>
+    <p class="statement reveal">Independent consulting on the environmental rules that govern&nbsp;ships.</p>
+    <ul class="facts">
+      <li class="reveal"><strong>26</strong><span>Years in ballast water management</span></li>
+      <li class="reveal"><strong>IMO</strong><span>Regulatory work at the International Maritime Organization</span></li>
+      <li class="reveal"><strong>Global</strong><span>Clients worldwide</span></li>
+    </ul>
   </div>
 </section>
 
@@ -379,9 +362,7 @@ home = head("Topography Consulting | Maritime Environmental Compliance",
   {topo("soft", "expertise__topo")}
   <div class="wrap">
     <header class="expertise__head">
-      {label("02", "Areas of expertise", "reveal")}
-      <h2 class="h2 reveal">Focused on the pathways invasive species travel.</h2>
-      <p class="reveal">Ballast water and hull biofouling are the main ways ships carry aquatic invasive species. That is where our work is concentrated.</p>
+      {label("", "Areas of expertise", "reveal")}
     </header>
     <div class="exp">
       <div class="exp__aside" aria-hidden="true">
@@ -402,11 +383,7 @@ home = head("Topography Consulting | Maritime Environmental Compliance",
   <div class="frames__media" data-parallax="0.08">{pic("hero-wave", "", "100vw", pos="50% 45%")}</div>
   {topo("band", "frames__topo")}
   <div class="wrap frames__grid">
-    <div class="frames__copy">
-      {label("03", "Regulatory frameworks", "reveal")}
-      <h2 class="h2 reveal">Every layer of the rules, <em>read clearly.</em></h2>
-      <p class="reveal">International conventions, national rules and class requirements overlap. We help clients see which apply, and what meeting them takes in practice.</p>
-    </div>
+    <h2 class="h2 reveal">Regulatory frameworks</h2>
     <ul class="frames__list reveal">{"".join(f"<li>{f}</li>" for f in FRAMEWORKS)}</ul>
   </div>
 </section>
@@ -416,12 +393,10 @@ home = head("Topography Consulting | Maritime Environmental Compliance",
     <figure class="founder__portrait reveal">
       {topo("peak", "founder__plate")}
       {pic("marcie-merksamer", "Marcie Merksamer, founder of Topography Consulting", "(min-width: 900px) 300px, 60vw")}
-      <figcaption>Marcie M. Merksamer<span>Founder and environmental biologist</span></figcaption>
     </figure>
     <div class="founder__text">
-      {label("04", "The founder", "reveal")}
       <blockquote class="founder__quote reveal"><p>&ldquo;We&rsquo;ve done everything from the boiler suit to the business&nbsp;suit.&rdquo;</p></blockquote>
-      <p class="reveal">Marcie Merksamer has worked on ballast water management and aquatic invasive species for 26 years: onboard system testing and crew training, type-approval dossiers, toxicology and risk assessment, and regulatory work at the International Maritime Organization.</p>
+      <p class="founder__by reveal">Marcie M. Merksamer<span>Founder, environmental biologist</span></p>
       <p class="reveal"><a class="link" href="about.html">About Marcie {ARROW}</a></p>
     </div>
   </div>
@@ -434,50 +409,34 @@ home = head("Topography Consulting | Maritime Environmental Compliance",
 # =====================================================================
 SERVICE_DETAIL = [
     ("ballast-water", "Ballast Water Management",
-     "Guidance on meeting ballast water requirements set by the IMO, the US Coast Guard, the EPA, national and regional authorities and classification societies.",
-     ["IMO Ballast Water Management Convention", "US Coast Guard ballast water regulations", "EPA Vessel General Permit",
-      "Ballast water management plans", "Contingency planning", "Compliance monitoring and operational guidance"],
-     "When to call", "When you need a clear reading of which requirements apply to your vessels and trade, and a practical plan for meeting them.", None),
+     "Meeting IMO, US Coast Guard and EPA ballast water requirements.",
+     ["IMO Ballast Water Management Convention", "US Coast Guard regulations", "EPA Vessel General Permit",
+      "Management plans", "Contingency planning", "Compliance monitoring"]),
     ("biofouling", "Biofouling Management",
-     "Hull biofouling is the other main pathway for aquatic invasive species. We help clients prepare as international requirements develop.",
-     ["Guidance on developing international biofouling management requirements", "Biofouling management planning and strategy",
-      "Marine biosecurity risk considerations", "Connections to technology developers, service providers and the scientific community"],
-     "Our involvement", "Topography takes part in developing international biofouling management regulations, and brings more than two decades of ballast water experience to the work.",
-     ("reef-wall", "A school of fish along a reef wall", "45% 50%")),
-    ("programs", "Compliance Programs and Project Management",
-     "Environmental compliance programs for ships, and the project management to put them in place.",
-     ["Environmental compliance program development", "Training programs", "Compliance monitoring programs",
-      "Coordination among owners, technology suppliers, service providers and regulators", "Implementation support"],
-     "How we work", "Each engagement is scoped to the project and managed with honesty and integrity, so goals are met as efficiently and cost-effectively as possible.", None),
-    ("approvals", "System Approvals and Risk Assessment",
-     "Support for ballast water management system approvals, with in-depth knowledge of chemical-based systems.",
-     ["BWMS approvals through classification societies and international administrations", "Aquatic toxicology for chemical-based systems",
-      "Environmental and human health risk assessment of disinfection by-products", "Dossier preparation and data analysis",
-      "Regulatory agency interactions", "Onboard testing logistics"], "", "", None),
+     "Preparing for international hull biofouling requirements as they develop.",
+     ["International requirements", "Planning and strategy", "Marine biosecurity risk",
+      "Links to technology, service and science communities"]),
+    ("programs", "Compliance Programs",
+     "Programs for ships, and the project management to put them in place.",
+     ["Program development", "Training", "Compliance monitoring", "Stakeholder coordination", "Implementation support"]),
+    ("approvals", "System Approvals",
+     "Approval support for ballast water management systems, including chemical-based systems.",
+     ["Class and administration approvals", "Aquatic toxicology", "Disinfection by-product risk assessment",
+      "Dossiers and data analysis", "Onboard testing logistics"]),
 ]
 
 
-def svc_block(i, key, title, summary, items, note_label, note, media):
+def svc_block(i, key, title, summary, items):
     lis = "".join(f"<li>{x}</li>" for x in items)
-    note_html = (f'<aside class="sd__note reveal"><p class="sd__note-h">{note_label}</p><p>{note}</p></aside>' if note else "")
-    media_html = (f'<figure class="sd__media reveal-img">{pic(media[0], media[1], "(min-width: 900px) 60vw, 100vw", pos=media[2])}</figure>'
-                  if media else "")
-    tone = " sd--dark on-dark" if media else ""
     return f'''
-<section class="sd{tone}" id="{key}" aria-labelledby="{key}-title">
-  {topo("soft", "sd__topo") if media else ""}
-  <div class="wrap sd__grid">
-    <header class="sd__head">
-      <p class="sd__n reveal" aria-hidden="true">{i + 1:02d}</p>
-      <h2 class="sd__title reveal" id="{key}-title">{title}</h2>
-    </header>
-    <div class="sd__body">
-      <p class="sd__summary reveal">{summary}</p>{media_html}
-      <p class="sd__h reveal">What it covers</p>
-      <ul class="ticks reveal">{lis}</ul>{note_html}
-    </div>
-  </div>
-</section>'''
+    <article class="sv reveal" id="{key}" aria-labelledby="{key}-title">
+      <p class="sv__n" aria-hidden="true">{i + 1:02d}</p>
+      <div class="sv__head">
+        <h2 class="sv__title" id="{key}-title">{title}</h2>
+        <p class="sv__summary">{summary}</p>
+      </div>
+      <ul class="sv__list">{lis}</ul>
+    </article>'''
 
 
 svc_index = "".join(f'<li><a href="#{k}"><span>{i + 1:02d}</span>{t}</a></li>' for i, (k, t, *_r) in enumerate(SERVICE_DETAIL))
@@ -492,53 +451,42 @@ services = head("Services | Ballast Water &amp; Biofouling Management Consulting
     <div class="page-hero__copy">
       {label("", "Services")}
       <h1 class="h1">Specialized expertise. <em>Practical solutions.</em></h1>
-      <p class="lead">Environmental compliance consulting built around the operational and regulatory realities of the maritime industry.</p>
       <ol class="page-hero__index">{svc_index}</ol>
     </div>
   </div>
   <div class="page-hero__media reveal-img">{pic("port-ship", "A loaded container ship alongside at a working port", "(min-width: 900px) 45vw, 100vw", eager=True, pos="58% 50%")}</div>
 </section>
 
-<section class="regs" id="regulatory" aria-labelledby="regs-title">
-  <div class="wrap regs__grid">
-    <div class="regs__head">
-      {label("", "Regulatory frameworks", "reveal")}
-      <h2 class="h3 reveal" id="regs-title">The rules we work with every day.</h2>
-    </div>
-    <ol class="regs__list reveal">{"".join(f"<li><span>{i + 1:02d}</span>{f}</li>" for i, f in enumerate(FRAMEWORKS))}</ol>
-  </div>
-</section>
-''' + "".join(svc_block(i, *s) for i, s in enumerate(SERVICE_DETAIL)) + f'''
-
-<section class="clients on-dark">
-  {topo("band", "clients__topo")}
-  <div class="wrap clients__grid">
-    <div>
-      {label("", "Who we work with", "reveal")}
-      <h2 class="h2 reveal">Across the maritime value chain.</h2>
-    </div>
-    <ol class="clients__list reveal">
-      <li><span>01</span>Shipowners and operators</li>
-      <li><span>02</span>Technology developers</li>
-      <li><span>03</span>Equipment manufacturers</li>
-      <li><span>04</span>Maritime service providers</li>
-      <li><span>05</span>Regulatory bodies</li>
-      <li><span>06</span>Industry associations, including BEMA</li>
-    </ol>
+<section class="svcs">
+  <div class="wrap">''' + "".join(svc_block(i, *s) for i, s in enumerate(SERVICE_DETAIL)) + f'''
   </div>
 </section>
 
-<section class="engagement">
-  <div class="wrap engagement__grid">
-    <div class="engagement__col reveal">
-      <p class="sd__h">Engagements</p>
-      <h2 class="engagement__title">Scoped to the project. Billed hourly.</h2>
-      <p>Every engagement is scoped to the work in front of you and billed at an hourly consulting rate. There are no fixed packages.</p>
+<section class="facts-grid" id="regulatory" aria-label="Frameworks, clients and terms">
+  <div class="wrap facts-grid__inner">
+    <div class="reveal">
+      <h2 class="facts-grid__h">Regulatory frameworks</h2>
+      <ul>{"".join(f"<li>{f}</li>" for f in FRAMEWORKS)}</ul>
     </div>
-    <div class="engagement__col reveal">
-      <p class="sd__h">Onboard sampling and testing</p>
-      <h2 class="engagement__title">Referred to a trusted specialist.</h2>
-      <p>Topography provides consulting and compliance guidance. For onboard compliance sampling and testing, we refer clients to EnviroManagement, Inc., the environmental services company Marcie co-founded in 2002.</p>
+    <div class="reveal">
+      <h2 class="facts-grid__h">Who we work with</h2>
+      <ul>
+        <li>Shipowners and operators</li>
+        <li>Technology developers</li>
+        <li>Equipment manufacturers</li>
+        <li>Maritime service providers</li>
+        <li>Regulatory bodies</li>
+        <li>Industry associations, including BEMA</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <h2 class="facts-grid__h">Terms</h2>
+      <ul>
+        <li>Scoped per project</li>
+        <li>Hourly consulting rate</li>
+        <li>No fixed packages</li>
+        <li>Onboard sampling and testing referred to EnviroManagement,&nbsp;Inc.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -558,7 +506,7 @@ about = head("About Marcie Merksamer | Topography Consulting",
     <div class="about-hero__copy">
       {label("", "About")}
       <h1 class="about-hero__name"><span>Marcie M.</span> <span>Merksamer</span></h1>
-      <p class="lead">Founder of Topography Consulting LLC. Environmental biologist. Twenty-six years helping the maritime industry manage aquatic invasive species.</p>
+      <p class="lead">Environmental biologist and founder of Topography Consulting.</p>
     </div>
     <figure class="about-hero__portrait">
       {pic("marcie-merksamer", "Portrait of Marcie Merksamer", "(min-width: 900px) 300px, 60vw", eager=True)}
@@ -568,14 +516,8 @@ about = head("About Marcie Merksamer | Topography Consulting",
 
 <section class="bio">
   <div class="wrap bio__grid">
-    {label("01", "Professional background", "reveal bio__label")}
-    <div class="bio__body">
-      <p class="statement statement--sm reveal">Trained as an environmental biologist, Marcie has worked on aquatic invasive species and ballast water management for 26 years, <span class="hl">24 of them as an independent environmental consultant</span> in the maritime sector.</p>
-      <div class="bio__cols">
-        <p class="reveal">Much of that work has involved helping clients obtain approvals for ballast water management systems through classification societies and international administrations. That has meant research on aquatic toxicology for chemical-based systems, environmental and human health risk assessments of disinfection by-products, dossier preparation, data analysis and complex agency interactions.</p>
-        <p class="reveal">She also knows the practical side, from the logistics of testing systems on board ships to their operation, maintenance and crew training. She now applies that experience to biofouling management, with a constant aim: productive working relationships between scientists, technology developers, industry and regulators.</p>
-      </div>
-    </div>
+    <p class="statement statement--sm reveal">Twenty-six years in aquatic invasive species and ballast water management, twenty-four of them as an independent consultant.</p>
+    <p class="bio__text reveal">Her work spans ballast water system approvals, aquatic toxicology, risk assessment, onboard testing and crew training. She now applies it to biofouling management.</p>
   </div>
 </section>
 
@@ -583,40 +525,23 @@ about = head("About Marcie Merksamer | Topography Consulting",
   <div class="story__media reveal-img">{pic("peaks-clouds", "Mountain peaks rising above a sea of cloud at first light", "(min-width: 900px) 66vw, 100vw", pos="40% 50%")}</div>
   <div class="story__panel on-dark">
     {topo("peak", "story__topo")}
-    {label("02", "Why Topography", "reveal")}
+    {label("", "The name", "reveal")}
     <h2 class="h2 reveal">Over, under, around <em>or through.</em></h2>
-    <p class="reveal">Marcie plans her own explorations on paper maps and charts, on land and at sea. Their lines show where the peaks and valleys are, how hard the climb will be and where the coastline offers safe harbor. They also show that there is more than one way to a destination.</p>
-    <p class="reveal">The ocean has a topography too, in the peaks and valleys of its waves. The name reflects a passion for the planet, from the mountains to the sea, and a commitment to protecting it.</p>
-  </div>
-</section>
-
-<section class="principles on-dark">
-  {topo("soft", "principles__topo")}
-  <div class="wrap">
-    <div class="principles__head">
-      {label("03", "How Marcie works", "reveal")}
-      <blockquote class="principles__quote reveal"><p>&ldquo;No problems; only solutions.&rdquo;</p></blockquote>
-    </div>
-    <ol class="principles__list">
-      <li class="reveal"><span class="principles__n">i</span><h3>Listen first</h3><p>Every engagement starts by understanding the client&rsquo;s pinch-points, challenges and needs, then charting a path to compliance.</p></li>
-      <li class="reveal"><span class="principles__n">ii</span><h3>Honest and efficient</h3><p>Quality work delivered with honesty and integrity, as efficiently and cost-effectively as the project allows.</p></li>
-      <li class="reveal"><span class="principles__n">iii</span><h3>Bring people together</h3><p>Productive working relationships between scientists, technology developers, industry and regulators.</p></li>
-    </ol>
+    <p class="reveal">Named for the paper maps and charts Marcie uses to plan her own explorations, on land and at sea. Their lines show there is more than one way to a destination.</p>
+    <blockquote class="story__quote reveal"><p>&ldquo;No problems; only solutions.&rdquo;</p></blockquote>
   </div>
 </section>
 
 <section class="experience">
   <div class="wrap experience__grid">
     <div class="experience__head">
-      {label("04", "Experience and qualifications", "reveal")}
-      <h2 class="h2 reveal">Twenty-six years in the field.</h2>
-      <p class="reveal">Twenty-four of them as an independent environmental consultant in the maritime sector.</p>
+      {label("", "Experience", "reveal")}
     </div>
     <ol class="timeline">
       <li class="reveal"><span class="timeline__when">Today</span><div><h3>Founder and Owner</h3><p>Topography Consulting LLC</p></div></li>
-      <li class="reveal"><span class="timeline__when">2018</span><div><h3>Co-founder and Secretary-General</h3><p>Biosecurity &amp; Environmental Marine Association (BEMA), a non-profit, technically based industry association with Consultative Status at the IMO. Marcie represents BEMA on the delegation to the IMO.</p></div></li>
-      <li class="reveal"><span class="timeline__when">2002</span><div><h3>Co-founder and former Vice President</h3><p>EnviroManagement, Inc., an environmental services and consulting company</p></div></li>
-      <li class="reveal"><span class="timeline__when timeline__when--sm">Education</span><div><h3>B.S., Biological Sciences</h3><p>Concentration in Environmental Science, California Polytechnic State University, San Luis Obispo</p></div></li>
+      <li class="reveal"><span class="timeline__when">2018</span><div><h3>Co-founder and Secretary-General</h3><p>Biosecurity &amp; Environmental Marine Association (BEMA), with Consultative Status at the IMO</p></div></li>
+      <li class="reveal"><span class="timeline__when">2002</span><div><h3>Co-founder and former Vice President</h3><p>EnviroManagement, Inc.</p></div></li>
+      <li class="reveal"><span class="timeline__when timeline__when--sm">Education</span><div><h3>B.S., Biological Sciences</h3><p>California Polytechnic State University, San Luis Obispo</p></div></li>
     </ol>
   </div>
 </section>
@@ -649,7 +574,6 @@ contact = head("Contact | Topography Consulting LLC",
     <div class="page-hero__copy">
       {label("", "Contact")}
       <h1 class="h1">Let&rsquo;s discuss your <em>compliance</em> needs.</h1>
-      <p class="lead">A question about ballast water, biofouling or a regulation that affects your fleet or technology? Messages come straight to Marcie.</p>
     </div>
   </div>
 </section>
@@ -694,7 +618,7 @@ contact = head("Contact | Topography Consulting LLC",
   </div>
 </section>
 </main>
-''' + FOOTER.replace(f'    <a class="btn btn--line" href="contact.html">Start a conversation {ARROW}</a>\n', '')  # no self-link on Contact
+''' + FOOTER
 
 
 # ---------------------------------------------------------------------------

@@ -135,30 +135,33 @@ Two new compositions were generated (`contours-chart.svg`, a bathymetric field;
 `contours-band.svg`, a dense ridge). A few layers drift slightly with scroll
 (`data-parallax`), never on reduced motion.
 
-**Home.** Hero: three-line editorial headline sized to its own column (container query units,
+**Copy (second revision).** Visible text cut roughly in half (home 467 to 235 words,
+services 548 to 253, about 475 to 187). Marketing phrasing removed; what remains is the
+services, the frameworks, the facts from the client documents, and Marcie's own quotes.
+
+**Home.** Hero with a three-line headline sized to its own column (container query units,
 capped by viewport height), so the CTAs stay in the first screen from 1280 × 600 up to
-2560 × 1440 and on a 375 × 667 phone. Chart graticule, film grain, and a legend bar linking to
-three services (hidden below 1100 px wide or 760 px tall). Then: "The practice" statement and
-figures; areas of expertise with a sticky image that follows the item in the middle of the
-viewport, plus a numbered progress indicator (each item carries its own image below 1000 px);
-a full-bleed regulatory frameworks band (`hero-wave`, now used); the founder with the client's
-own quote as the headline; a closing contact band with direct email and phone.
+2560 × 1440 and on a 375 × 667 phone; chart graticule, film grain, and a legend bar linking to
+three services (hidden below 1100 px wide or 760 px tall). Then a one-line statement with
+three figures; areas of expertise with a sticky image that follows the item in the middle of
+the viewport and a numbered indicator (each item carries its own image below 1000 px); a
+full-bleed regulatory frameworks band; the founder quote; a closing contact band.
 
-**Services.** The accordion is replaced by four open, numbered sections (anchor IDs
-unchanged, so `services.html#biofouling` still works) with sticky titles; biofouling is set
-on navy with the reef image. A numbered index in the hero links to each one. Frameworks are a
-numbered two-column list.
+**Services.** One ivory surface from the hero to the closing band: no alternating panels, no
+note boxes, no outlined numerals. Each service is a row (small numeral, title and one-line
+summary, a short list behind a single hairline), separated by space and one divider.
+Frameworks, clients and terms sit in a three-column summary below (`#regulatory`). Anchor
+IDs are unchanged, so `services.html#biofouling` still works.
 
-**About.** Oversized name, portrait in a frame, editorial background statement with two
-columns, the name story beside a large image, a new "How Marcie works" section built only
-from the client's own answers (listening first, honesty and integrity, bringing
-stakeholders together, "No problems; only solutions"), then the timeline with large years.
+**About.** Oversized name with portrait, one statement and one paragraph, the name story
+beside a large image (with "No problems; only solutions."), then the timeline.
 
 **Contact.** Details panel on navy overlapping the hero; underlined form fields.
 
 **Technical.** Dark sections use `overflow: clip` (with `hidden` as fallback) so sticky
 children work. Cross-page fade via `@view-transition` where supported. The accordion script
-was removed; the expertise observer and a throttled parallax loop were added.
+was removed; the expertise observer and a throttled parallax loop were added. The footer
+keeps logo, pages, contact and location only.
 
 **Tested (Microsoft Edge 158 via Playwright, local server):** all four pages at 375×667, 393×852,
 412×915, 768×1024, 820×1180, 1180×820, 1366×1024, 1280×720, 1280×600, 1366×768, 1536×864,
