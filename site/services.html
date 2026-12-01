@@ -16,8 +16,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css">
 <script>document.documentElement.classList.replace("no-js","js")</script>
 
@@ -45,117 +45,147 @@
 
 <main id="main">
 <section class="page-hero page-hero--split on-dark">
-  <div class="contours" aria-hidden="true"></div>
+  <div class="topo topo--hero page-hero__topo" aria-hidden="true"></div>
   <div class="wrap page-hero__grid">
     <div class="page-hero__copy">
+      <p class="label"><span class="label__rule" aria-hidden="true"></span><span>Services</span></p>
       <h1 class="h1">Specialized expertise. <em>Practical solutions.</em></h1>
-      <p class="lead">Environmental compliance consulting tailored to the operational and regulatory needs of the maritime industry.</p>
+      <p class="lead">Environmental compliance consulting built around the operational and regulatory realities of the maritime industry.</p>
+      <ol class="page-hero__index"><li><a href="#ballast-water"><span>01</span>Ballast Water Management</a></li><li><a href="#biofouling"><span>02</span>Biofouling Management</a></li><li><a href="#programs"><span>03</span>Compliance Programs and Project Management</a></li><li><a href="#approvals"><span>04</span>System Approvals and Risk Assessment</a></li></ol>
     </div>
   </div>
-  <div class="page-hero__media reveal-img"><picture><source type="image/webp" srcset="assets/img/opt/port-ship-640.webp 640w, assets/img/opt/port-ship-1200.webp 1200w, assets/img/opt/port-ship-1800.webp 1800w" sizes="(min-width: 900px) 45vw, 100vw"><img src="assets/img/port-ship.jpg" alt="A loaded container ship alongside at a working port" width="1800" height="1200" fetchpriority="high" decoding="async"></picture></div>
+  <div class="page-hero__media reveal-img"><picture><source type="image/webp" srcset="assets/img/opt/port-ship-640.webp 640w, assets/img/opt/port-ship-1200.webp 1200w, assets/img/opt/port-ship-1800.webp 1800w" sizes="(min-width: 900px) 45vw, 100vw"><img src="assets/img/port-ship.jpg" alt="A loaded container ship alongside at a working port" width="1800" height="1200" fetchpriority="high" decoding="async" style="object-position:58% 50%"></picture></div>
 </section>
 
-<section class="section services-main">
-  <div class="wrap">
-    <div class="frameworks reveal" id="regulatory">
-      <h2 class="frameworks__title">Regulatory frameworks</h2>
-      <ul>
-        <li>International Maritime Organization (IMO)</li>
-        <li>IMO Ballast Water Management Convention</li>
-        <li>United States Coast Guard (USCG)</li>
-        <li>Environmental Protection Agency (EPA)</li>
-        <li>EPA Vessel General Permit</li>
-        <li>National and regional authorities</li>
-        <li>Classification societies</li>
-      </ul>
+<section class="regs" id="regulatory" aria-labelledby="regs-title">
+  <div class="wrap regs__grid">
+    <div class="regs__head">
+      <p class="label reveal"><span class="label__rule" aria-hidden="true"></span><span>Regulatory frameworks</span></p>
+      <h2 class="h3 reveal" id="regs-title">The rules we work with every day.</h2>
     </div>
-    <div class="acc" data-acc>
-    <article class="acc__item reveal" id="ballast-water">
-      <h2 class="acc__title" id="ballast-water-title"><button type="button" class="acc__btn" aria-expanded="true" aria-controls="ballast-water-panel" data-acc-btn>
-        <span>Ballast Water Management</span><i class="acc__icon" aria-hidden="true"></i></button></h2>
-      <p class="acc__summary">Guidance on meeting ballast water requirements set by the IMO, the US Coast Guard, the EPA, national and regional authorities and classification societies.</p>
-      <section class="acc__panel" id="ballast-water-panel" aria-labelledby="ballast-water-title">
-        <div class="acc__inner"><div class="acc__body">
-          <ul class="ticks"><li>IMO Ballast Water Management Convention</li><li>US Coast Guard ballast water regulations</li><li>EPA Vessel General Permit</li><li>Ballast water management plans</li><li>Contingency planning</li><li>Compliance monitoring and operational guidance</li></ul><p class="acc__note">When you need a clear reading of which requirements apply to your vessels and trade, and a practical plan for meeting them.</p>
-        </div></div>
-      </section>
-    </article>
-    <article class="acc__item reveal" id="biofouling">
-      <h2 class="acc__title" id="biofouling-title"><button type="button" class="acc__btn" aria-expanded="true" aria-controls="biofouling-panel" data-acc-btn>
-        <span>Biofouling Management</span><i class="acc__icon" aria-hidden="true"></i></button></h2>
-      <p class="acc__summary">Hull biofouling is the other main pathway for aquatic invasive species. We help clients prepare as international requirements develop.</p>
-      <section class="acc__panel" id="biofouling-panel" aria-labelledby="biofouling-title">
-        <div class="acc__inner"><div class="acc__body">
-          <ul class="ticks"><li>Guidance on developing international biofouling management requirements</li><li>Biofouling management planning and strategy</li><li>Marine biosecurity risk considerations</li><li>Connections to technology developers, service providers and the scientific community</li></ul><p class="acc__note">Topography is involved in the development of international biofouling management regulations and brings more than two decades of ballast water experience to the work.</p>
-        </div></div>
-      </section>
-    </article>
-    <article class="acc__item reveal" id="programs">
-      <h2 class="acc__title" id="programs-title"><button type="button" class="acc__btn" aria-expanded="true" aria-controls="programs-panel" data-acc-btn>
-        <span>Compliance Programs and Project Management</span><i class="acc__icon" aria-hidden="true"></i></button></h2>
-      <p class="acc__summary">Environmental compliance programs for ships, and the project management to put them in place.</p>
-      <section class="acc__panel" id="programs-panel" aria-labelledby="programs-title">
-        <div class="acc__inner"><div class="acc__body">
-          <ul class="ticks"><li>Environmental compliance program development</li><li>Training programs</li><li>Compliance monitoring programs</li><li>Coordination among owners, technology suppliers, service providers and regulators</li><li>Implementation support</li></ul><p class="acc__note">Each engagement is scoped to the project and managed with honesty and integrity, so goals are met as efficiently and cost-effectively as possible.</p>
-        </div></div>
-      </section>
-    </article>
-    <article class="acc__item reveal" id="approvals">
-      <h2 class="acc__title" id="approvals-title"><button type="button" class="acc__btn" aria-expanded="true" aria-controls="approvals-panel" data-acc-btn>
-        <span>System Approvals and Risk Assessment</span><i class="acc__icon" aria-hidden="true"></i></button></h2>
-      <p class="acc__summary">Support for ballast water management system approvals, with in-depth knowledge of chemical-based systems.</p>
-      <section class="acc__panel" id="approvals-panel" aria-labelledby="approvals-title">
-        <div class="acc__inner"><div class="acc__body">
-          <ul class="ticks"><li>BWMS approvals through classification societies and international administrations</li><li>Aquatic toxicology for chemical-based systems</li><li>Environmental and human health risk assessment of disinfection by-products</li><li>Dossier preparation and data analysis</li><li>Regulatory agency interactions</li><li>Onboard testing logistics</li></ul>
-        </div></div>
-      </section>
-    </article>
-    </div>
+    <ol class="regs__list reveal"><li><span>01</span>International Maritime Organization (IMO)</li><li><span>02</span>IMO Ballast Water Management Convention</li><li><span>03</span>United States Coast Guard (USCG)</li><li><span>04</span>US Environmental Protection Agency (EPA)</li><li><span>05</span>EPA Vessel General Permit</li><li><span>06</span>National and regional authorities</li><li><span>07</span>Classification societies</li></ol>
   </div>
 </section>
 
-<section class="section section--navy on-dark clients">
+<section class="sd" id="ballast-water" aria-labelledby="ballast-water-title">
+  
+  <div class="wrap sd__grid">
+    <header class="sd__head">
+      <p class="sd__n reveal" aria-hidden="true">01</p>
+      <h2 class="sd__title reveal" id="ballast-water-title">Ballast Water Management</h2>
+    </header>
+    <div class="sd__body">
+      <p class="sd__summary reveal">Guidance on meeting ballast water requirements set by the IMO, the US Coast Guard, the EPA, national and regional authorities and classification societies.</p>
+      <p class="sd__h reveal">What it covers</p>
+      <ul class="ticks reveal"><li>IMO Ballast Water Management Convention</li><li>US Coast Guard ballast water regulations</li><li>EPA Vessel General Permit</li><li>Ballast water management plans</li><li>Contingency planning</li><li>Compliance monitoring and operational guidance</li></ul><aside class="sd__note reveal"><p class="sd__note-h">When to call</p><p>When you need a clear reading of which requirements apply to your vessels and trade, and a practical plan for meeting them.</p></aside>
+    </div>
+  </div>
+</section>
+<section class="sd sd--dark on-dark" id="biofouling" aria-labelledby="biofouling-title">
+  <div class="topo topo--soft sd__topo" aria-hidden="true"></div>
+  <div class="wrap sd__grid">
+    <header class="sd__head">
+      <p class="sd__n reveal" aria-hidden="true">02</p>
+      <h2 class="sd__title reveal" id="biofouling-title">Biofouling Management</h2>
+    </header>
+    <div class="sd__body">
+      <p class="sd__summary reveal">Hull biofouling is the other main pathway for aquatic invasive species. We help clients prepare as international requirements develop.</p><figure class="sd__media reveal-img"><picture><source type="image/webp" srcset="assets/img/opt/reef-wall-640.webp 640w, assets/img/opt/reef-wall-860.webp 860w" sizes="(min-width: 900px) 60vw, 100vw"><img src="assets/img/reef-wall.jpg" alt="A school of fish along a reef wall" width="860" height="1067" loading="lazy" decoding="async" style="object-position:45% 50%"></picture></figure>
+      <p class="sd__h reveal">What it covers</p>
+      <ul class="ticks reveal"><li>Guidance on developing international biofouling management requirements</li><li>Biofouling management planning and strategy</li><li>Marine biosecurity risk considerations</li><li>Connections to technology developers, service providers and the scientific community</li></ul><aside class="sd__note reveal"><p class="sd__note-h">Our involvement</p><p>Topography takes part in developing international biofouling management regulations, and brings more than two decades of ballast water experience to the work.</p></aside>
+    </div>
+  </div>
+</section>
+<section class="sd" id="programs" aria-labelledby="programs-title">
+  
+  <div class="wrap sd__grid">
+    <header class="sd__head">
+      <p class="sd__n reveal" aria-hidden="true">03</p>
+      <h2 class="sd__title reveal" id="programs-title">Compliance Programs and Project Management</h2>
+    </header>
+    <div class="sd__body">
+      <p class="sd__summary reveal">Environmental compliance programs for ships, and the project management to put them in place.</p>
+      <p class="sd__h reveal">What it covers</p>
+      <ul class="ticks reveal"><li>Environmental compliance program development</li><li>Training programs</li><li>Compliance monitoring programs</li><li>Coordination among owners, technology suppliers, service providers and regulators</li><li>Implementation support</li></ul><aside class="sd__note reveal"><p class="sd__note-h">How we work</p><p>Each engagement is scoped to the project and managed with honesty and integrity, so goals are met as efficiently and cost-effectively as possible.</p></aside>
+    </div>
+  </div>
+</section>
+<section class="sd" id="approvals" aria-labelledby="approvals-title">
+  
+  <div class="wrap sd__grid">
+    <header class="sd__head">
+      <p class="sd__n reveal" aria-hidden="true">04</p>
+      <h2 class="sd__title reveal" id="approvals-title">System Approvals and Risk Assessment</h2>
+    </header>
+    <div class="sd__body">
+      <p class="sd__summary reveal">Support for ballast water management system approvals, with in-depth knowledge of chemical-based systems.</p>
+      <p class="sd__h reveal">What it covers</p>
+      <ul class="ticks reveal"><li>BWMS approvals through classification societies and international administrations</li><li>Aquatic toxicology for chemical-based systems</li><li>Environmental and human health risk assessment of disinfection by-products</li><li>Dossier preparation and data analysis</li><li>Regulatory agency interactions</li><li>Onboard testing logistics</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="clients on-dark">
+  <div class="topo topo--band clients__topo" aria-hidden="true"></div>
   <div class="wrap clients__grid">
-    <h2 class="h2 reveal">Who we work with</h2>
-    <ul class="clients__list reveal">
-      <li>Shipowners and operators</li>
-      <li>Technology developers</li>
-      <li>Equipment manufacturers</li>
-      <li>Maritime service providers</li>
-      <li>Regulatory bodies</li>
-      <li>Industry associations, including BEMA</li>
-    </ul>
+    <div>
+      <p class="label reveal"><span class="label__rule" aria-hidden="true"></span><span>Who we work with</span></p>
+      <h2 class="h2 reveal">Across the maritime value chain.</h2>
+    </div>
+    <ol class="clients__list reveal">
+      <li><span>01</span>Shipowners and operators</li>
+      <li><span>02</span>Technology developers</li>
+      <li><span>03</span>Equipment manufacturers</li>
+      <li><span>04</span>Maritime service providers</li>
+      <li><span>05</span>Regulatory bodies</li>
+      <li><span>06</span>Industry associations, including BEMA</li>
+    </ol>
   </div>
 </section>
 
-<section class="section section--sand engagement">
+<section class="engagement">
   <div class="wrap engagement__grid">
-    <div class="reveal">
-      <h2 class="h3">How engagements work</h2>
-      <p>Every engagement is scoped to the project and billed at an hourly consulting rate. There are no fixed packages.</p>
+    <div class="engagement__col reveal">
+      <p class="sd__h">Engagements</p>
+      <h2 class="engagement__title">Scoped to the project. Billed hourly.</h2>
+      <p>Every engagement is scoped to the work in front of you and billed at an hourly consulting rate. There are no fixed packages.</p>
     </div>
-    <div class="reveal">
-      <h2 class="h3">Onboard sampling and testing</h2>
+    <div class="engagement__col reveal">
+      <p class="sd__h">Onboard sampling and testing</p>
+      <h2 class="engagement__title">Referred to a trusted specialist.</h2>
       <p>Topography provides consulting and compliance guidance. For onboard compliance sampling and testing, we refer clients to EnviroManagement, Inc., the environmental services company Marcie co-founded in 2002.</p>
     </div>
   </div>
 </section>
-<section class="section cta cta--ocean on-dark">
-  <div class="contours" aria-hidden="true"></div>
-  <div class="wrap cta__inner">
-    <h2 class="h2 reveal">Let&rsquo;s discuss your compliance needs.</h2>
-    <p class="lead reveal">Practical guidance for the environmental challenges facing the maritime industry.</p>
-    <p class="reveal"><a class="btn" href="contact.html">Get in Touch <svg class="i-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+<section class="cta cta--ocean on-dark">
+  <div class="topo topo--peak cta__topo" aria-hidden="true" data-parallax="0.12"></div>
+  <div class="wrap cta__grid">
+    <div class="cta__main">
+      <p class="label reveal"><span class="label__rule" aria-hidden="true"></span><span>Contact</span></p>
+      <h2 class="cta__title reveal">Let&rsquo;s discuss your <em>compliance</em> needs.</h2>
+    </div>
+    <div class="cta__side">
+      <p class="reveal">Tell us about your vessels, your technology or the regulation in front of you. Every engagement starts with a conversation.</p>
+      <dl class="cta__direct reveal">
+        <div><dt>Email</dt><dd><a href="mailto:marcie@topographyllc.com">marcie@topographyllc.com</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+18053310740">+1 805-331-0740</a></dd></div>
+      </dl>
+      <p class="reveal"><a class="btn" href="contact.html">Get in Touch <svg class="i-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+    </div>
   </div>
 </section>
 </main>
 <footer class="site-footer">
+  <div class="topo topo--band site-footer__topo" aria-hidden="true"></div>
+  <div class="wrap site-footer__lead">
+    <p class="site-footer__statement">Environmental compliance solutions for the maritime industry, from ballast water to biofouling.</p>
+    <a class="btn btn--line" href="contact.html">Start a conversation <svg class="i-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  </div>
   <div class="wrap site-footer__top">
     <div class="site-footer__brand">
       <img src="assets/logo/Topography-Logo-White-Knockout.svg" alt="Topography Consulting LLC" width="152" height="132" loading="lazy">
-      <p>Environmental Compliance Solutions</p>
     </div>
     <nav class="site-footer__nav" aria-label="Footer">
+      <p class="site-footer__h">Pages</p>
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="services.html">Services</a></li>
@@ -164,15 +194,19 @@
       </ul>
     </nav>
     <div class="site-footer__contact">
+      <p class="site-footer__h">Contact</p>
       <a href="mailto:marcie@topographyllc.com">marcie@topographyllc.com</a>
       <a href="tel:+18053310740">+1 805-331-0740</a>
+    </div>
+    <div class="site-footer__place">
+      <p class="site-footer__h">Based in</p>
       <p>Sedona, Arizona<br>Serving clients globally</p>
     </div>
   </div>
   <div class="wrap site-footer__base">
     <p>&copy; <span data-year>2026</span> Topography Consulting LLC</p>
+    <p>Environmental Compliance Solutions</p>
   </div>
-  <div class="site-footer__contours" aria-hidden="true"></div>
 </footer>
 <script src="assets/js/main.js" defer></script>
 </body>

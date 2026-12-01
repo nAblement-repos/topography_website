@@ -1,7 +1,7 @@
 # Topography Consulting LLC website: developer handoff
 
 Internal document. It lives outside `site/` and is never deployed.
-Last updated: 25 November 2026 (redesign pass on top of commit `6e00400 preliminary_draft`).
+Last updated: 1 December 2026 (premium design pass on top of `19ad728`; see section 3a).
 
 ## 1. Architecture (unchanged in principle)
 
@@ -13,7 +13,7 @@ A static site. No framework, no runtime dependencies, no third-party scripts.
 | `site/*.html` | Generated pages. Do not hand-edit; edit `tools/build.py` and rebuild. |
 | `site/assets/css/styles.css` | The whole design system (tokens at the top). |
 | `site/assets/js/main.js` | All interactions, about 400 lines, no dependencies. |
-| `site/assets/fonts/` | Self-hosted Cormorant Garamond + Manrope (SIL Open Font License), latin subset. |
+| `site/assets/fonts/` | Self-hosted Newsreader + Archivo (SIL Open Font License), latin subset, trimmed variable axes. |
 | `site/assets/img/*.jpg` | Source photos (also the `<picture>` fallback). |
 | `site/assets/img/opt/` | Responsive WebP derivatives (640 / 1200 / 2000 px). |
 | `site/assets/img/contours-*.svg` | Generated topographic line art. |
@@ -118,11 +118,61 @@ because no policy exists yet.
   wordmark vectors (`Topography-Lockup-Horizontal-*.svg`). **This arrangement needs client
   approval.**
 
+## 3a. Premium design pass (1 December 2026)
+
+Supersedes the type and layout notes in section 3 where they differ.
+
+**Type.** Newsreader (display serif; optical size pinned at 56, weight 300 to 600, italic
+300 to 500) replaces Cormorant Garamond. Archivo (weight 300 to 700, width 100 to 125%)
+replaces Manrope. Section labels use Archivo at 118% width, uppercase, with an index number
+and a hairline. Italics are limited to one phrase per heading. Fonts were subset with
+fontTools to Latin plus typographic punctuation: about 150 KB in total.
+
+**Contour system.** Contour art is drawn as CSS masks (`.topo` plus `--chart`, `--band`,
+`--peak`, `--soft` or `--hero`), so each section tints the same SVG to its own palette.
+Crops are faded at their edges with a composited gradient so lines never end on a box edge.
+Two new compositions were generated (`contours-chart.svg`, a bathymetric field;
+`contours-band.svg`, a dense ridge). A few layers drift slightly with scroll
+(`data-parallax`), never on reduced motion.
+
+**Home.** Hero: three-line editorial headline sized to its own column (container query units,
+capped by viewport height), so the CTAs stay in the first screen from 1280 × 600 up to
+2560 × 1440 and on a 375 × 667 phone. Chart graticule, film grain, and a legend bar linking to
+three services (hidden below 1100 px wide or 760 px tall). Then: "The practice" statement and
+figures; areas of expertise with a sticky image that follows the item in the middle of the
+viewport, plus a numbered progress indicator (each item carries its own image below 1000 px);
+a full-bleed regulatory frameworks band (`hero-wave`, now used); the founder with the client's
+own quote as the headline; a closing contact band with direct email and phone.
+
+**Services.** The accordion is replaced by four open, numbered sections (anchor IDs
+unchanged, so `services.html#biofouling` still works) with sticky titles; biofouling is set
+on navy with the reef image. A numbered index in the hero links to each one. Frameworks are a
+numbered two-column list.
+
+**About.** Oversized name, portrait in a frame, editorial background statement with two
+columns, the name story beside a large image, a new "How Marcie works" section built only
+from the client's own answers (listening first, honesty and integrity, bringing
+stakeholders together, "No problems; only solutions"), then the timeline with large years.
+
+**Contact.** Details panel on navy overlapping the hero; underlined form fields.
+
+**Technical.** Dark sections use `overflow: clip` (with `hidden` as fallback) so sticky
+children work. Cross-page fade via `@view-transition` where supported. The accordion script
+was removed; the expertise observer and a throttled parallax loop were added.
+
+**Tested (Microsoft Edge 158 via Playwright, local server):** all four pages at 375×667, 393×852,
+412×915, 768×1024, 820×1180, 1180×820, 1366×1024, 1280×720, 1280×600, 1366×768, 1536×864,
+1440×900, 1512×982, 1728×1117, 1920×1080 and 2560×1440: no horizontal overflow, hero CTAs
+fully in view, no text under 12 px, no console errors. Also reduced motion, sticky behaviour at
+1024, 1280 and 1440, the services deep link, the mobile menu (focus, inert, Escape), and
+link, anchor and asset integrity. Not re-run: Lighthouse, html-validate, Safari, Firefox,
+real devices.
+
 ## 4. Functional now
 
 Navigation (desktop and mobile; Escape closes, focus moves into the menu and back, the
-page behind is `inert`). Logo animation and scroll stage. Scroll reveals. Accordion (click,
-keyboard, deep links such as `services.html#biofouling`, content open without JS).
+page behind is `inert`). Logo animation and scroll stage. Scroll reveals. Sticky expertise
+image. Service deep links such as `services.html#biofouling`.
 Clickable email and phone. Contact form validation. Staging and production SEO switch.
 
 ## 5. Needs configuration before launch
@@ -267,8 +317,8 @@ staging URL before launch.
 - The nine stock photos came with the preliminary draft; their source and licence are
   undocumented. Biofouling uses a crop of `reef.jpg` without the divers; there is no
   ship-hull or onboard-operations photo yet.
-- Unused in the current design but still in `site/`: `hero-wave`, `cliffs-mist`,
-  `forest-lake`, the full `reef.jpg` (and their WebP files), and `contours-peak.svg`.
+- Unused in the current design but still in `site/`: `cliffs-mist`, `forest-lake`, the
+  full `reef.jpg` (and their WebP files), and `contours-footer.svg`.
   Remove them before launch if they aren't chosen, to keep the deploy lean.
 - "EPA Vessel General Permit" is listed because the client names it as a core regulation.
   No statement is made about its current status or its transition under the Vessel

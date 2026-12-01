@@ -143,3 +143,16 @@ rings("contours-rings.svg")
 svg("contours-footer.svg", 1600, 260, 200, 34,
     [(300, 300, 360, 120, 0.9), (1000, 320, 420, 140, 1.0), (1500, 290, 220, 110, 0.6)],
     seed=5, nlevels=14, warp=0.6, index_every=4)
+
+# ---------------------------------------------------------------------------
+# Added in the premium pass. Rendered as CSS masks, so one file can be tinted
+# per section (ink on ivory, sage on navy, copper hairlines, and so on).
+# Bathymetric chart: a seamount and a trench, wide and sparse, for large crops.
+svg("contours-chart.svg", 2000, 1200, 220, 132,
+    [(1450, 420, 300, 240, 1.0), (1600, 560, 120, 110, 0.45), (520, 900, 520, 200, -0.9),
+     (300, 260, 240, 170, 0.4), (980, 640, 160, 120, 0.25)],
+    seed=31, nlevels=44, warp=0.9, index_every=5)
+# Dense ridge band: tightly packed lines for narrow strips and section seams.
+svg("contours-band.svg", 2400, 520, 260, 60,
+    [(700, 300, 500, 150, 1.0), (1650, 220, 420, 130, 0.8), (2200, 420, 260, 120, 0.5)],
+    seed=44, nlevels=30, warp=1.1, index_every=6)

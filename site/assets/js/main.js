@@ -56,7 +56,7 @@
   /* ------------------------------------------------------------------
      Scroll reveals
      ------------------------------------------------------------------ */
-  var revealEls = document.querySelectorAll(".reveal, .reveal-img, .intro__trace");
+  var revealEls = document.querySelectorAll(".reveal, .reveal-img");
   revealEls.forEach(function (el) {
     // gentle stagger among sibling reveals
     if (!el.classList.contains("reveal") || el.style.getPropertyValue("--d")) return;
@@ -257,50 +257,66 @@
   updateHeader();
 
   /* ------------------------------------------------------------------
-     Home: service rows drive the image beside them (desktop)
+     Home: areas of expertise. The sticky image follows whichever item
+     is crossing the middle of the viewport (desktop only; on small
+     screens each item carries its own image).
      ------------------------------------------------------------------ */
-  var svcRoot = document.querySelector("[data-svc-root]");
-  if (svcRoot) {
-    var items = svcRoot.querySelectorAll("[data-svc]");
-    var imgs = svcRoot.querySelectorAll("[data-svc-img]");
-    var setActive = function (idx) {
-      items.forEach(function (it) { it.classList.toggle("is-active", it.getAttribute("data-svc") === idx); });
-      imgs.forEach(function (im) { im.classList.toggle("is-active", im.getAttribute("data-svc-img") === idx); });
+  var expRoot = document.querySelector("[data-exp-root]");
+  if (expRoot) {
+    var expItems = expRoot.querySelectorAll("[data-exp]");
+    var expImgs = expRoot.querySelectorAll("[data-exp-img]");
+    var expTicks = expRoot.querySelectorAll("[data-exp-tick]");
+    var current = "0";
+    var setExp = function (idx) {
+      if (idx === current) return;
+      expImgs.forEach(function (im) {
+        var k = im.getAttribute("data-exp-img");
+        im.classList.toggle("was-active", k === current);
+        im.classList.toggle("is-active", k === idx);
+      });
+      expItems.forEach(function (it) { it.classList.toggle("is-active", it.getAttribute("data-exp") === idx); });
+      expTicks.forEach(function (t) { t.classList.toggle("is-active", t.getAttribute("data-exp-tick") === idx); });
+      current = idx;
     };
-    items.forEach(function (it) {
-      var idx = it.getAttribute("data-svc");
-      it.addEventListener("mouseenter", function () { setActive(idx); });
-      it.addEventListener("focusin", function () { setActive(idx); });
-    });
-    setActive("0");
+    expItems[0].classList.add("is-active");
+    if ("IntersectionObserver" in window) {
+      var expIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) setExp(en.target.getAttribute("data-exp")); });
+      }, { rootMargin: "-48% 0px -48% 0px" });
+      expItems.forEach(function (it) {
+        expIO.observe(it);
+        it.addEventListener("focusin", function () { setExp(it.getAttribute("data-exp")); });
+      });
+    } else {
+      expItems.forEach(function (it) { it.classList.add("is-active"); });
+    }
   }
 
   /* ------------------------------------------------------------------
-     Services: accordion (content is in the HTML and open without JS)
+     Parallax: a few contour layers and one photo drift slightly with
+     scroll. Small factors only; skipped for reduced motion.
      ------------------------------------------------------------------ */
-  var accRoot = document.querySelector("[data-acc]");
-  if (accRoot) {
-    var setItem = function (btn, open) {
-      var panel = document.getElementById(btn.getAttribute("aria-controls"));
-      btn.setAttribute("aria-expanded", String(open));
-      if (open) panel.removeAttribute("data-closed"); else panel.setAttribute("data-closed", "");
-    };
-    var buttons = accRoot.querySelectorAll("[data-acc-btn]");
-    var openFromHash = function () {
-      var id = decodeURIComponent(location.hash.slice(1));
-      var target = id && document.getElementById(id);
-      if (target && target.classList.contains("acc__item")) {
-        setItem(target.querySelector("[data-acc-btn]"), true);
-        return true;
-      }
-      return false;
-    };
-    buttons.forEach(function (b) { setItem(b, false); });
-    openFromHash();
-    buttons.forEach(function (b) {
-      b.addEventListener("click", function () { setItem(b, b.getAttribute("aria-expanded") !== "true"); });
+  var px = reduce ? [] : Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
+  function updateParallax() {
+    var vh = window.innerHeight;
+    px.forEach(function (el) {
+      var host = el.parentElement.getBoundingClientRect();
+      if (host.bottom < -200 || host.top > vh + 200) return;
+      var f = parseFloat(el.getAttribute("data-parallax")) || 0;
+      var offset = (host.top + host.height / 2 - vh / 2) * f;
+      el.style.setProperty("--py", offset.toFixed(1) + "px");
     });
-    window.addEventListener("hashchange", openFromHash);
+  }
+  if (px.length) {
+    var pxTick = false;
+    var queueParallax = function () {
+      if (pxTick) return;
+      pxTick = true;
+      raf(function () { pxTick = false; updateParallax(); });
+    };
+    window.addEventListener("scroll", queueParallax, { passive: true });
+    window.addEventListener("resize", queueParallax);
+    updateParallax();
   }
 
   /* ------------------------------------------------------------------
