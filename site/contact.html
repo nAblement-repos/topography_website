@@ -16,10 +16,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css">
-<script>document.documentElement.classList.replace("no-js","js")</script>
+<script>document.documentElement.classList.replace("no-js","js");document.documentElement.classList.add("enter")</script>
 
 </head>
 <body>
@@ -45,28 +45,28 @@
 
 <main id="main">
 <section class="page-hero page-hero--contact on-dark">
-  <div class="topo topo--chart page-hero__topo" aria-hidden="true"></div>
-  <div class="wrap page-hero__grid">
+  <div class="topo topo--peak contact__topo" aria-hidden="true"></div>
+  <div class="wrap g12">
     <div class="page-hero__copy">
-      <p class="label"><span class="label__rule" aria-hidden="true"></span><span>Contact</span></p>
-      <h1 class="h1">Let&rsquo;s discuss your <em>compliance</em> needs.</h1>
+      <p class="kicker">Contact</p>
+      <h1 class="d1 tw" data-typewriter><span class="visually-hidden">Tell us about your project.</span><span class="tw__text" aria-hidden="true"><span class="tw__line"><span class="tw__c" style="--n:0">T</span><span class="tw__c" style="--n:1">e</span><span class="tw__c" style="--n:2">l</span><span class="tw__c" style="--n:3">l</span><span class="tw__c" style="--n:4">&nbsp;</span><span class="tw__c" style="--n:5">u</span><span class="tw__c" style="--n:6">s</span><span class="tw__c" style="--n:7">&nbsp;</span><span class="tw__c" style="--n:8">a</span><span class="tw__c" style="--n:9">b</span><span class="tw__c" style="--n:10">o</span><span class="tw__c" style="--n:11">u</span><span class="tw__c" style="--n:12">t</span></span> <span class="tw__line"><span class="tw__c" style="--n:13">y</span><span class="tw__c" style="--n:14">o</span><span class="tw__c" style="--n:15">u</span><span class="tw__c" style="--n:16">r</span><span class="tw__c" style="--n:17">&nbsp;</span><span class="tw__c" style="--n:18">p</span><span class="tw__c" style="--n:19">r</span><span class="tw__c" style="--n:20">o</span><span class="tw__c" style="--n:21">j</span><span class="tw__c" style="--n:22">e</span><span class="tw__c" style="--n:23">c</span><span class="tw__c" style="--n:24">t</span><span class="tw__c" style="--n:25">.</span></span></span><span class="tw__cursor" aria-hidden="true"></span></h1>
+      <p class="lead">Write or call directly, or send a short note below. Topography works with clients around the world.</p>
     </div>
   </div>
 </section>
 
-<section class="contact">
-  <div class="wrap contact__grid">
-    <aside class="contact__details on-dark reveal">
-      <div class="topo topo--peak contact__topo" aria-hidden="true"></div>
-      <dl>
-        <div><dt>Email</dt><dd><a href="mailto:marcie@topographyllc.com">marcie@topographyllc.com</a></dd></div>
+<section class="contact section bg-ivory">
+  <div class="wrap g12">
+    <div class="contact__info">
+      <h2 class="contact__h">Direct</h2>
+      <dl class="contact-list">
+        <div><dt>Email</dt><dd><a href="mailto:marcie@topographyllc.com">marcie@<wbr>topographyllc.com</a></dd></div>
         <div><dt>Phone</dt><dd><a href="tel:+18053310740">+1 805-331-0740</a></dd></div>
         <div><dt>Location</dt><dd>Sedona, Arizona<span>Serving clients globally</span></dd></div>
       </dl>
-    </aside>
-
-    <div class="contact__form reveal">
-      <h2 class="h3">Send a note</h2>
+    </div>
+    <div class="contact__form">
+      <h2 class="contact__h">Send a note</h2>
       <form class="form" action="#" method="get" data-form data-mode="email" data-email="marcie@topographyllc.com" novalidate aria-describedby="form-note">
         <div class="form__row">
           <div class="field"><label for="name">Full name <span class="field__req" aria-hidden="true">*</span></label><input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error"><p class="field__error" id="name-error" hidden></p></div>
@@ -96,9 +96,10 @@
 </main>
 <footer class="site-footer">
   <div class="topo topo--band site-footer__topo" aria-hidden="true"></div>
-  <div class="wrap site-footer__top">
+  <div class="wrap g12 site-footer__top">
     <div class="site-footer__brand">
       <img src="assets/logo/Topography-Logo-White-Knockout.svg" alt="Topography Consulting LLC" width="152" height="132" loading="lazy">
+      <p>Environmental Compliance Solutions</p>
     </div>
     <nav class="site-footer__nav" aria-label="Footer">
       <p class="site-footer__h">Pages</p>
@@ -121,7 +122,7 @@
   </div>
   <div class="wrap site-footer__base">
     <p>&copy; <span data-year>2026</span> Topography Consulting LLC</p>
-    <p>Environmental Compliance Solutions</p>
+    <p><a href="credits.html">Photography credits</a></p>
   </div>
 </footer>
 <script src="assets/js/main.js" defer></script>

@@ -13,7 +13,7 @@ A static site. No framework, no runtime dependencies, no third-party scripts.
 | `site/*.html` | Generated pages. Do not hand-edit; edit `tools/build.py` and rebuild. |
 | `site/assets/css/styles.css` | The whole design system (tokens at the top). |
 | `site/assets/js/main.js` | All interactions, about 400 lines, no dependencies. |
-| `site/assets/fonts/` | Self-hosted Newsreader + Archivo (SIL Open Font License), latin subset, trimmed variable axes. |
+| `site/assets/fonts/` | Self-hosted Marcellus and Inter (SIL Open Font License; licence files alongside), latin subsets. |
 | `site/assets/img/*.jpg` | Source photos (also the `<picture>` fallback). |
 | `site/assets/img/opt/` | Responsive WebP derivatives (640 / 1200 / 2000 px). |
 | `site/assets/img/contours-*.svg` | Generated topographic line art. |
@@ -170,6 +170,199 @@ fully in view, no text under 12 px, no console errors. Also reduced motion, stic
 1024, 1280 and 1440, the services deep link, the mobile menu (focus, inert, Escape), and
 link, anchor and asset integrity. Not re-run: Lighthouse, html-validate, Safari, Firefox,
 real devices.
+
+## 3b. Editorial refinement pass (1 December 2026, uncommitted, awaiting client review)
+
+Supersedes 3 and 3a where they differ. Reference studied: privalia.ch (restraint, natural-colour
+photography, one left alignment line, solid colour bands, no decoration). Its branding, content
+and code were not used.
+
+**Type.** One family: Inter (SIL OFL, `site/assets/fonts/inter-latin.woff2`, 73 KB, weight
+100 to 900 plus the optical-size axis, so large headings use Inter's display cut automatically).
+Newsreader and Archivo are removed; no italics anywhere. Scale: hero 38 to 74 px, page H1 36 to
+60 px, H2 30 to 44 px, H3 19 to 23 px, body 16 to 17 px, all weight 400 or 500.
+
+**Grid.** Every section sits on a 12-column grid (`.g12`), 1344 px max width, one gutter.
+
+**Photography.** Natural colour only, square corners, no filters, nothing drawn over a photo.
+No editorial photo appears on more than one page:
+
+| Page | Photos |
+| --- | --- |
+| Home | `coast-california` (hero), `bwms-sampling-point`, `hull-drydock`, `vgp-regulations`, `crew-boarding` (expertise), `marcie-world-maritime-day` |
+| Services | `fremantle-harbor` (opening), `bulk-carrier`, `biofouling-closeup` |
+| About | `marcie-merksamer`, `marcie-panel`, `galapagos-shore` |
+
+`biofouling-closeup.jpg` is "Zoom sur le biofouling d'une coque de bateau (Ifremer 00567-67892 -
+43665)", Olivier Dugornay / Ifremer, CC BY 4.0, from Wikimedia Commons; it is credited in its
+caption. The grayscale `exp-*` derivatives were removed (they duplicated the Services photos).
+Compliance Programs and System Approvals have no photo until suitable ones are supplied
+(checklist item 4). Unused stock files remain in `site/assets/img/` (`cliffs-mist`,
+`coast-aerial`, `forest-lake`, `hero-wave`, `ocean-surface`, `open-ocean`, `peaks-clouds`,
+`port-ship`, `reef`, `reef-wall`) and can be deleted before launch.
+
+**Contour lines.** Animated only in the home hero (unchanged). Elsewhere: one static, faint
+contour at the lower-left edge of Regulatory frameworks, and the footer band. No parallax.
+
+**Home.** Hero layout, logo animation and rings unchanged; new copy ("Expertise in maritime
+environmental compliance." plus a one-line lede). Introduction: one statement and three small
+facts (no oversized numbers). Areas of expertise: colour photos in a stationary frame with a
+600 ms layered crossfade; items are 38vh, so the frame is pinned for under one screen (780 px
+at 1440×900), and the last photo holds briefly before release. Regulatory frameworks:
+typography only, grouped International / United States / National, regional and class.
+Founder: rectangular photo on columns 1 to 5, quote and biography on 7 to 12.
+
+**Services.** Full-bleed Fremantle opening; overview statement with a four-column index; then
+four compositions: split with the photo running to the right edge (ballast water), panorama
+then two columns on navy (biofouling), typography only on sand (programs), narrow heading with
+a statement-size description (approvals); frameworks / clients / terms; closing band.
+
+**About.** Name, role and portrait on the grid; Professional background (four paragraphs);
+Industry involvement (BEMA, IMO, EnviroManagement, Cal Poly as plain rows beside the panel
+photo); The story behind Topography (photo runs to the left edge, "No problems; only
+solutions." as a short quotation). The 26 / 24 figures and the separate quote section are gone.
+
+**Contact.** Navy heading; contact details as one hairline list (no icons, no card) and the form,
+both starting on the same line of the grid.
+
+**Tested (Chrome 158 via Playwright, local server):** all four pages at 375×667, 393×852,
+412×915, 768×1024, 820×1180, 1024×768, 1180×820, 1280×600, 1280×720, 1366×768, 1440×900,
+1536×864, 1728×1117, 1920×1080, 2560×1440, and 1440×900 at 150% and 200% zoom and 1280×720 at
+125%: no horizontal overflow, home hero fills the first screen on desktop with its buttons in
+view, no text under 12 px, no broken images, no contour layer over a photograph, no console
+errors. Reduced motion and JavaScript off: all content visible. Links, anchors and assets
+resolve. Not re-run: Lighthouse, html-validate, Safari, Firefox, real devices.
+
+## 3c. Third design pass (1 December 2026, uncommitted, awaiting client review)
+
+Supersedes 3b where they differ.
+
+**Type.** Display: Libre Caslon Display (SIL OFL, `site/assets/fonts/libre-caslon-display-latin.woff2`,
+24 KB, one weight) for headings, statements and quotations. Chosen after rendering nine candidates
+in the real hero (Cormorant Infant, Cormorant Garamond, Libre Caslon Display, GFS Didot, Bodoni
+Moda, Newsreader, Prata, Marcellus, Fraunces). Text and interface: Inter. No italics.
+
+**Photography.** New general photography from Wikimedia Commons, each file checked for a licence
+that permits commercial use, downloaded, resized and served locally (no hotlinking). Sources and
+licences are in `CREDITS` in `tools/build.py` and on the generated `credits.html` (linked in the
+footer). CC BY-SA files are cropped/resized only. Placement (no photograph is used twice):
+
+| Page | Photos |
+| --- | --- |
+| Home | `fjord-tip` (hero), `cargo-ship-aerial`, `hull-drydock-barge`, `container-port-aerial`, `arctic-container-ship` (expertise), `cargo-ship-panorama` (band), `marcie-world-maritime-day` |
+| Services | `pier-aerial` (band under the opening), `ballast-discharge`, `hull-inspection`, `harbour-dusk` (band), `bulk-carrier-bridge` |
+| About | `marcie-merksamer`, `marcie-panel`, `sedona-cathedral-rock` + `galapagos-shore` (diptych) |
+
+Unused files still in `site/assets/img/` (earlier drafts and client photos not currently placed):
+`bulk-carrier`, `bwms-sampling-point`, `cliffs-mist`, `coast-aerial`, `coast-california`,
+`crew-boarding`, `forest-lake`, `fremantle-harbor`, `hero-wave`, `hull-drydock`, `ocean-surface`,
+`open-ocean`, `peaks-clouds`, `port-ship`, `reef`, `reef-wall`, `vgp-regulations`. Remove before
+launch unless reinstated.
+
+**Rhythm.** Immersive and compact sections alternate: hero (photo) / introduction (centred
+statement, ivory) / areas of expertise (full-height photo bleeding to the left edge, navy) /
+regulatory frameworks (typography, paper) / panorama band / founder (photo anchored to the left
+edge, deep green) / closing band (ivory, contour signature) / footer. Contours: animated in the
+hero, static in the closing band and footer only.
+
+**Motion.** Hero lines rise in sequence; photographs open with a short clip-path reveal and settle
+from 108% scale (`.rp`); full-bleed bands drift by at most 8% of their height (`[data-parallax]`);
+expertise photos crossfade (800 ms) with a slow settle. All of it is disabled under reduced motion.
+
+**Tested** as in 3b, plus `credits.html`: all clear at the same 18 viewport/zoom configurations;
+reduced motion and JavaScript off show all content; links, anchors and assets resolve.
+
+## 3d. Refinement pass (1 December 2026, uncommitted, awaiting client review)
+
+Subtraction and finishing only; typography, navigation and section structure unchanged.
+
+- **Home:** the founder quote section ("From the boiler suit to the business suit", photo and
+  biography) is removed. The page now runs hero, introduction, areas of expertise, regulatory
+  frameworks, panorama band, closing band.
+- **About:** the World Maritime Day panel photo and the Sedona/Galapagos diptych are removed. One
+  landscape (`sedona-cathedral-rock`, captioned "Cathedral Rock, Sedona, Arizona, where Topography
+  is based") now opens "The story behind Topography". Industry involvement is typography only.
+- **Services:** the frameworks / clients / terms block and the closing band share one ivory surface
+  (`.closing`) and one contour field that rises from beneath the lists into the call to action
+  (behind the call to action only on narrow screens). Two hairlines drawn on the grid keep the two
+  parts distinct. System Approvals is on the same ivory.
+- **Contour treatment (all pages):** every static contour layer uses one reusable mask in `.topo`:
+  the artwork intersected with a horizontal and a vertical gradient (`--fx-l`, `--fx-r`, `--fy-t`,
+  `--fy-b` set the fade lengths per use). Layers sit inside their section, so no line is ever cut
+  by a section edge. Only the decorative layer is masked, never content.
+- **Hero rings:** the growing field has a soft radial edge (mask) instead of a clip circle, the
+  field thins out toward the foot of the hero, and its opacity eases out with scroll (smoothstep,
+  `--ring-o`). Shapes, colours and animation unchanged.
+- Closing bands that follow a section of the same colour use `cta--ruled` (a grid hairline instead
+  of a change of background).
+- Now unused client files: `marcie-world-maritime-day`, `marcie-panel`, `galapagos-shore`.
+- Tested: all five pages at the 18 viewport/zoom configurations listed in 3b: all clear.
+
+## 3e. Individual endings and About personality (1 December 2026, uncommitted, awaiting client review)
+
+- **Home:** closing heading is now "Start a conversation." Its contour lines are the approved
+  `contours-peak.svg` artwork inlined by `emerging_contours()` in `build.py` (56 lines, ordered
+  outward from the summit). As the band scrolls into view (`p` from 0 to 1) each line draws in over
+  its own slice of the range and the layer's opacity rises from 0.035 to 0.18; the mapping is
+  continuous both ways. The layer is masked at every edge and sits behind the content. Reduced
+  motion or no JavaScript: lines shown fully drawn.
+- **Home, Regulatory frameworks:** the left column is centred vertically on the whole group of
+  categories (`align-items: center` on the grid); stacks on mobile.
+- **Services:** ends with its own compact conclusion (`svc_close()`): "Find the right approach for
+  your operations.", one supporting line, an outlined "Contact Topography" button, on the shared
+  closing surface.
+- **About:** no closing band and no Sedona photograph. The story opens with a drawn cross-section
+  from mountains to the sea floor (`profile_svg()`, drawn once when it enters view), the story
+  gains one detail from the questionnaire (the compass in the mark as her personal reminder to stay
+  true to her direction), and the page ends on a quiet deep-green "Working principle" with "No
+  problems; only solutions." and her solution-based approach.
+- **Contact:** heading "Tell us about your project." on two deliberate lines, a very faint static
+  contour in the opening, small uppercase column labels, the details list in Caslon, and an
+  integrated form with underline-only fields and a refined focus state.
+- The generic closing band (`cta()`) has been removed; each page now has a distinct ending.
+- `sedona-cathedral-rock` is no longer used on the site and has been removed from `CREDITS`; the
+  file remains in `site/assets/img/` and can be deleted before launch.
+
+## 3f. Typography and transitions (1 December 2026, uncommitted, awaiting client review)
+
+- **Display face:** Marcellus (SIL OFL, `site/assets/fonts/marcellus-latin.woff2`, 15 KB, one weight)
+  replaces Libre Caslon Display. Chosen after rendering five candidates in the live hero (Marcellus,
+  Libre Caslon Display, Newsreader, GFS Didot, Cormorant Garamond 500): inscriptional, low contrast,
+  architectural and timeless without fragile hairlines. Display sizes reduced slightly and tracking
+  set to neutral because Marcellus sets wider. Inter remains for text, navigation and buttons.
+- **Hero actions:** left-aligned under the supporting text; "Get in touch" is a text link with an arrow.
+- **Waves into the introduction:** `.intro__field` continues the hero ring field on ivory (same
+  artwork, centre, size and growing radius, set in `layoutRings()` / `updateRings()`), tinted a muted
+  ocean, masked to the upper right of the section, with scroll-driven opacity peaking at 0.13 and
+  reaching zero before Areas of expertise. Hidden under reduced motion and without JavaScript.
+- **Home ending:** the separate closing band is gone. `footer(lead=True)` opens the home footer with
+  "Independent expertise. Global perspective." and a single "Work with Topography" arrow link, the
+  scroll-drawn contour lines (sage on dark) on the opposite side, then a grid hairline and the usual
+  footer columns. Other pages use `footer()`.
+- **Page entrances (Services, About):** the hero's rise language at 650 to 700 ms with short
+  staggers (heading, supporting text, then photograph or portrait). CSS animations under `html.enter`,
+  so they run on load, refresh and direct visits; `pageshow` replays them after back/forward cache
+  restores. Disabled under reduced motion.
+
+## 3g. About composition and Contact typewriter (1 December 2026, uncommitted, awaiting client review)
+
+- **About, Professional background:** two columns kept; the pull statement is centred vertically on
+  the whole text block (`align-self: center`).
+- **About, Industry involvement:** heading across the full width, then the four roles as a two-by-two
+  grid (role label, organisation, description); single column under 760 px.
+- **About, The story behind Topography:** centred heading and narrow introduction, then the
+  mountains-to-sea-floor drawing (`profile_svg()`) as the focal point. The three features sit at
+  x = 200, 600 and 1000 of 1200, the centres of the three four-column spans below, so a survey
+  marker and a fine leader line drop from each onto its column ("Mountains", "Coast", "Sea floor",
+  each with one line drawn from the existing story text). The line draws left to right (2.6 s) and
+  markers and columns follow in sequence (0.8 s + 0.45 s per feature). A short centred paragraph
+  closes the section. On phones the columns stack with a fine left rule and no leader lines.
+- **Contact typewriter:** the heading's characters are all laid out from the start (only opacity
+  changes), so its size is reserved; they appear on an ease-in-out curve over about 950 ms while a
+  1.5 px cursor follows and then fades. A visually hidden copy carries the heading for screen readers.
+  Supporting text and the two columns rise in as the heading completes (900 to 1080 ms); the form is
+  interactive throughout. Plays once per visit; static under reduced motion or without JavaScript
+  (with a CSS failsafe that shows every character after 2.6 s).
 
 ## 4. Functional now
 

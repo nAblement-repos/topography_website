@@ -16,10 +16,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css">
-<script>document.documentElement.classList.replace("no-js","js")</script>
+<script>document.documentElement.classList.replace("no-js","js");document.documentElement.classList.add("enter")</script>
 
 </head>
 <body>
@@ -44,70 +44,107 @@
 </header>
 
 <main id="main">
-<section class="page-hero page-hero--about on-dark">
-  <div class="topo topo--chart page-hero__topo" aria-hidden="true" data-parallax="0.1"></div>
-  <div class="wrap about-hero">
-    <div class="about-hero__copy">
-      <p class="label"><span class="label__rule" aria-hidden="true"></span><span>About</span></p>
-      <h1 class="about-hero__name"><span>Marcie M.</span> <span>Merksamer</span></h1>
-      <p class="lead">Environmental biologist and founder of Topography Consulting.</p>
+<section class="ab-hero on-dark" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="g12 ab-hero__grid">
+      <div class="ab-hero__copy">
+        <p class="kicker">Founder, Topography Consulting LLC</p>
+        <h1 class="ab-hero__name" id="about-title"><span>Marcie</span> <span>Merksamer</span></h1>
+        <p class="lead">An environmental biologist with 26 years of specialized experience in aquatic invasive species and ballast water management.</p>
+      </div>
+      <figure class="ab-hero__portrait">
+        <div class="photo"><picture><source type="image/webp" srcset="assets/img/opt/marcie-merksamer-292.webp 292w" sizes="340px"><img src="assets/img/marcie-merksamer.jpg" alt="Portrait of Marcie Merksamer" width="292" height="366" fetchpriority="high" decoding="async"></picture></div>
+      </figure>
     </div>
-    <figure class="about-hero__portrait">
-      <picture><source type="image/webp" srcset="assets/img/opt/marcie-merksamer-292.webp 292w" sizes="(min-width: 900px) 300px, 60vw"><img src="assets/img/marcie-merksamer.jpg" alt="Portrait of Marcie Merksamer" width="292" height="366" fetchpriority="high" decoding="async"></picture>
+    <ul class="g12 ab-creds">
+      <li><strong>24 years</strong>Independent environmental consultant in the maritime sector</li>
+      <li><strong>Secretary-General, BEMA</strong>Co-founder, and delegate to the International Maritime Organization</li>
+      <li><strong>B.S., Biological Sciences</strong>California Polytechnic State University, San Luis Obispo</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section bg-ivory" aria-labelledby="ab-bg-title">
+  <div class="wrap g12">
+    <div class="ab-bg__pull reveal">
+      <p class="kicker" id="ab-bg-title">Professional background</p>
+      <p class="statement">From onboard service technician to global maritime regulatory expert.</p>
+    </div>
+    <div class="ab-bg__body reveal">
+      <p>Marcie has worked as an independent environmental consultant in the maritime sector for 24 years. Much of that work has involved helping clients obtain approvals for ballast water management systems through ship classification societies and international administrations.</p>
+      <p>Managing those approvals has meant extensive research on aquatic toxicology for chemical-based systems, environmental and human health risk assessments of chemical disinfection by-products, complex regulatory agency interactions, and detailed dossier preparation and data analysis.</p>
+      <p>She is familiar with the logistics of scientific testing of treatment systems on board ships, and with their operation, maintenance, crew interaction and crew training. She now applies her ballast water expertise to current developments in biofouling management.</p>
+      <p>A primary goal in her work is to build productive working relationships between scientists, technology developers, industry and regulatory stakeholders.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-sand ab-ind" aria-labelledby="ab-ind-title">
+  <div class="wrap g12">
+    <h2 class="d2 ab-ind__title reveal" id="ab-ind-title">Industry involvement</h2>
+    
+    <div class="ab-role reveal">
+      <p class="ab-role__role">Secretary-General and co-founder, 2018</p>
+      <h3 class="d3">Biosecurity &amp; Environmental Marine Association</h3>
+      <p class="ab-role__text">BEMA is a non-profit, non-commercial and technically based association that gives equipment manufacturers and service providers in the marine biosecurity sector a unified voice. It has been granted Consultative Status with the IMO.</p>
+    </div>
+    <div class="ab-role reveal">
+      <p class="ab-role__role">BEMA delegation</p>
+      <h3 class="d3">International Maritime Organization</h3>
+      <p class="ab-role__text">Marcie represents BEMA on its delegation to the IMO and stays abreast of global regulatory developments in biosecurity.</p>
+    </div>
+    <div class="ab-role reveal">
+      <p class="ab-role__role">Co-founder, 2002, and former Vice President</p>
+      <h3 class="d3">EnviroManagement, Inc.</h3>
+      <p class="ab-role__text">An environmental services and consulting company. Topography refers clients to EnviroManagement for onboard compliance sampling and testing.</p>
+    </div>
+    <div class="ab-role reveal">
+      <p class="ab-role__role">B.S., Biological Sciences</p>
+      <h3 class="d3">California Polytechnic State University</h3>
+      <p class="ab-role__text">Concentration in Environmental Science, San Luis Obispo, California.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ab-story section bg-paper" aria-labelledby="ab-story-title">
+  <div class="wrap">
+    <header class="ab-story__intro">
+      <h2 class="d1 reveal" id="ab-story-title">The story behind Topography</h2>
+      <p class="reveal">The name reflects Marcie&rsquo;s passion for the Earth: from the mountains to the sea and every environment in between, a planet she wants to explore, protect and preserve for future generations.</p>
+    </header>
+    <figure class="profile draw">
+      <svg viewBox="0 0 1200 300" fill="none" stroke-linecap="round" focusable="false" aria-hidden="true">
+        <path class="profile__sea" d="M600 122 H1200"/>
+        <path class="profile__echo" d="M0 130 C10.0 125.7 40.8 106.0 60 104 C79.2 102.0 91.7 126.3 115 118 C138.3 109.7 177.2 58.7 200 54 C222.8 49.3 235.3 86.7 252 90 C268.7 93.3 281.7 69.7 300 74 C318.3 78.3 341.3 110.3 362 116 C382.7 121.7 403.3 105.7 424 108 C444.7 110.3 465.7 124.7 486 130 C506.3 135.3 527.0 137.3 546 140 C565.0 142.7 582.3 144.0 600 146 C617.7 148.0 633.3 149.0 652 152 C670.7 155.0 690.3 159.7 712 164 C733.7 168.3 759.0 176.3 782 178 C805.0 179.7 826.7 169.7 850 174 C873.3 178.3 897.0 194.3 922 204 C947.0 213.7 978.3 228.7 1000 232 C1021.7 235.3 1034.7 229.7 1052 224 C1069.3 218.3 1087.3 204.0 1104 198 C1120.7 192.0 1136.0 189.0 1152 188 C1168.0 187.0 1192.0 191.3 1200 192" pathLength="1"/>
+        <path class="profile__echo" d="M0 118 C10.0 113.7 40.8 94.0 60 92 C79.2 90.0 91.7 114.3 115 106 C138.3 97.7 177.2 46.7 200 42 C222.8 37.3 235.3 74.7 252 78 C268.7 81.3 281.7 57.7 300 62 C318.3 66.3 341.3 98.3 362 104 C382.7 109.7 403.3 93.7 424 96 C444.7 98.3 465.7 112.7 486 118 C506.3 123.3 527.0 125.3 546 128 C565.0 130.7 582.3 132.0 600 134 C617.7 136.0 633.3 137.0 652 140 C670.7 143.0 690.3 147.7 712 152 C733.7 156.3 759.0 164.3 782 166 C805.0 167.7 826.7 157.7 850 162 C873.3 166.3 897.0 182.3 922 192 C947.0 201.7 978.3 216.7 1000 220 C1021.7 223.3 1034.7 217.7 1052 212 C1069.3 206.3 1087.3 192.0 1104 186 C1120.7 180.0 1136.0 177.0 1152 176 C1168.0 175.0 1192.0 179.3 1200 180" pathLength="1"/>
+        <path class="profile__line" d="M0 106 C10.0 101.7 40.8 82.0 60 80 C79.2 78.0 91.7 102.3 115 94 C138.3 85.7 177.2 34.7 200 30 C222.8 25.3 235.3 62.7 252 66 C268.7 69.3 281.7 45.7 300 50 C318.3 54.3 341.3 86.3 362 92 C382.7 97.7 403.3 81.7 424 84 C444.7 86.3 465.7 100.7 486 106 C506.3 111.3 527.0 113.3 546 116 C565.0 118.7 582.3 120.0 600 122 C617.7 124.0 633.3 125.0 652 128 C670.7 131.0 690.3 135.7 712 140 C733.7 144.3 759.0 152.3 782 154 C805.0 155.7 826.7 145.7 850 150 C873.3 154.3 897.0 170.3 922 180 C947.0 189.7 978.3 204.7 1000 208 C1021.7 211.3 1034.7 205.7 1052 200 C1069.3 194.3 1087.3 180.0 1104 174 C1120.7 168.0 1136.0 165.0 1152 164 C1168.0 163.0 1192.0 167.3 1200 168" pathLength="1"/>
+        <g class="profile__mark" style="--k:0"><line x1="200" y1="40" x2="200" y2="300"/><circle cx="200" cy="30" r="4.5"/></g><g class="profile__mark" style="--k:1"><line x1="600" y1="132" x2="600" y2="300"/><circle cx="600" cy="122" r="4.5"/></g><g class="profile__mark" style="--k:2"><line x1="1000" y1="218" x2="1000" y2="300"/><circle cx="1000" cy="208" r="4.5"/></g>
+      </svg>
+      <figcaption class="g12 profile__feats"><div class="profile__feat" style="--k:0"><h3>Mountains</h3><p>Where the peaks and valleys lie, and how steep the climb will be.</p></div><div class="profile__feat" style="--k:1"><h3>Coast</h3><p>Where the coastline offers a safe haven.</p></div><div class="profile__feat" style="--k:2"><h3>Sea floor</h3><p>How deep the water runs, beneath the peaks and valleys of the waves.</p></div></figcaption>
     </figure>
-  </div>
-</section>
-
-<section class="bio">
-  <div class="wrap bio__grid">
-    <p class="statement statement--sm reveal">Twenty-six years in aquatic invasive species and ballast water management, twenty-four of them as an independent consultant.</p>
-    <p class="bio__text reveal">Her work spans ballast water system approvals, aquatic toxicology, risk assessment, onboard testing and crew training. She now applies it to biofouling management.</p>
-  </div>
-</section>
-
-<section class="story">
-  <div class="story__media reveal-img"><picture><source type="image/webp" srcset="assets/img/opt/peaks-clouds-640.webp 640w, assets/img/opt/peaks-clouds-1200.webp 1200w, assets/img/opt/peaks-clouds-2000.webp 2000w" sizes="(min-width: 900px) 66vw, 100vw"><img src="assets/img/peaks-clouds.jpg" alt="Mountain peaks rising above a sea of cloud at first light" width="2400" height="1600" loading="lazy" decoding="async" style="object-position:40% 50%"></picture></div>
-  <div class="story__panel on-dark">
-    <div class="topo topo--peak story__topo" aria-hidden="true"></div>
-    <p class="label reveal"><span class="label__rule" aria-hidden="true"></span><span>The name</span></p>
-    <h2 class="h2 reveal">Over, under, around <em>or through.</em></h2>
-    <p class="reveal">Named for the paper maps and charts Marcie uses to plan her own explorations, on land and at sea. Their lines show there is more than one way to a destination.</p>
-    <blockquote class="story__quote reveal"><p>&ldquo;No problems; only solutions.&rdquo;</p></blockquote>
-  </div>
-</section>
-
-<section class="experience">
-  <div class="wrap experience__grid">
-    <div class="experience__head">
-      <p class="label reveal"><span class="label__rule" aria-hidden="true"></span><span>Experience</span></p>
+    <div class="ab-story__close reveal">
+      <p>She plans her own explorations, on land and at sea, with paper maps and charts. Their lines also show that there is more than one way to reach a destination: over, under, around or through.</p>
+      <p>The compass at the centre of the Topography mark is personal as well. For Marcie it is a reminder to stay aligned and true to her own ethics, passions and direction.</p>
     </div>
-    <ol class="timeline">
-      <li class="reveal"><span class="timeline__when">Today</span><div><h3>Founder and Owner</h3><p>Topography Consulting LLC</p></div></li>
-      <li class="reveal"><span class="timeline__when">2018</span><div><h3>Co-founder and Secretary-General</h3><p>Biosecurity &amp; Environmental Marine Association (BEMA), with Consultative Status at the IMO</p></div></li>
-      <li class="reveal"><span class="timeline__when">2002</span><div><h3>Co-founder and former Vice President</h3><p>EnviroManagement, Inc.</p></div></li>
-      <li class="reveal"><span class="timeline__when timeline__when--sm">Education</span><div><h3>B.S., Biological Sciences</h3><p>California Polytechnic State University, San Luis Obispo</p></div></li>
-    </ol>
   </div>
 </section>
-<section class="cta cta--navy on-dark">
-  <div class="topo topo--peak cta__topo" aria-hidden="true" data-parallax="0.12"></div>
-  <div class="wrap cta__grid">
-    <h2 class="cta__title reveal">Let&rsquo;s discuss your <em>compliance</em> needs.</h2>
-    <div class="cta__side">
-      <dl class="cta__direct reveal">
-        <div><dt>Email</dt><dd><a href="mailto:marcie@topographyllc.com">marcie@topographyllc.com</a></dd></div>
-        <div><dt>Phone</dt><dd><a href="tel:+18053310740">+1 805-331-0740</a></dd></div>
-      </dl>
-      <p class="reveal"><a class="btn" href="contact.html">Get in Touch <svg class="i-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
-    </div>
+
+<section class="ab-close on-dark" aria-label="Working principle">
+  <div class="wrap g12">
+    <figure class="ab-close__quote reveal">
+      <figcaption class="kicker">Working principle</figcaption>
+      <blockquote><p class="statement hang">&ldquo;No problems; only solutions.&rdquo;</p></blockquote>
+    </figure>
+    <p class="ab-close__text reveal">Marcie describes herself as a solution-based thinker. Each engagement begins by listening to a client&rsquo;s challenges, pinch points and needs, and then finding the path to compliance.</p>
   </div>
 </section>
 </main>
 <footer class="site-footer">
   <div class="topo topo--band site-footer__topo" aria-hidden="true"></div>
-  <div class="wrap site-footer__top">
+  <div class="wrap g12 site-footer__top">
     <div class="site-footer__brand">
       <img src="assets/logo/Topography-Logo-White-Knockout.svg" alt="Topography Consulting LLC" width="152" height="132" loading="lazy">
+      <p>Environmental Compliance Solutions</p>
     </div>
     <nav class="site-footer__nav" aria-label="Footer">
       <p class="site-footer__h">Pages</p>
@@ -130,7 +167,7 @@
   </div>
   <div class="wrap site-footer__base">
     <p>&copy; <span data-year>2026</span> Topography Consulting LLC</p>
-    <p>Environmental Compliance Solutions</p>
+    <p><a href="credits.html">Photography credits</a></p>
   </div>
 </footer>
 <script src="assets/js/main.js" defer></script>

@@ -10,7 +10,7 @@ Items marked **Blocks launch** must be settled before the site goes live on the 
 | 1 | Final website design | Redesign ready for review on a local or staging URL | Approval, or change requests |
 | 2 | Condensed copy | All visible copy shortened by about 45%. Wording drawn from the questionnaire and bio | Read every page and approve or correct |
 | 3 | Headshot | Using a 550 × 366 px crop from the bio document; soft on modern screens | A high-resolution original (at least 1200 px on the short side), plus approval of the crop |
-| 4 | Photography and usage rights | 9 stock photos came with the draft; their source and licence are unknown. No ship-hull or onboard photo | Confirm the licences or supply or approve replacements. Her own Sedona and Arizona photos are welcome on About |
+| 4 | Photography and usage rights | Third design pass: general maritime and landscape photography is now 13 openly licensed photos from Wikimedia Commons (CC0, CC BY 4.0, CC BY-SA 3.0/4.0), all credited on `credits.html` as their licences require. Her own photos remain where she is introduced (portrait, two World Maritime Day photos) plus her Galápagos photo on About. The Drive zip saved locally on 1 Dec 2026 is corrupted, so her other Drive photos were not reviewed. | Approve the photography direction and the public credits page (or a different attribution approach). Confirm the Galápagos photo and the three of her are hers to publish. If she prefers her own photos in place of any licensed one (for example "Japan Testing" for System Approvals, or her own Sedona photo), re-share the Drive folder intact |
 | 5 | Domain ownership and DNS provider | `topographyllc.com` is assumed; registrar and DNS host unknown | Registrar and DNS login (or a contact), and who manages the email records |
 | 6 | Preferred address | Recommend `www.topographyllc.com`, with the bare domain redirecting to it | Choose `www` or the bare domain |
 | 7 | Hosting arrangement | `vercel.json` prepared; no account created, nothing deployed | Approve the host and who pays for it (commercial use needs a paid Vercel plan; Netlify's free tier also works) |
@@ -25,7 +25,7 @@ Items marked **Blocks launch** must be settled before the site goes live on the 
 | 11 | BEMA references | About timeline (co-founder, Secretary-General, IMO delegation) and "Industry associations, including BEMA" on Services. No BEMA logo used | Approve; confirm whether the BEMA logo should appear (needs BEMA's permission) |
 | 12 | Privacy policy | None, and no privacy link in the footer. The site sets no cookies and has no analytics | Decide whether one is wanted, especially if a form service or analytics is added later |
 | 13 | Horizontal header logo | Header uses the approved emblem and wordmark vectors side by side (a new arrangement, same artwork) | Approve the horizontal lockup, or ask for the stacked logo |
-| 14 | "Boiler suit to business suit" quote | Used as a pull quote on the homepage, quoted as she wrote it | Confirm she is comfortable with it (she called it "kinda corny") |
+| 14 | "Boiler suit to business suit" quote | Removed from the homepage at Nablement's request (1 Dec 2026); not used anywhere on the site | None |
 | 15 | EPA Vessel General Permit wording | Listed as a framework she works with; no claim about its current status | Confirm the wording is current |
 | 16 | Maintenance responsibility | Not agreed | Who updates content, renews the domain and hosting, and monitors the form inbox |
 

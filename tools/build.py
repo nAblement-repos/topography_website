@@ -51,12 +51,15 @@ def _dims(name):
     raise ValueError(name)
 
 
-def pic(name, alt, sizes, cls="", eager=False, pos=None):
+def pic(name, alt, sizes, cls="", eager=False, pos=None, early=False):
     w, h = _dims(name)
     widths = sorted(int(re.search(r"-(\d+)\.webp$", p).group(1))
                     for p in glob.glob(os.path.join(SITE, "assets/img/opt", name + "-*.webp")))
     srcset = ", ".join(f"assets/img/opt/{name}-{x}.webp {x}w" for x in widths)
-    load = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
+    # eager: above-the-fold (high priority). early: fetched right away but at low
+    # priority, for images that must be ready before they are shown (crossfades).
+    load = ('fetchpriority="high" decoding="async"' if eager else
+            'fetchpriority="low" decoding="async"' if early else 'loading="lazy" decoding="async"')
     style = f' style="object-position:{pos}"' if pos else ""
     c = f' class="{cls}"' if cls else ""
     return (f'<picture><source type="image/webp" srcset="{srcset}" sizes="{sizes}">'
@@ -153,10 +156,10 @@ def head(title, desc, path, extra="", preload=""):
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 {preload}<link rel="stylesheet" href="assets/css/styles.css">
-<script>document.documentElement.classList.replace("no-js","js")</script>
+<script>document.documentElement.classList.replace("no-js","js");document.documentElement.classList.add("enter")</script>
 {extra}
 </head>
 <body>
@@ -190,24 +193,66 @@ def header(active):
 '''
 
 
-def label(n, text, cls=""):
-    """Small expanded-sans section label with an index number and hairline."""
-    num = f'<span class="label__n">{n}</span>' if n else ""
-    c = f" {cls}" if cls else ""
-    return f'<p class="label{c}">{num}<span class="label__rule" aria-hidden="true"></span><span>{text}</span></p>'
+def topo(kind, cls=""):
+    """Static contour signature drawn as a CSS mask (closing band and footer only)."""
+    return f'<div class="topo topo--{kind}{(" " + cls) if cls else ""}" aria-hidden="true"></div>'
 
 
-def topo(kind, cls="", parallax=None):
-    """Decorative contour layer, drawn as a CSS mask so each section can tint it."""
-    p = f' data-parallax="{parallax}"' if parallax else ""
-    return f'<div class="topo topo--{kind}{(" " + cls) if cls else ""}" aria-hidden="true"{p}></div>'
 
 
-FOOTER = f'''<footer class="site-footer">
-  {topo("band", "site-footer__topo")}
-  <div class="wrap site-footer__top">
+def svc_close():
+    """Services only: a compact conclusion on the shared closing surface."""
+    return f'''<section class="svc-close" aria-labelledby="svc-close-title">
+  <div class="wrap g12">
+    <h2 class="d2 svc-close__title reveal" id="svc-close-title">Find the right approach for your operations.</h2>
+    <div class="svc-close__side reveal">
+      <p>Specialized consulting tailored to your vessels, regulatory requirements and operational priorities.</p>
+      <a class="btn btn--outline" href="contact.html">Contact Topography {ARROW}</a>
+    </div>
+  </div>
+</section>
+'''
+
+
+# ---------------------------------------------------------------------------
+# Home closing band: the approved contour artwork, inlined and split into its
+# individual contour lines so they can draw in as the visitor scrolls. Lines
+# are ordered outward from the summit, so the pattern emerges from the centre.
+# ---------------------------------------------------------------------------
+def emerging_contours():
+    src = open(os.path.join(SITE, "assets/img/contours-peak.svg")).read()
+    lines = []
+    for width, d in re.findall(r'<path stroke-width="([^"]+)" d="([^"]+)"', src):
+        for sub in re.split(r"(?=M)", d):
+            sub = sub.strip()
+            if not sub:
+                continue
+            nums = [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", sub)]
+            xs, ys = nums[0::2], nums[1::2]
+            cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
+            dist = ((cx - 470) ** 2 + (cy - 400) ** 2) ** .5
+            lines.append((dist, width, sub))
+    lines.sort()
+    far = lines[-1][0] or 1
+    paths = "".join(f'<path d="{d}" stroke-width="{w}" pathLength="1" style="--o:{dist / far:.3f}"/>' for dist, w, d in lines)
+    return (f'<div class="emerge" aria-hidden="true" data-emerge><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" '
+            f'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" focusable="false">{paths}</svg></div>')
+
+
+def footer(lead=False):
+    """Site footer. On the home page (lead=True) it opens with the closing invitation and the
+    contour lines that emerge with scroll, so the end of the page is one composition."""
+    lead_html = f'''{emerging_contours()}
+  <div class="wrap g12 site-footer__lead" data-emerge-root>
+    <h2 class="site-footer__title reveal"><span>Independent expertise.</span> <span>Global perspective.</span></h2>
+    <p class="site-footer__invite reveal"><a class="arrow-link" href="contact.html"><span>Work with Topography</span>{ARROW}</a></p>
+  </div>'''
+    return f'''<footer class="site-footer{' site-footer--home' if lead else ''}">
+  {lead_html if lead else topo("band", "site-footer__topo")}
+  <div class="wrap g12 site-footer__top">
     <div class="site-footer__brand">
       <img src="assets/logo/Topography-Logo-White-Knockout.svg" alt="Topography Consulting LLC" width="152" height="132" loading="lazy">
+      <p>Environmental Compliance Solutions</p>
     </div>
     <nav class="site-footer__nav" aria-label="Footer">
       <p class="site-footer__h">Pages</p>
@@ -230,7 +275,7 @@ FOOTER = f'''<footer class="site-footer">
   </div>
   <div class="wrap site-footer__base">
     <p>&copy; <span data-year>{YEAR}</span> Topography Consulting LLC</p>
-    <p>Environmental Compliance Solutions</p>
+    <p><a href="credits.html">Photography credits</a></p>
   </div>
 </footer>
 <script src="assets/js/main.js" defer></script>
@@ -239,26 +284,50 @@ FOOTER = f'''<footer class="site-footer">
 '''
 
 
-def cta(tone="forest", title="Let&rsquo;s discuss your <em>compliance</em> needs."):
-    return f'''<section class="cta cta--{tone} on-dark">
-  {topo("peak", "cta__topo", parallax="0.12")}
-  <div class="wrap cta__grid">
-    <h2 class="cta__title reveal">{title}</h2>
-    <div class="cta__side">
-      <dl class="cta__direct reveal">
-        <div><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
-        <div><dt>Phone</dt><dd><a href="tel:{PHONE_HREF}">{PHONE_DISPLAY}</a></dd></div>
-      </dl>
-      <p class="reveal"><a class="btn" href="contact.html">Get in Touch {ARROW}</a></p>
-    </div>
-  </div>
-</section>
-'''
+# ---------------------------------------------------------------------------
+# About: a cross-section from the mountains to the sea floor, drawn once as it
+# comes into view. Smooth curve through hand-placed points (Catmull-Rom).
+# ---------------------------------------------------------------------------
+def _smooth(pts):
+    d = f"M{pts[0][0]} {pts[0][1]}"
+    for i in range(len(pts) - 1):
+        p0 = pts[i - 1] if i else pts[i]; p1 = pts[i]; p2 = pts[i + 1]; p3 = pts[i + 2] if i + 2 < len(pts) else p2
+        c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
+        c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
+        d += f" C{c1[0]:.1f} {c1[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {p2[0]} {p2[1]}"
+    return d
 
 
-# ---------------------------------------------------------------------------
-# Structured data (facts supplied by the client only)
-# ---------------------------------------------------------------------------
+def profile_svg():
+    """Mountains, coast and sea floor. The three features sit at x = 200, 600 and 1000 of 1200, the
+    centres of the three four-column spans below, so each survey marker and leader line drops onto
+    its own column. The line draws left to right; markers and columns follow in sequence (CSS)."""
+    land = [(0, 106), (60, 80), (115, 94), (200, 30), (252, 66), (300, 50), (362, 92), (424, 84), (486, 106),
+            (546, 116), (600, 122), (652, 128), (712, 140), (782, 154), (850, 150), (922, 180), (1000, 208),
+            (1052, 200), (1104, 174), (1152, 164), (1200, 168)]
+    echo1 = [(x, y + 12) for x, y in land]
+    echo2 = [(x, y + 24) for x, y in land]
+    feats = [(200, 30), (600, 122), (1000, 208)]
+    marks = "".join(f'<g class="profile__mark" style="--k:{k}"><line x1="{x}" y1="{y + 10}" x2="{x}" y2="300"/>'
+                    f'<circle cx="{x}" cy="{y}" r="4.5"/></g>' for k, (x, y) in enumerate(feats))
+    cols = [
+        ("Mountains", "Where the peaks and valleys lie, and how steep the climb will be."),
+        ("Coast", "Where the coastline offers a safe haven."),
+        ("Sea floor", "How deep the water runs, beneath the peaks and valleys of the waves."),
+    ]
+    feat_html = "".join(f'<div class="profile__feat" style="--k:{k}"><h3>{h}</h3><p>{d}</p></div>' for k, (h, d) in enumerate(cols))
+    return f'''<figure class="profile draw">
+      <svg viewBox="0 0 1200 300" fill="none" stroke-linecap="round" focusable="false" aria-hidden="true">
+        <path class="profile__sea" d="M600 122 H1200"/>
+        <path class="profile__echo" d="{_smooth(echo2)}" pathLength="1"/>
+        <path class="profile__echo" d="{_smooth(echo1)}" pathLength="1"/>
+        <path class="profile__line" d="{_smooth(land)}" pathLength="1"/>
+        {marks}
+      </svg>
+      <figcaption class="g12 profile__feats">{feat_html}</figcaption>
+    </figure>'''
+
+
 def jsonld():
     data = {
         "@context": "https://schema.org", "@type": "ProfessionalService",
@@ -278,100 +347,131 @@ def jsonld():
     return '<script type="application/ld+json">' + json.dumps(data, separators=(",", ":")) + "</script>"
 
 
+# ---------------------------------------------------------------------------
+# Photography. No editorial photograph appears on more than one page.
+#   home      fjord-tip (hero), cargo-ship-aerial, hull-drydock-barge,
+#             container-port-aerial, arctic-container-ship (expertise),
+#             cargo-ship-panorama (band)
+#   services  pier-aerial (opening), ballast-discharge, hull-inspection,
+#             harbour-dusk (band), bulk-carrier-bridge
+#   about     marcie-merksamer (portrait)
+# Licensed photographs (Wikimedia Commons); listed on credits.html:
+# (file, original title, author, licence, source page)
+# ---------------------------------------------------------------------------
+CREDITS = [
+    ('fjord-tip', 'Tip of the fjord-Abstract.jpg', 'Marius Valen', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Tip_of_the_fjord-Abstract.jpg'),
+    ('cargo-ship-aerial', 'Aerial photograph of a cargo ship.jpg', 'Wilfredor', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_a_cargo_ship.jpg'),
+    ('hull-drydock-barge', 'Tank Barge GM 11105 in Dry Dock.jpg', 'GuavaTrain', 'CC0', 'https://commons.wikimedia.org/wiki/File:Tank_Barge_GM_11105_in_Dry_Dock.jpg'),
+    ('container-port-aerial', 'MAERSK HANOI Container Ship (Port Koper SIKOP, 2023).jpg', 'Petar Milošević', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:MAERSK_HANOI_Container_Ship_(Port_Koper_SIKOP,_2023).jpg'),
+    ('arctic-container-ship', '2017-09-25 01 NUKA ARCTICA - IMO 9100231 - Sikuki Nuuk, Greenland.jpg', 'Gordon Leggett', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:2017-09-25_01_NUKA_ARCTICA_-_IMO_9100231_-_Sikuki_Nuuk,_Greenland.jpg'),
+    ('cargo-ship-panorama', '2023-05-18 01 NCL IKORNNES – IMO 9347798.jpg', 'Gordon Leggett', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:2023-05-18_01_NCL_IKORNNES_%E2%80%93_IMO_9347798.jpg'),
+    ('pier-aerial', 'Construction of deepwater pier number 38 (5).jpg', 'IvanStudenov', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Construction_of_deepwater_pier_number_38_(5).jpg'),
+    ('ballast-discharge', 'Tugboat Boss discharging ballast water before departure.jpg', 'W.carter', 'CC0', 'https://commons.wikimedia.org/wiki/File:Tugboat_Boss_discharging_ballast_water_before_departure.jpg'),
+    ('hull-inspection', 'Inspection du sondeur sous la coque de la Thalassa dans le port de Brest (Ifremer 00567-67907 - 24981).jpg', 'Olivier Dugornay (Ifremer)', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Inspection_du_sondeur_sous_la_coque_de_la_Thalassa_dans_le_port_de_Brest_(Ifremer_00567-67907_-_24981).jpg'),
+    ('harbour-dusk', 'Sète Harbour Sunset 04.jpg', 'Christian Ferrer', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:S%C3%A8te_Harbour_Sunset_04.jpg'),
+    ('bulk-carrier-bridge', 'Bufflehead-Tacony-MT.jpg', 'Chuck Homler, Focus On Wildlife', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Bufflehead-Tacony-MT.jpg'),
+]
+LICENCE_URL = {
+    "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
+}
+
+
 # =====================================================================
 # HOME
 # =====================================================================
 EXPERTISE = [
-    ("ballast-water", "Ballast Water Management", "port-ship", "62% 50%",
+    ("ballast-water", "Ballast Water Management", "cargo-ship-aerial", "50% 40%",
+     "A cargo ship under way on open water, seen from above",
      "IMO Convention, US Coast Guard and EPA requirements, from management plans to day-to-day compliance."),
-    ("biofouling", "Biofouling Management", "reef-wall", "40% 50%",
+    ("biofouling", "Biofouling Management", "hull-drydock-barge", "40% 55%",
+     "A weathered hull in dry dock",
      "Preparing for international hull biofouling requirements as they develop."),
-    ("regulatory", "Regulatory Compliance", "open-ocean", "50% 50%",
+    ("regulatory", "Regulatory Compliance", "container-port-aerial", "55% 50%",
+     "A container ship alongside a port terminal, seen from above",
      "IMO, USCG, EPA, national, regional and classification society requirements."),
-    ("programs", "Compliance Programs", "coast-aerial", "50% 40%",
+    ("programs", "Compliance Programs", "arctic-container-ship", "50% 55%",
+     "A container ship working cargo beneath snow-covered mountains",
      "Programs, training and monitoring for ships, managed from scope to completion."),
 ]
 
 exp_articles = "".join(f'''
       <article class="exp__item" data-exp="{i}">
-        <figure class="exp__thumb">{pic(img, "", "(min-width: 1000px) 1px, 100vw", pos=pos)}</figure>
-        <p class="exp__n" aria-hidden="true">{i + 1:02d}</p>
+        <div class="exp__thumb photo">{pic(img, alt, "(min-width: 1000px) 1px, 100vw", pos=pos)}</div>
         <h3 class="exp__title">{title}</h3>
         <p class="exp__text">{text}</p>
         <a class="link" href="services.html#{key}">Learn more {ARROW}</a>
-      </article>''' for i, (key, title, img, pos, text) in enumerate(EXPERTISE))
+      </article>''' for i, (key, title, img, pos, alt, text) in enumerate(EXPERTISE))
 exp_media = "".join(f'''
-          <div class="exp__img{' is-active' if i == 0 else ''}" data-exp-img="{i}">{pic(img, "", "(min-width: 1000px) 42vw, 1px", pos=pos)}</div>'''
-                    for i, (key, title, img, pos, text) in enumerate(EXPERTISE))
-exp_ticks = "".join(f'<li class="{"is-active" if i == 0 else ""}" data-exp-tick="{i}"><span>{i + 1:02d}</span>{title}</li>'
-                    for i, (key, title, img, pos, text) in enumerate(EXPERTISE))
+          <div class="exp__img{' is-active' if i == 0 else ''}" data-exp-img="{i}">{pic(img, "", "(min-width: 1000px) 56vw, 1px", pos=pos, early=True)}</div>'''
+                    for i, (key, title, img, pos, alt, text) in enumerate(EXPERTISE))
+exp_ticks = "".join(f'<li class="{"is-active" if i == 0 else ""}" data-exp-tick="{i}"></li>' for i in range(len(EXPERTISE)))
 
 FRAMEWORKS = ["International Maritime Organization (IMO)", "IMO Ballast Water Management Convention",
               "United States Coast Guard (USCG)", "US Environmental Protection Agency (EPA)",
               "EPA Vessel General Permit", "National and regional authorities", "Classification societies"]
+FRAMEWORK_GROUPS = [
+    ("International", FRAMEWORKS[0:2]),
+    ("United States", FRAMEWORKS[2:5]),
+    ("National, regional and class", ["National and regional authorities", "Ship classification societies"]),
+]
 
 home = head("Topography Consulting | Maritime Environmental Compliance",
             "Ballast water management, biofouling management and maritime environmental compliance consulting. IMO, USCG and EPA expertise from an independent consultant with 26 years in the field.",
             "", extra=jsonld(),
-            preload='<link rel="preload" as="image" type="image/webp" href="assets/img/opt/ocean-surface-1200.webp" imagesrcset="assets/img/opt/ocean-surface-640.webp 640w, assets/img/opt/ocean-surface-1200.webp 1200w, assets/img/opt/ocean-surface-2000.webp 2000w" imagesizes="100vw" fetchpriority="high">\n'
+            preload='<link rel="preload" as="image" type="image/webp" href="assets/img/opt/fjord-tip-1200.webp" imagesrcset="assets/img/opt/fjord-tip-640.webp 640w, assets/img/opt/fjord-tip-1200.webp 1200w, assets/img/opt/fjord-tip-2000.webp 2000w" imagesizes="100vw" fetchpriority="high">\n'
             ) + header("home") + f'''
 <main id="main">
 <section class="hero on-dark" data-hero>
-  <div class="hero__media">{pic("ocean-surface", "", "100vw", eager=True, pos="50% 70%")}</div>
+  <div class="hero__media">{pic("fjord-tip", "", "100vw", eager=True, pos="60% 50%")}</div>
   <div class="hero__grain" aria-hidden="true"></div>
-  <div class="hero__graticule" aria-hidden="true"></div>
   <div class="hero__field" aria-hidden="true"><div class="hero__rings" data-rings></div></div>
   <div class="wrap hero__grid">
     <div class="hero__copy">
-      {label("", "Environmental Compliance Solutions", "hero__label")}
-      <h1 class="hero__title"><span class="l">Navigating</span> <span class="l">complexity.</span> <span class="l l--em"><em>Charting</em> solutions.</span></h1>
+      <p class="kicker hero__tagline">Environmental Compliance Solutions</p>
+      <h1 class="hero__title"><span class="l">Expertise beyond</span> <span class="l">the surface.</span></h1>
       <div class="hero__foot">
-        <p class="hero__lede">Ballast water and biofouling compliance for the global maritime industry.</p>
+        <p class="hero__lede">Independent consulting in maritime environmental compliance, specializing in ballast water management, biofouling and marine biosecurity.</p>
         <div class="actions">
-          <a class="btn" href="services.html">Explore Services {ARROW}</a>
-          <a class="link" href="contact.html">Get in Touch</a>
+          <a class="btn" href="services.html">Explore services {ARROW}</a>
+          <a class="link link--arrow" href="contact.html">Get in touch {ARROW}</a>
         </div>
       </div>
     </div>
     <div class="hero__mark">{mark_svg()}</div>
   </div>
   <div class="hero__legend">
-    <div class="wrap hero__legend-inner">
-      <ol>
-        <li><a href="services.html#ballast-water"><span>01</span>Ballast water</a></li>
-        <li><a href="services.html#biofouling"><span>02</span>Biofouling</a></li>
-        <li><a href="services.html#regulatory"><span>03</span>Regulatory compliance</a></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="intro">
-  {topo("chart", "intro__topo", parallax="-0.06")}
-  <div class="wrap intro__grid">
-    <p class="statement reveal">Independent consulting on the environmental rules that govern&nbsp;ships.</p>
-    <ul class="facts">
-      <li class="reveal"><strong>26</strong><span>Years in ballast water management</span></li>
-      <li class="reveal"><strong>IMO</strong><span>Regulatory work at the International Maritime Organization</span></li>
-      <li class="reveal"><strong>Global</strong><span>Clients worldwide</span></li>
+    <ul class="wrap">
+      <li>26 years in ballast water management</li>
+      <li>Represents BEMA at the International Maritime Organization</li>
+      <li>Clients worldwide</li>
     </ul>
   </div>
 </section>
 
-<section class="expertise on-dark" data-exp-root>
-  {topo("soft", "expertise__topo")}
+<section class="intro section bg-ivory" aria-label="Introduction">
+  <div class="intro__field" aria-hidden="true"><div class="intro__rings" data-rings-intro></div></div>
   <div class="wrap">
-    <header class="expertise__head">
-      {label("", "Areas of expertise", "reveal")}
+    <p class="kicker reveal">Topography Consulting LLC</p>
+    <p class="statement reveal">A specialized environmental compliance consultancy for the maritime industry, managing the biosecurity risks of aquatic invasive species that ships can carry around the world.</p>
+    <p class="intro__sub reveal">Working with shipowners, technology developers, equipment manufacturers, maritime service providers and regulatory bodies.</p>
+    <p class="reveal"><a class="link" href="about.html">About Topography {ARROW}</a></p>
+  </div>
+</section>
+
+<section class="expertise on-dark" data-exp-root aria-labelledby="exp-title">
+  <div class="wrap">
+    <header class="g12 expertise__head">
+      <div><p class="kicker reveal">Areas of expertise</p><h2 class="d2 reveal" id="exp-title">Ballast water and biofouling, from regulation to the ship.</h2></div>
+      <p class="reveal">Ballast water management and biofouling management are Topography&rsquo;s core specializations, supported by regulatory and compliance program work.</p>
     </header>
     <div class="exp">
       <div class="exp__aside" aria-hidden="true">
-        <div class="exp__frame">
-          <div class="exp__media">{exp_media}
-            {topo("hero", "exp__overlay")}
-          </div>
-          <ol class="exp__ticks">{exp_ticks}</ol>
+        <div class="exp__media">{exp_media}
         </div>
+        <ol class="exp__ticks">{exp_ticks}</ol>
       </div>
       <div class="exp__list">{exp_articles}
       </div>
@@ -379,29 +479,22 @@ home = head("Topography Consulting | Maritime Environmental Compliance",
   </div>
 </section>
 
-<section class="frames on-dark">
-  <div class="frames__media" data-parallax="0.08">{pic("hero-wave", "", "100vw", pos="50% 45%")}</div>
-  {topo("band", "frames__topo")}
-  <div class="wrap frames__grid">
-    <h2 class="h2 reveal">Regulatory frameworks</h2>
-    <ul class="frames__list reveal">{"".join(f"<li>{f}</li>" for f in FRAMEWORKS)}</ul>
-  </div>
-</section>
-
-<section class="founder">
-  <div class="wrap founder__grid">
-    <figure class="founder__portrait reveal">
-      {topo("peak", "founder__plate")}
-      {pic("marcie-merksamer", "Marcie Merksamer, founder of Topography Consulting", "(min-width: 900px) 300px, 60vw")}
-    </figure>
-    <div class="founder__text">
-      <blockquote class="founder__quote reveal"><p>&ldquo;We&rsquo;ve done everything from the boiler suit to the business&nbsp;suit.&rdquo;</p></blockquote>
-      <p class="founder__by reveal">Marcie M. Merksamer<span>Founder, environmental biologist</span></p>
-      <p class="reveal"><a class="link" href="about.html">About Marcie {ARROW}</a></p>
+<section class="frames section--compact bg-paper" aria-labelledby="frames-title">
+  <div class="wrap g12">
+    <div class="frames__head reveal">
+      <p class="kicker">Regulatory frameworks</p>
+      <h2 class="d2" id="frames-title">The requirements we work with every day.</h2>
+      <p>Support for compliance with international, national and regional rules for ballast water and biofouling management on ships.</p>
+    </div>
+    <div class="frames__groups reveal">{"".join(f"""
+      <div class="frames__group"><h3>{g}</h3><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></div>""" for g, items in FRAMEWORK_GROUPS)}
     </div>
   </div>
 </section>
-''' + cta("forest") + "</main>\n" + FOOTER
+
+<div class="band" data-parallax aria-hidden="true">{pic("cargo-ship-panorama", "", "100vw", pos="50% 55%")}</div>
+
+''' + "</main>\n" + footer(lead=True)
 
 
 # =====================================================================
@@ -424,52 +517,114 @@ SERVICE_DETAIL = [
      ["Class and administration approvals", "Aquatic toxicology", "Disinfection by-product risk assessment",
       "Dossiers and data analysis", "Onboard testing logistics"]),
 ]
+SVC_TEXT = {
+    "ballast-water": "Support for compliance with the ballast water requirements of the International Maritime Organization, the US Coast Guard, the US Environmental Protection Agency, national and regional authorities and ship classification societies.",
+    "biofouling": "Hull biofouling is the other main route by which ships carry aquatic invasive species. Topography is involved in the development of international biofouling management regulations and brings more than two decades of ballast water experience to the work.",
+    "programs": "Environmental compliance programs for ships, from ballast water management plans and contingency planning to monitoring and crew training, managed with honesty and integrity and as efficiently as the work allows.",
+    "approvals": "Approvals for ballast water management systems through classification societies and international administrations, with in-depth knowledge of chemical-based systems and the chemistry, aquatic toxicology and human health questions that come with them.",
+}
 
 
-def svc_block(i, key, title, summary, items):
-    lis = "".join(f"<li>{x}</li>" for x in items)
+def svc_list(items):
+    return '<ul class="svc__list svc__list--2">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
+
+
+def svc_sections():
+    (k1, t1, s1, l1), (k2, t2, s2, l2), (k3, t3, s3, l3), (k4, t4, s4, l4) = SERVICE_DETAIL
     return f'''
-    <article class="sv reveal" id="{key}" aria-labelledby="{key}-title">
-      <p class="sv__n" aria-hidden="true">{i + 1:02d}</p>
-      <div class="sv__head">
-        <h2 class="sv__title" id="{key}-title">{title}</h2>
-        <p class="sv__summary">{summary}</p>
-      </div>
-      <ul class="sv__list">{lis}</ul>
-    </article>'''
+<section class="svc svc--split" id="{k1}" aria-labelledby="{k1}-title">
+  <div class="svc__body reveal">
+    <h2 class="d2 svc__title" id="{k1}-title">{t1}</h2>
+    <p class="svc__lead">{s1}</p>
+    <p class="svc__text">{SVC_TEXT[k1]}</p>
+    {svc_list(l1)}
+  </div>
+  <div class="photo-wrap"><div class="photo rp">{pic("ballast-discharge", "A tugboat discharging ballast water over its side before departure", "(min-width: 1000px) 50vw, 100vw", pos="45% 60%")}</div></div>
+</section>
+
+<section class="svc svc--offset section on-dark bg-navy" id="{k2}" aria-labelledby="{k2}-title">
+  <div class="wrap g12 svc__grid">
+    <figure>
+      <div class="photo rp">{pic("hull-inspection", "A diver inspecting equipment beneath the hull of a research vessel", "(min-width: 1000px) 56vw, 100vw", pos="50% 45%")}</div>
+      <figcaption class="caption">Hull inspection beneath the research vessel Thalassa, Brest</figcaption>
+    </figure>
+    <div class="svc__body reveal">
+      <h2 class="d2 svc__title" id="{k2}-title">{t2}</h2>
+      <p class="svc__lead">{s2}</p>
+      <p class="svc__text">{SVC_TEXT[k2]}</p>
+      <ul class="svc__list">{"".join(f"<li>{x}</li>" for x in l2)}</ul>
+    </div>
+  </div>
+</section>
+
+<div class="band" data-parallax aria-hidden="true">{pic("harbour-dusk", "", "100vw", pos="50% 55%")}</div>
+
+<section class="svc svc--text section bg-sand" id="{k3}" aria-labelledby="{k3}-title">
+  <div class="wrap g12">
+    <div class="svc__head reveal">
+      <h2 class="d1 svc__title" id="{k3}-title">{t3}</h2>
+    </div>
+    <div class="svc__body reveal">
+      <p class="svc__lead">{s3}</p>
+      <p class="svc__text">{SVC_TEXT[k3]}</p>
+      {svc_list(l3)}
+    </div>
+  </div>
+</section>
+
+<section class="svc svc--wide section bg-ivory" id="{k4}" aria-labelledby="{k4}-title">
+  <div class="wrap g12 svc__grid">
+    <div class="svc__main reveal">
+      <h2 class="d2 svc__title" id="{k4}-title">{t4}</h2>
+      <p class="statement">{s4}</p>
+      <p class="svc__text">{SVC_TEXT[k4]}</p>
+      {svc_list(l4)}
+    </div>
+    <figure>
+      <div class="photo rp">{pic("bulk-carrier-bridge", "A bulk carrier passing through an open bascule bridge, seen from above", "(min-width: 1000px) 32vw, 100vw", pos="50% 70%")}</div>
+    </figure>
+  </div>
+</section>'''
 
 
-svc_index = "".join(f'<li><a href="#{k}"><span>{i + 1:02d}</span>{t}</a></li>' for i, (k, t, *_r) in enumerate(SERVICE_DETAIL))
+svc_toc = "".join(f'<li><a href="#{k}">{t} {ARROW}</a></li>' for k, t, s, _l in SERVICE_DETAIL)
 
 services = head("Services | Ballast Water &amp; Biofouling Management Consulting",
                 "Ballast water management (IMO BWM Convention, US Coast Guard, EPA Vessel General Permit), hull biofouling management, compliance programs and BWMS approvals for the maritime industry.",
                 "services.html") + header("services") + f'''
 <main id="main">
-<section class="page-hero page-hero--split on-dark">
-  {topo("hero", "page-hero__topo")}
-  <div class="wrap page-hero__grid">
+<section class="page-hero page-hero--split on-dark" aria-labelledby="svc-title">
+  <div class="wrap g12">
     <div class="page-hero__copy">
-      {label("", "Services")}
-      <h1 class="h1">Specialized expertise. <em>Practical solutions.</em></h1>
-      <ol class="page-hero__index">{svc_index}</ol>
+      <p class="kicker">Services</p>
+      <h1 class="d1" id="svc-title">Ballast water, biofouling and the rules that govern them.</h1>
     </div>
-  </div>
-  <div class="page-hero__media reveal-img">{pic("port-ship", "A loaded container ship alongside at a working port", "(min-width: 900px) 45vw, 100vw", eager=True, pos="58% 50%")}</div>
-</section>
-
-<section class="svcs">
-  <div class="wrap">''' + "".join(svc_block(i, *s) for i, s in enumerate(SERVICE_DETAIL)) + f'''
+    <p class="lead page-hero__aside">Consulting for shipowners, technology developers, equipment manufacturers, maritime service providers and regulatory bodies.</p>
   </div>
 </section>
+<div class="band band--tall" data-parallax aria-hidden="true">{pic("pier-aerial", "", "100vw", eager=True, pos="50% 50%")}</div>
 
-<section class="facts-grid" id="regulatory" aria-label="Frameworks, clients and terms">
-  <div class="wrap facts-grid__inner">
+<section class="svc-toc section bg-ivory" aria-label="Overview">
+  <div class="wrap g12">
+    <div class="svc-toc__lead reveal">
+      <p class="statement">Support for achieving and maintaining compliance with global ballast water and biofouling management regulations.</p>
+      <p class="svc-toc__sub">Every engagement is scoped to the project and billed at an hourly consulting rate. There are no fixed packages.</p>
+    </div>
+    <ol class="svc-toc__list reveal">{svc_toc}</ol>
+  </div>
+</section>
+''' + svc_sections() + f'''
+
+<div class="closing">
+  {topo("peak", "closing__topo")}
+<section class="svc-facts" id="regulatory" aria-label="Frameworks, clients and terms">
+  <div class="wrap g12 svc-facts__inner">
     <div class="reveal">
-      <h2 class="facts-grid__h">Regulatory frameworks</h2>
+      <h2 class="d3">Regulatory frameworks</h2>
       <ul>{"".join(f"<li>{f}</li>" for f in FRAMEWORKS)}</ul>
     </div>
     <div class="reveal">
-      <h2 class="facts-grid__h">Who we work with</h2>
+      <h2 class="d3">Who we work with</h2>
       <ul>
         <li>Shipowners and operators</li>
         <li>Technology developers</li>
@@ -480,7 +635,7 @@ services = head("Services | Ballast Water &amp; Biofouling Management Consulting
       </ul>
     </div>
     <div class="reveal">
-      <h2 class="facts-grid__h">Terms</h2>
+      <h2 class="d3">Terms</h2>
       <ul>
         <li>Scoped per project</li>
         <li>Hourly consulting rate</li>
@@ -490,62 +645,99 @@ services = head("Services | Ballast Water &amp; Biofouling Management Consulting
     </div>
   </div>
 </section>
-''' + cta("ocean") + "</main>\n" + FOOTER
+''' + svc_close() + "</div>\n</main>\n" + footer()
 
 
 # =====================================================================
 # ABOUT
 # =====================================================================
+ROLES = [
+    ("Biosecurity &amp; Environmental Marine Association", "Secretary-General and co-founder, 2018",
+     "BEMA is a non-profit, non-commercial and technically based association that gives equipment manufacturers and service providers in the marine biosecurity sector a unified voice. It has been granted Consultative Status with the IMO."),
+    ("International Maritime Organization", "BEMA delegation",
+     "Marcie represents BEMA on its delegation to the IMO and stays abreast of global regulatory developments in biosecurity."),
+    ("EnviroManagement, Inc.", "Co-founder, 2002, and former Vice President",
+     "An environmental services and consulting company. Topography refers clients to EnviroManagement for onboard compliance sampling and testing."),
+    ("California Polytechnic State University", "B.S., Biological Sciences",
+     "Concentration in Environmental Science, San Luis Obispo, California."),
+]
+
 about = head("About Marcie Merksamer | Topography Consulting",
              "Marcie M. Merksamer: environmental biologist with 26 years in aquatic invasive species and ballast water management, founder of Topography Consulting LLC and Secretary-General of BEMA.",
              "about.html") + header("about") + f'''
 <main id="main">
-<section class="page-hero page-hero--about on-dark">
-  {topo("chart", "page-hero__topo", parallax="0.1")}
-  <div class="wrap about-hero">
-    <div class="about-hero__copy">
-      {label("", "About")}
-      <h1 class="about-hero__name"><span>Marcie M.</span> <span>Merksamer</span></h1>
-      <p class="lead">Environmental biologist and founder of Topography Consulting.</p>
+<section class="ab-hero on-dark" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="g12 ab-hero__grid">
+      <div class="ab-hero__copy">
+        <p class="kicker">Founder, Topography Consulting LLC</p>
+        <h1 class="ab-hero__name" id="about-title"><span>Marcie</span> <span>Merksamer</span></h1>
+        <p class="lead">An environmental biologist with 26 years of specialized experience in aquatic invasive species and ballast water management.</p>
+      </div>
+      <figure class="ab-hero__portrait">
+        <div class="photo">{pic("marcie-merksamer", "Portrait of Marcie Merksamer", "340px", eager=True)}</div>
+      </figure>
     </div>
-    <figure class="about-hero__portrait">
-      {pic("marcie-merksamer", "Portrait of Marcie Merksamer", "(min-width: 900px) 300px, 60vw", eager=True)}
+    <ul class="g12 ab-creds">
+      <li><strong>24 years</strong>Independent environmental consultant in the maritime sector</li>
+      <li><strong>Secretary-General, BEMA</strong>Co-founder, and delegate to the International Maritime Organization</li>
+      <li><strong>B.S., Biological Sciences</strong>California Polytechnic State University, San Luis Obispo</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section bg-ivory" aria-labelledby="ab-bg-title">
+  <div class="wrap g12">
+    <div class="ab-bg__pull reveal">
+      <p class="kicker" id="ab-bg-title">Professional background</p>
+      <p class="statement">From onboard service technician to global maritime regulatory expert.</p>
+    </div>
+    <div class="ab-bg__body reveal">
+      <p>Marcie has worked as an independent environmental consultant in the maritime sector for 24 years. Much of that work has involved helping clients obtain approvals for ballast water management systems through ship classification societies and international administrations.</p>
+      <p>Managing those approvals has meant extensive research on aquatic toxicology for chemical-based systems, environmental and human health risk assessments of chemical disinfection by-products, complex regulatory agency interactions, and detailed dossier preparation and data analysis.</p>
+      <p>She is familiar with the logistics of scientific testing of treatment systems on board ships, and with their operation, maintenance, crew interaction and crew training. She now applies her ballast water expertise to current developments in biofouling management.</p>
+      <p>A primary goal in her work is to build productive working relationships between scientists, technology developers, industry and regulatory stakeholders.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-sand ab-ind" aria-labelledby="ab-ind-title">
+  <div class="wrap g12">
+    <h2 class="d2 ab-ind__title reveal" id="ab-ind-title">Industry involvement</h2>
+    {"".join(f"""
+    <div class="ab-role reveal">
+      <p class="ab-role__role">{role}</p>
+      <h3 class="d3">{org}</h3>
+      <p class="ab-role__text">{text}</p>
+    </div>""" for org, role, text in ROLES)}
+  </div>
+</section>
+
+<section class="ab-story section bg-paper" aria-labelledby="ab-story-title">
+  <div class="wrap">
+    <header class="ab-story__intro">
+      <h2 class="d1 reveal" id="ab-story-title">The story behind Topography</h2>
+      <p class="reveal">The name reflects Marcie&rsquo;s passion for the Earth: from the mountains to the sea and every environment in between, a planet she wants to explore, protect and preserve for future generations.</p>
+    </header>
+    {profile_svg()}
+    <div class="ab-story__close reveal">
+      <p>She plans her own explorations, on land and at sea, with paper maps and charts. Their lines also show that there is more than one way to reach a destination: over, under, around or through.</p>
+      <p>The compass at the centre of the Topography mark is personal as well. For Marcie it is a reminder to stay aligned and true to her own ethics, passions and direction.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ab-close on-dark" aria-label="Working principle">
+  <div class="wrap g12">
+    <figure class="ab-close__quote reveal">
+      <figcaption class="kicker">Working principle</figcaption>
+      <blockquote><p class="statement hang">&ldquo;No problems; only solutions.&rdquo;</p></blockquote>
     </figure>
+    <p class="ab-close__text reveal">Marcie describes herself as a solution-based thinker. Each engagement begins by listening to a client&rsquo;s challenges, pinch points and needs, and then finding the path to compliance.</p>
   </div>
 </section>
-
-<section class="bio">
-  <div class="wrap bio__grid">
-    <p class="statement statement--sm reveal">Twenty-six years in aquatic invasive species and ballast water management, twenty-four of them as an independent consultant.</p>
-    <p class="bio__text reveal">Her work spans ballast water system approvals, aquatic toxicology, risk assessment, onboard testing and crew training. She now applies it to biofouling management.</p>
-  </div>
-</section>
-
-<section class="story">
-  <div class="story__media reveal-img">{pic("peaks-clouds", "Mountain peaks rising above a sea of cloud at first light", "(min-width: 900px) 66vw, 100vw", pos="40% 50%")}</div>
-  <div class="story__panel on-dark">
-    {topo("peak", "story__topo")}
-    {label("", "The name", "reveal")}
-    <h2 class="h2 reveal">Over, under, around <em>or through.</em></h2>
-    <p class="reveal">Named for the paper maps and charts Marcie uses to plan her own explorations, on land and at sea. Their lines show there is more than one way to a destination.</p>
-    <blockquote class="story__quote reveal"><p>&ldquo;No problems; only solutions.&rdquo;</p></blockquote>
-  </div>
-</section>
-
-<section class="experience">
-  <div class="wrap experience__grid">
-    <div class="experience__head">
-      {label("", "Experience", "reveal")}
-    </div>
-    <ol class="timeline">
-      <li class="reveal"><span class="timeline__when">Today</span><div><h3>Founder and Owner</h3><p>Topography Consulting LLC</p></div></li>
-      <li class="reveal"><span class="timeline__when">2018</span><div><h3>Co-founder and Secretary-General</h3><p>Biosecurity &amp; Environmental Marine Association (BEMA), with Consultative Status at the IMO</p></div></li>
-      <li class="reveal"><span class="timeline__when">2002</span><div><h3>Co-founder and former Vice President</h3><p>EnviroManagement, Inc.</p></div></li>
-      <li class="reveal"><span class="timeline__when timeline__when--sm">Education</span><div><h3>B.S., Biological Sciences</h3><p>California Polytechnic State University, San Luis Obispo</p></div></li>
-    </ol>
-  </div>
-</section>
-''' + cta("navy") + "</main>\n" + FOOTER
+</main>
+''' + footer()
 
 
 # =====================================================================
@@ -564,33 +756,45 @@ def field(fid, label_text, control, required=True):
             f'<p class="field__error" id="{fid}-error" hidden></p></div>')
 
 
+def tw_lines(*lines):
+    """Every character is in the layout from the start (only its opacity changes), so the
+    heading's full size is reserved and nothing shifts while it types."""
+    n = 0; out = []
+    for line in lines:
+        chars = []
+        for ch in line:
+            chars.append(f'<span class="tw__c" style="--n:{n}">{"&nbsp;" if ch == " " else ch}</span>'); n += 1
+        out.append('<span class="tw__line">' + "".join(chars) + '</span>')
+    return " ".join(out)
+
+
 contact = head("Contact | Topography Consulting LLC",
                "Contact Topography Consulting LLC about ballast water management, biofouling management and maritime environmental compliance. Based in Sedona, Arizona, serving clients globally.",
                "contact.html") + header("contact") + f'''
 <main id="main">
 <section class="page-hero page-hero--contact on-dark">
-  {topo("chart", "page-hero__topo")}
-  <div class="wrap page-hero__grid">
+  {topo("peak", "contact__topo")}
+  <div class="wrap g12">
     <div class="page-hero__copy">
-      {label("", "Contact")}
-      <h1 class="h1">Let&rsquo;s discuss your <em>compliance</em> needs.</h1>
+      <p class="kicker">Contact</p>
+      <h1 class="d1 tw" data-typewriter><span class="visually-hidden">Tell us about your project.</span><span class="tw__text" aria-hidden="true">{tw_lines("Tell us about", "your project.")}</span><span class="tw__cursor" aria-hidden="true"></span></h1>
+      <p class="lead">Write or call directly, or send a short note below. Topography works with clients around the world.</p>
     </div>
   </div>
 </section>
 
-<section class="contact">
-  <div class="wrap contact__grid">
-    <aside class="contact__details on-dark reveal">
-      {topo("peak", "contact__topo")}
-      <dl>
-        <div><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
+<section class="contact section bg-ivory">
+  <div class="wrap g12">
+    <div class="contact__info">
+      <h2 class="contact__h">Direct</h2>
+      <dl class="contact-list">
+        <div><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL.replace("@", "@<wbr>")}</a></dd></div>
         <div><dt>Phone</dt><dd><a href="tel:{PHONE_HREF}">{PHONE_DISPLAY}</a></dd></div>
         <div><dt>Location</dt><dd>Sedona, Arizona<span>Serving clients globally</span></dd></div>
       </dl>
-    </aside>
-
-    <div class="contact__form reveal">
-      <h2 class="h3">Send a note</h2>
+    </div>
+    <div class="contact__form">
+      <h2 class="contact__h">Send a note</h2>
       <form class="form" {form_attrs} data-form data-mode="{form_mode}" data-email="{EMAIL}" novalidate{' aria-describedby="form-note"' if not FORM_ENDPOINT else ''}>
         <div class="form__row">
           {field("name", "Full name", '<input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">')}
@@ -618,11 +822,33 @@ contact = head("Contact | Topography Consulting LLC",
   </div>
 </section>
 </main>
-''' + FOOTER
+''' + footer()
+
+
+# =====================================================================
+# PHOTOGRAPHY CREDITS (required by the CC BY and CC BY-SA licences)
+# =====================================================================
+credit_rows = "".join(
+    f'<li><strong>{author}</strong><span>&ldquo;<a href="{page}">{title}</a>&rdquo;, '
+    f'<a href="{LICENCE_URL[lic]}">{lic}</a>, via Wikimedia Commons. Cropped and resized.</span></li>'
+    for _f, title, author, lic, page in CREDITS)
+credits = head("Photography credits | Topography Consulting LLC",
+               "Sources and licences for the photographs used on the Topography Consulting LLC website.",
+               "credits.html") + header("") + f'''
+<main id="main">
+<section class="page-hero on-dark">
+  <div class="wrap g12"><div class="page-hero__copy"><h1 class="d1">Photography credits</h1>
+    <p class="lead">The portrait of Marcie Merksamer was supplied by her. All other photographs are used under the licences below.</p></div></div>
+</section>
+<section class="section bg-ivory">
+  <div class="wrap"><ul class="credits">{credit_rows}</ul></div>
+</section>
+</main>
+''' + footer()
 
 
 # ---------------------------------------------------------------------------
-for name, html in [("index.html", home), ("services.html", services), ("about.html", about), ("contact.html", contact)]:
+for name, html in [("index.html", home), ("services.html", services), ("about.html", about), ("contact.html", contact), ("credits.html", credits)]:
     html = re.sub(r"\n\s*\n\s*\n+", "\n\n", html)
     open(os.path.join(SITE, name), "w", encoding="utf-8").write(html)
     print(name, len(html) // 1024, "KB")

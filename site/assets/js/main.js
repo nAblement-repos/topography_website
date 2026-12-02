@@ -56,7 +56,7 @@
   /* ------------------------------------------------------------------
      Scroll reveals
      ------------------------------------------------------------------ */
-  var revealEls = document.querySelectorAll(".reveal, .reveal-img");
+  var revealEls = document.querySelectorAll(".reveal, .rp, .draw");
   revealEls.forEach(function (el) {
     // gentle stagger among sibling reveals
     if (!el.classList.contains("reveal") || el.style.getPropertyValue("--d")) return;
@@ -95,6 +95,10 @@
   var mark = document.querySelector("[data-mark]");
   var hero = document.querySelector("[data-hero]");
   var rings = document.querySelector("[data-rings]");
+  // The same ring field continued in the ivory introduction below the hero.
+  var introRings = document.querySelector("[data-rings-intro]");
+  var introField = introRings && introRings.parentNode;
+  var intro = introField && introField.parentNode;
   // Emblem centre and outer radius in the logo's own coordinates.
   var EMBLEM = { x: 510, y: 426, r: 232 };
   var CUT = 512.5;            // vertical line through the north point
@@ -111,6 +115,13 @@
     rings.style.setProperty("--cx", (m.left - h.left + (EMBLEM.x - vb.x) * k).toFixed(1) + "px");
     rings.style.setProperty("--cy", (m.top - h.top + (EMBLEM.y - vb.y) * k).toFixed(1) + "px");
     rings.style.setProperty("--size", size.toFixed(0) + "px");
+    if (introRings) {
+      // same centre in page coordinates: shift up by the distance between the two sections
+      var it = intro.getBoundingClientRect();
+      introRings.style.setProperty("--cx", (m.left - it.left + (EMBLEM.x - vb.x) * k).toFixed(1) + "px");
+      introRings.style.setProperty("--cy", (m.top - it.top + (EMBLEM.y - vb.y) * k).toFixed(1) + "px");
+      introRings.style.setProperty("--size", size.toFixed(0) + "px");
+    }
     var step = size * 28 / 1600;
     ringState.plateau = size * 150 / 1600 - 2;
     ringState.start = ringState.plateau + step * 3.2;
@@ -120,12 +131,25 @@
 
   function updateRings() {
     if (!ringState.ready || !rings) return;
-    if (reduce) { rings.style.setProperty("--r", ringState.end + "px"); return; }
+    if (reduce) { rings.style.setProperty("--r", ringState.end + "px"); return; }   // intro field stays hidden
     var p = clamp(window.scrollY / Math.max(1, hero.offsetHeight * 0.85), 0, 1);
     var eased = 1 - Math.pow(1 - p, 2);
     var base = ringState.plateau + (ringState.start - ringState.plateau) * ringState.intro;
     var r = base + (ringState.end - ringState.start) * eased;
     rings.style.setProperty("--r", r.toFixed(1) + "px");
+    if (introRings) {
+      // Fades in as the visitor leaves the hero (10% to 50% of its height scrolled), holds briefly,
+      // then fades out over the introduction, reaching zero before the next section arrives.
+      var H = Math.max(1, hero.offsetHeight), y = window.scrollY, ih = intro.offsetHeight;
+      var sm = function (a, b, v) { var t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+      var vis = sm(H * 0.1, H * 0.5, y) * (1 - sm(H * 0.7, H * 0.7 + ih * 0.75, y));
+      introRings.style.setProperty("--r", r.toFixed(1) + "px");
+      introField.style.setProperty("--ring-i", (0.13 * vis).toFixed(3));
+    }
+    // Ease the whole field out as the hero leaves the screen (smoothstep from
+    // 35% to 100% of the hero's scroll range): no visibility switch, no jump.
+    var q = clamp((window.scrollY / Math.max(1, hero.offsetHeight) - 0.35) / 0.65, 0, 1);
+    rings.style.setProperty("--ring-o", (0.26 * (1 - q * q * (3 - 2 * q))).toFixed(3));
   }
 
   function tween(ms, fn, done) {
@@ -257,66 +281,129 @@
   updateHeader();
 
   /* ------------------------------------------------------------------
-     Home: areas of expertise. The sticky image follows whichever item
-     is crossing the middle of the viewport (desktop only; on small
-     screens each item carries its own image).
+     Home: areas of expertise.
+     The active item is whichever one's top has passed 55% of the viewport
+     height, recomputed from scroll position every frame, so it is always
+     right regardless of scroll speed or direction. On desktop the sticky
+     frame crossfades between photos (see .exp__img in the CSS); on small
+     screens each item carries its own photo and nothing needs to switch.
      ------------------------------------------------------------------ */
   var expRoot = document.querySelector("[data-exp-root]");
   if (expRoot) {
-    var expItems = expRoot.querySelectorAll("[data-exp]");
-    var expImgs = expRoot.querySelectorAll("[data-exp-img]");
-    var expTicks = expRoot.querySelectorAll("[data-exp-tick]");
-    var current = "0";
-    var setExp = function (idx) {
-      if (idx === current) return;
-      expImgs.forEach(function (im) {
-        var k = im.getAttribute("data-exp-img");
-        im.classList.toggle("was-active", k === current);
-        im.classList.toggle("is-active", k === idx);
-      });
-      expItems.forEach(function (it) { it.classList.toggle("is-active", it.getAttribute("data-exp") === idx); });
-      expTicks.forEach(function (t) { t.classList.toggle("is-active", t.getAttribute("data-exp-tick") === idx); });
-      current = idx;
+    var expItems = Array.prototype.slice.call(expRoot.querySelectorAll("[data-exp]"));
+    var expImgs = Array.prototype.slice.call(expRoot.querySelectorAll("[data-exp-img]"));
+    var expTicks = Array.prototype.slice.call(expRoot.querySelectorAll("[data-exp-tick]"));
+    var expCredits = Array.prototype.slice.call(expRoot.querySelectorAll("[data-exp-credit]"));
+    var expAside = expRoot.querySelector(".exp__aside");
+    var expCurrent = 0, expClear = null;
+    var fadeMs = function () {
+      var v = parseFloat(getComputedStyle(expRoot.querySelector(".exp__media") || expRoot).getPropertyValue("--exp-fade"));
+      return reduce ? 0 : (v || 520);
     };
+    var setExp = function (idx) {
+      if (idx === expCurrent) return;
+      var prev = expImgs[expCurrent], next = expImgs[idx];
+      // outgoing photo holds, fully opaque, underneath the incoming one
+      prev.classList.remove("is-active");
+      prev.classList.add("is-holding");
+      if (next.classList.contains("is-cleared")) { next.classList.remove("is-cleared"); void next.offsetWidth; }
+      next.classList.remove("is-holding");
+      next.classList.add("is-active");
+      expItems.forEach(function (it, i) { it.classList.toggle("is-active", i === idx); });
+      expTicks.forEach(function (t, i) { t.classList.toggle("is-active", i === idx); });
+      expCredits.forEach(function (c, i) { c.hidden = i !== idx; });
+      expCurrent = idx;
+      // once the incoming photo is fully visible, clear everything beneath it
+      clearTimeout(expClear);
+      expClear = setTimeout(function () {
+        expImgs.forEach(function (im, i) {
+          if (i === expCurrent) return;
+          im.classList.add("is-cleared");
+          im.classList.remove("is-holding");
+        });
+      }, fadeMs() + 60);
+    };
+    expImgs.forEach(function (im, i) { if (i !== 0) im.classList.add("is-cleared"); });
     expItems[0].classList.add("is-active");
+
+    var expFrame = function () {
+      if (!expAside || getComputedStyle(expAside).display === "none") return;
+      var mid = window.innerHeight * 0.55, idx = 0;
+      for (var i = 0; i < expItems.length; i++) {
+        if (expItems[i].getBoundingClientRect().top <= mid) idx = i;
+      }
+      setExp(idx);
+    };
+    var expTick = false;
+    window.addEventListener("scroll", function () {
+      if (expTick) return; expTick = true;
+      raf(function () { expTick = false; expFrame(); });
+    }, { passive: true });
+    window.addEventListener("resize", expFrame);
+    expItems.forEach(function (it, i) { it.addEventListener("focusin", function () { setExp(i); }); });
+    // make sure all four photos are decoded before they can be needed
+    var decodeAll = function () { expImgs.forEach(function (im) { var img = im.querySelector("img"); if (img && img.decode) img.decode().catch(function () {}); }); };
     if ("IntersectionObserver" in window) {
-      var expIO = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) setExp(en.target.getAttribute("data-exp")); });
-      }, { rootMargin: "-48% 0px -48% 0px" });
-      expItems.forEach(function (it) {
-        expIO.observe(it);
-        it.addEventListener("focusin", function () { setExp(it.getAttribute("data-exp")); });
-      });
-    } else {
-      expItems.forEach(function (it) { it.classList.add("is-active"); });
-    }
+      var expNear = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { decodeAll(); expNear.disconnect(); } }, { rootMargin: "150% 0px" });
+      expNear.observe(expRoot);
+    } else { decodeAll(); }
+    expFrame();
   }
 
   /* ------------------------------------------------------------------
-     Parallax: a few contour layers and one photo drift slightly with
-     scroll. Small factors only; skipped for reduced motion.
+     Restrained parallax: the photograph inside a full-bleed band drifts
+     by at most about 8% of the band's height. Skipped for reduced motion.
      ------------------------------------------------------------------ */
-  var px = reduce ? [] : Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
-  function updateParallax() {
-    var vh = window.innerHeight;
-    px.forEach(function (el) {
-      var host = el.parentElement.getBoundingClientRect();
-      if (host.bottom < -200 || host.top > vh + 200) return;
-      var f = parseFloat(el.getAttribute("data-parallax")) || 0;
-      var offset = (host.top + host.height / 2 - vh / 2) * f;
-      el.style.setProperty("--py", offset.toFixed(1) + "px");
-    });
-  }
-  if (px.length) {
-    var pxTick = false;
-    var queueParallax = function () {
-      if (pxTick) return;
-      pxTick = true;
-      raf(function () { pxTick = false; updateParallax(); });
+  var bands = reduce ? [] : Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
+  if (bands.length) {
+    var bandTick = false;
+    var updateBands = function () {
+      bandTick = false;
+      var vh = window.innerHeight;
+      bands.forEach(function (band) {
+        var r = band.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); // -1 .. 1
+        band.style.setProperty("--py", (p * -0.08 * r.height).toFixed(1) + "px");
+      });
     };
-    window.addEventListener("scroll", queueParallax, { passive: true });
-    window.addEventListener("resize", queueParallax);
-    updateParallax();
+    window.addEventListener("scroll", function () { if (!bandTick) { bandTick = true; raf(updateBands); } }, { passive: true });
+    window.addEventListener("resize", updateBands);
+    updateBands();
+  }
+
+  /* ------------------------------------------------------------------
+     Home closing band: contour lines emerge with scroll.
+     p runs from 0 (band just entering at the bottom of the screen) to 1
+     (band fully in view). Each line draws in over its own slice of that
+     range, innermost first, and the layer's opacity rises with p. The
+     mapping is continuous both ways, so scrolling back up un-draws it.
+     Without script or with reduced motion the lines are simply shown.
+     ------------------------------------------------------------------ */
+  var emergeRoot = document.querySelector("[data-emerge-root]");
+  var emerge = emergeRoot && document.querySelector("[data-emerge]");
+  if (emerge && !reduce) {
+    var ePaths = Array.prototype.slice.call(emerge.querySelectorAll("path")).map(function (el) {
+      return { el: el, o: parseFloat(el.style.getPropertyValue("--o")) || 0 };
+    });
+    var eLast = -1, eTick = false;
+    var updateEmerge = function () {
+      eTick = false;
+      var r = emergeRoot.getBoundingClientRect(), vh = window.innerHeight;
+      var p = clamp((vh - r.top) / Math.max(1, Math.min(r.height, vh)), 0, 1);
+      if (Math.abs(p - eLast) < 0.002) return;
+      eLast = p;
+      var eased = p * p * (3 - 2 * p);
+      emerge.style.setProperty("--e", eased.toFixed(3));
+      ePaths.forEach(function (it) {
+        var start = it.o * 0.5;                       // outer lines start later
+        var local = clamp((p - start) / 0.5, 0, 1);
+        it.el.style.strokeDashoffset = (1 - local * local * (3 - 2 * local)).toFixed(3);
+      });
+    };
+    window.addEventListener("scroll", function () { if (!eTick) { eTick = true; raf(updateEmerge); } }, { passive: true });
+    window.addEventListener("resize", updateEmerge);
+    updateEmerge();
   }
 
   /* ------------------------------------------------------------------
@@ -398,6 +485,50 @@
         });
     });
   }
+
+  /* ------------------------------------------------------------------
+     Contact: typewriter heading. Plays once when the page is entered.
+     Characters are already laid out (only their opacity changes), so the
+     layout never shifts and the form is usable throughout. ~950 ms on an
+     ease-in-out curve; a thin cursor follows the last character shown and
+     fades out at the end. Reduced motion: the heading is shown at once.
+     ------------------------------------------------------------------ */
+  var tw = document.querySelector("[data-typewriter]");
+  if (tw) {
+    var twChars = Array.prototype.slice.call(tw.querySelectorAll(".tw__c"));
+    var twCursor = tw.querySelector(".tw__cursor");
+    if (reduce || !twChars.length) {
+      tw.classList.add("tw--static");
+    } else {
+      var twPlace = function (i, before) {
+        var hr = tw.getBoundingClientRect(), c = twChars[i].getBoundingClientRect();
+        twCursor.style.setProperty("--tx", ((before ? c.left : c.right) - hr.left + 3).toFixed(1) + "px");
+        twCursor.style.setProperty("--ty", (c.top - hr.top + c.height * 0.1).toFixed(1) + "px");
+        twCursor.style.height = (c.height * 0.8).toFixed(1) + "px";
+      };
+      var TW_TOTAL = 950, TW_DELAY = 180, twShown = 0, twStart = null;
+      twPlace(0, true);
+      tw.classList.add("is-typing");
+      var twStep = function (now) {
+        if (twStart === null) twStart = now + TW_DELAY;
+        var p = clamp((now - twStart) / TW_TOTAL, 0, 1);
+        var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        var target = Math.round(e * twChars.length);
+        while (twShown < target) { twChars[twShown].classList.add("on"); twShown++; }
+        if (twShown) twPlace(twShown - 1, false);
+        if (p < 1) raf(twStep);
+        else { tw.classList.remove("is-typing"); tw.classList.add("is-done"); }
+      };
+      raf(twStep);
+    }
+  }
+
+  /* Page entrances: replay the opening animation when a page is restored
+     from the back/forward cache (a normal load runs it from CSS). */
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted || reduce) return;
+    doc.classList.remove("enter"); void doc.offsetWidth; doc.classList.add("enter");
+  });
 
   /* Footer year */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
