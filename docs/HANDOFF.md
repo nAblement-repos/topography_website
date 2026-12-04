@@ -364,6 +364,27 @@ Subtraction and finishing only; typography, navigation and section structure unc
   interactive throughout. Plays once per visit; static under reduced motion or without JavaScript
   (with a CSS failsafe that shows every character after 2.6 s).
 
+## 3h. Responsive pass (3 December 2026, uncommitted, awaiting client review)
+
+Inspected every page at 320, 360, 375, 390, 430, 768, 1024, 1366, 1440 and 1920 px (Chrome via
+Playwright; Responsively App was not available in the session). Desktop layout unchanged. Fixes,
+all in the "RESPONSIVE REFINEMENTS" block at the end of `styles.css` unless noted:
+
+- Hero below 900 px is now full-viewport (it was sized to its content); an even dark scrim sits
+  behind the full-width text and the photo is recentred so the surf is away from the text. On short
+  phones (height up to 720 px) the hero emblem and the ring fields are hidden (the header carries the
+  logo; the rings are positioned on the emblem). Both actions fit in the first screen at 320x568.
+- Touch targets under 1024 px: header logo link, text links and footer links have 44 px hit areas.
+- Home panorama band on phones: shorter and recentred on the ship.
+- Home footer heading: one phrase per line on phones; spans 8 columns from 900 px; smaller size only
+  between 900 and 1279 px (desktop size unchanged).
+- About on small phones: smaller portrait, tighter top spacing and kicker tracking, so the name is in
+  the first screen.
+- About story drawing: `profile_svg()` now also emits a narrow-screen version (twice the vertical
+  scale, heavier strokes and markers) shown below 700 px.
+- Result: no overflow, clipped content, text under 12 px, overlaps, small tap targets or console
+  errors on any page at any of the ten widths; reduced motion and no-JS show all content.
+
 ## 4. Functional now
 
 Navigation (desktop and mobile; Escape closes, focus moves into the menu and back, the

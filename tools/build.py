@@ -316,13 +316,26 @@ def profile_svg():
         ("Sea floor", "How deep the water runs, beneath the peaks and valleys of the waves."),
     ]
     feat_html = "".join(f'<div class="profile__feat" style="--k:{k}"><h3>{h}</h3><p>{d}</p></div>' for k, (h, d) in enumerate(cols))
+    # Narrow screens: the same cross-section with twice the vertical scale and strokes and markers
+    # sized for a ~300 px wide drawing, so it stays legible instead of shrinking to a faint strip.
+    nar = [(x, y * 2 + 20) for x, y in land]
+    n1 = [(x, y + 26) for x, y in nar]
+    n2 = [(x, y + 52) for x, y in nar]
+    nmarks = "".join(f'<g class="profile__mark" style="--k:{k}"><circle cx="{x}" cy="{y * 2 + 20}" r="14"/></g>' for k, (x, y) in enumerate(feats))
     return f'''<figure class="profile draw">
-      <svg viewBox="0 0 1200 300" fill="none" stroke-linecap="round" focusable="false" aria-hidden="true">
+      <svg class="profile__svg profile__svg--wide" viewBox="0 0 1200 300" fill="none" stroke-linecap="round" focusable="false" aria-hidden="true">
         <path class="profile__sea" d="M600 122 H1200"/>
         <path class="profile__echo" d="{_smooth(echo2)}" pathLength="1"/>
         <path class="profile__echo" d="{_smooth(echo1)}" pathLength="1"/>
         <path class="profile__line" d="{_smooth(land)}" pathLength="1"/>
         {marks}
+      </svg>
+      <svg class="profile__svg profile__svg--narrow" viewBox="0 0 1200 560" fill="none" stroke-linecap="round" focusable="false" aria-hidden="true">
+        <path class="profile__sea" d="M600 264 H1200"/>
+        <path class="profile__echo" d="{_smooth(n2)}" pathLength="1"/>
+        <path class="profile__echo" d="{_smooth(n1)}" pathLength="1"/>
+        <path class="profile__line" d="{_smooth(nar)}" pathLength="1"/>
+        {nmarks}
       </svg>
       <figcaption class="g12 profile__feats">{feat_html}</figcaption>
     </figure>'''

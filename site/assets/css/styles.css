@@ -673,7 +673,6 @@ section { position: relative; }
 .site-footer__invite { grid-column: 9 / span 4; justify-self: start; margin: 0 0 .4rem; }
 .site-footer--home .site-footer__top::before { content: ""; grid-column: 1 / -1; height: 1px; background: var(--line-dark); margin-bottom: clamp(3rem, 5vw, 4rem); }
 @media (max-width: 899px) { .site-footer__title, .site-footer__invite { grid-column: 1 / -1; } .site-footer--home .emerge { width: 100%; } }
-@media (max-width: 560px) { .site-footer__title span { display: inline; } }
 
 /* An understated link with an arrow that travels on hover */
 .arrow-link { display: inline-flex; align-items: center; gap: .9rem; padding: .35rem 0; text-decoration: none;
@@ -784,4 +783,65 @@ section { position: relative; }
   .js .tw .tw__c { opacity: 1 !important; animation: none !important; }
   .js .tw .tw__cursor { display: none !important; }
   .enter .page-hero--contact *, .enter .contact__info, .enter .contact__form { animation: none !important; }
+}
+
+/* =====================================================================
+   RESPONSIVE REFINEMENTS (phones and tablets). Desktop is unchanged.
+   ===================================================================== */
+/* Touch targets: enlarge the hit area, not the visual size */
+@media (max-width: 1023px) {
+  .brand { display: flex; align-items: center; min-height: 44px; }
+  .link, .link--arrow { min-height: 44px; }
+  .site-footer__nav a, .site-footer__contact a, .site-footer__base a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+  .site-footer__nav ul, .site-footer__contact { gap: 0; }
+}
+
+/* Hero: a true full-viewport opening on phones and tablets */
+@media (max-width: 899px) {
+  .hero { min-height: max(520px, 100vh); min-height: max(520px, 100svh); grid-template-rows: 1fr; }
+  .hero__grid { align-self: stretch; align-content: center; padding-bottom: 2.5rem; }
+  /* the text spans the full width here, so darken evenly behind it */
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -3; pointer-events: none;
+    background: linear-gradient(180deg, rgba(10, 30, 41, .25) 0%, rgba(10, 30, 41, .55) 45%, rgba(10, 30, 41, .7) 100%); }
+  .hero__media img { object-position: 78% 50% !important; }   /* surf moves to the right, away from the text */
+}
+/* short phones: the header already carries the logo; the ring field is centred on the emblem, so it goes too */
+@media (max-width: 899px) and (max-height: 720px) { .hero__mark, .hero__field, .intro__field { display: none; } }
+@media (max-width: 380px) {
+  .hero__tagline { letter-spacing: .07em; }
+  .hero__title { font-size: 2.25rem; }
+  .hero__lede { font-size: 1rem; }
+}
+
+/* Panorama band on phones: shorter, centred on the ship */
+@media (max-width: 699px) {
+  .band:not(.band--tall) { height: clamp(260px, 48vh, 420px); }
+  .band img[src*="cargo-ship-panorama"] { object-position: 30% 55% !important; }
+}
+
+/* Home footer heading: wider column on tablets and small laptops; each phrase on its own line */
+@media (min-width: 900px) { .site-footer__title { grid-column: 1 / span 8; } }
+@media (min-width: 900px) and (max-width: 1279px) { .site-footer__title { font-size: clamp(2.375rem, 1.1rem + 2.8vw, 3.5rem); } }
+.site-footer__title span { display: block; }
+
+/* About opening on small phones: the name stays in the first screen */
+@media (max-width: 480px) {
+  .ab-hero { padding-top: calc(var(--header-h) + 2rem); }
+  .ab-hero__portrait .photo { max-width: 150px; }
+  .ab-hero__copy .kicker { letter-spacing: .1em; margin-bottom: 1rem; }
+}
+@media (max-width: 360px) {
+  .ab-hero__copy .kicker { letter-spacing: .05em; }
+  .ab-hero__name { margin-bottom: 1.5rem; }
+}
+
+/* Story drawing: dedicated narrow-screen version */
+.profile .profile__svg--narrow { display: none; }
+@media (max-width: 699px) {
+  .profile .profile__svg--wide { display: none; }
+  .profile .profile__svg--narrow { display: block; }
+  .profile__svg--narrow .profile__line { stroke-width: 5; }
+  .profile__svg--narrow .profile__echo { stroke-width: 3.5; }
+  .profile__svg--narrow .profile__sea { stroke-width: 3.5; stroke-dasharray: 14 20 !important; }
+  .profile__svg--narrow .profile__mark circle { stroke-width: 5; }
 }
