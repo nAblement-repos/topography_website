@@ -495,6 +495,36 @@
   }
 
   /* ------------------------------------------------------------------
+     Contour lines fade away around the cursor.
+     Each contour layer is followed by a soft round patch (.fade) in the
+     section's background colour; it is moved to the cursor's place and
+     shown while the cursor is over that section. Mouse only.
+     ------------------------------------------------------------------ */
+  var fades = Array.prototype.slice.call(document.querySelectorAll("[data-fade]"));
+  if (fades.length && !reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var fd = { x: 0, y: 0, on: false, tick: false };
+    var updateFade = function () {
+      fd.tick = false;
+      var vh = window.innerHeight;
+      fades.forEach(function (g) {
+        var box = g.offsetParent; if (!box) return;
+        var r = box.getBoundingClientRect();
+        var near = fd.on && r.bottom > 0 && r.top < vh &&
+                   fd.x > r.left - 280 && fd.x < r.right + 280 && fd.y > r.top - 280 && fd.y < r.bottom + 280;
+        if (near) g.style.transform = "translate3d(" + (fd.x - r.left).toFixed(1) + "px," + (fd.y - r.top).toFixed(1) + "px,0)";
+        if (g._on !== near) { g._on = near; g.classList.toggle("is-on", near); }
+      });
+    };
+    var askFade = function () { if (!fd.tick) { fd.tick = true; raf(updateFade); } };
+    window.addEventListener("pointermove", function (e) {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      fd.x = e.clientX; fd.y = e.clientY; fd.on = true; askFade();
+    }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", function () { fd.on = false; askFade(); });
+    window.addEventListener("scroll", askFade, { passive: true });
+  }
+
+  /* ------------------------------------------------------------------
      Contact form
      mode "email":    no form service configured yet; composes an email
                       in the visitor's mail app and says so plainly.
