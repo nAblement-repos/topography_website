@@ -395,13 +395,16 @@ LICENCE_URL = {
 # =====================================================================
 # HOME
 # =====================================================================
+# Founder photo on the home page: (image, object-position, caption or None)
+FOUNDER_PHOTO = ("marcie-merksamer", "50% 30%", None)
+
 EXPERTISE = [
     ("ballast-water", "Ballast Water Management", "cargo-ship-aerial", "50% 40%",
      "A cargo ship under way on open water, seen from above",
      "IMO Convention, US Coast Guard and EPA requirements, from management plans to day-to-day compliance."),
     ("biofouling", "Biofouling Management", "hull-drydock-barge", "40% 55%",
      "A weathered hull in dry dock",
-     "Preparing for international hull biofouling requirements as they develop."),
+     "Involved in developing international biofouling management regulations, and in preparing ships to meet them."),
     ("programs", "Compliance Programs", "arctic-container-ship", "50% 55%",
      "A container ship working cargo beneath snow-covered mountains",
      "Programs, training and monitoring for ships, managed from scope to completion."),
@@ -501,6 +504,23 @@ home = head("Topography Consulting | Maritime Environmental Compliance",
     </div>
     <div class="frames__groups reveal">{"".join(f"""
       <div class="frames__group"><h3>{g}</h3><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></div>""" for g, items in FRAMEWORK_GROUPS)}
+    </div>
+  </div>
+</section>
+
+<section class="founder section bg-sand" aria-labelledby="founder-title">
+  <div class="wrap g12">
+    <figure class="founder__photo reveal">
+      <div class="photo">{pic(FOUNDER_PHOTO[0], "Marcie Merksamer", "(min-width: 900px) 40vw, 100vw", pos=FOUNDER_PHOTO[1])}</div>
+      {f'<figcaption class="caption">{FOUNDER_PHOTO[2]}</figcaption>' if FOUNDER_PHOTO[2] else ""}
+    </figure>
+    <div class="founder__text reveal">
+      <p class="kicker">The founder</p>
+      <h2 class="d2" id="founder-title">Marcie Merksamer</h2>
+      <p class="statement founder__lead">From onboard service technician to global maritime regulatory expert.</p>
+      <p>Marcie has 26 years of experience in ballast water management and aquatic invasive species. She co-founded BEMA, the global association of the marine biosecurity industry, serves as its Secretary-General, and represents it on the delegation to the International Maritime Organization.</p>
+      <p>Topography is focused on quality service with honesty and integrity, supporting clients in the most efficient and cost-effective manner.</p>
+      <p><a class="link" href="about.html">About Marcie {ARROW}</a></p>
     </div>
   </div>
 </section>

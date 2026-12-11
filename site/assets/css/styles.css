@@ -845,3 +845,18 @@ section { position: relative; }
   .profile__svg--narrow .profile__sea { stroke-width: 3.5; stroke-dasharray: 14 20 !important; }
   .profile__svg--narrow .profile__mark circle { stroke-width: 5; }
 }
+
+/* =====================================================================
+   HOME: founder (restored 11 Dec 2026)
+   ===================================================================== */
+.founder .g12 { row-gap: 2.5rem; align-items: center; }
+.founder__photo { margin: 0; max-width: 460px; }
+.founder__photo .photo { aspect-ratio: 4 / 5; }
+.founder__text > * + * { margin-top: 1.25rem; }
+.founder__text .d2 { margin-top: .75rem; }
+.founder__lead { margin-top: 1.5rem; max-width: 22ch; }
+.founder__text p:not(.kicker):not(.statement) { max-width: 56ch; color: var(--ink-soft); }
+@media (min-width: 900px) {
+  .founder__photo { grid-column: 1 / span 5; }
+  .founder__text { grid-column: 7 / span 6; }
+}
