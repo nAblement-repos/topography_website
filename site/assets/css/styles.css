@@ -1061,12 +1061,14 @@ html[data-cursor="glow"] .fade { display: none; }
 .bg-ivory .glow.is-on, .bg-paper .glow.is-on, .intro .glow.is-on, .frames .glow.is-on, .closing .glow.is-on { opacity: .4; }
 @media print { .glow { display: none !important; } }
 
-/* About: the two closing paragraphs of the story stand side by side across the page, each under a rule */
+/* About: the story closes with the mark beside the two paragraphs that explain it */
+.ab-story__mark { display: none; }
 @media (min-width: 900px) {
-  .ab-story__close.g12 { max-width: none; text-align: left; margin-left: 0; margin-right: 0; row-gap: 2rem; }
-  .ab-story__close.g12 > p { grid-column: span 6; max-width: 46ch; margin: 0; padding-top: 1.5rem; border-top: 1px solid var(--line-strong);
-    font-family: var(--display); font-size: var(--fs-h3); line-height: 1.4; color: var(--ink); }
-  .ab-story__close.g12 > p + p { transition-delay: 120ms; }
+  .ab-story__close.g12 { max-width: none; text-align: left; margin-left: 0; margin-right: 0; align-items: center; padding-top: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--line); }
+  .ab-story__mark { display: block; grid-column: 2 / span 4; justify-self: center; width: min(100%, 300px); height: auto; }
+  .ab-story__words { grid-column: 7 / span 5; }
+  .ab-story__words p { margin: 0 0 1.25em; font-size: var(--fs-lead, 1.25rem); line-height: 1.6; color: var(--ink-soft); }
+  .ab-story__words p:last-child { margin-bottom: 0; }
 }
 
 /* Home hero: the strip of facts runs the full width of the page */
