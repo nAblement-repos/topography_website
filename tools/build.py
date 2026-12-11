@@ -195,7 +195,7 @@ def header(active):
 
 def topo(kind, cls=""):
     """Static contour signature drawn as a CSS mask (closing band and footer only)."""
-    return f'<div class="topo topo--{kind}{(" " + cls) if cls else ""}" aria-hidden="true"></div>'
+    return f'<div class="topo topo--{kind}{(" " + cls) if cls else ""}" aria-hidden="true"></div><i class="fade" data-fade aria-hidden="true"></i>'
 
 
 
@@ -437,10 +437,11 @@ why_items = "".join(f'''
       <li class="why__row g12 reveal"><p class="kicker why__label">{l}</p><h3 class="why__title">{t}</h3><p class="why__text">{d}</p></li>''' for l, t, d in WHY)
 
 # The hero's ring field carried down the page (placed and grown by main.js).
-FAR = '<div class="far" data-far aria-hidden="true"><div class="far__art"></div><div class="far__cover"></div></div>'
+FADE = '<i class="fade" data-fade aria-hidden="true"></i>'   # clears the contour lines around the cursor (main.js)
+FAR = f'<div class="far" data-far aria-hidden="true"><div class="far__art"></div>{FADE}<div class="far__cover"></div></div>'
 # Home footer: the rings close back into the logo above the closing invitation.
-FAR_END = ('<div class="far far--end" data-far-end aria-hidden="true"><div class="far__art"></div><div class="far__cover"></div>'
-           '<div class="far__front"></div><i class="far__port"></i></div>')
+FAR_END = (f'<div class="far far--end" data-far-end aria-hidden="true"><div class="far__art"></div><div class="far__cover"></div>'
+           f'<div class="far__front"></div>{FADE}<i class="far__port"></i></div>')
 
 home = head("Topography Consulting | Maritime Environmental Compliance",
             "Ballast water management, biofouling management and maritime environmental compliance consulting. IMO, USCG and EPA expertise from an independent consultant with 26 years in the field.",
@@ -711,14 +712,16 @@ about = head("About Marcie Merksamer | Topography Consulting",
 <section class="ab-hero on-dark" aria-labelledby="about-title">
   <div class="wrap">
     <div class="g12 ab-hero__grid">
-      <div class="ab-hero__field" aria-hidden="true"></div>
+      <div class="ab-hero__field" aria-hidden="true"></div>{FADE}
       <div class="ab-hero__copy">
         <p class="kicker">Founder, Topography Consulting LLC</p>
         <h1 class="ab-hero__name" id="about-title"><span>Marcie</span> <span>Merksamer</span></h1>
         <p class="lead">An environmental biologist with 26 years of specialized experience in aquatic invasive species and ballast water management.</p>
       </div>
       <figure class="ab-hero__portrait">
-        <div class="photo">{pic("marcie-merksamer", "Portrait of Marcie Merksamer", "248px", eager=True)}</div>
+        <div class="ab-hold" role="img" aria-label="Placeholder for a portrait of Marcie Merksamer">
+          <p><strong>Headshot placeholder</strong>To be replaced with a higher-quality headshot</p>
+        </div>
       </figure>
     </div>
     <ul class="g12 ab-creds">

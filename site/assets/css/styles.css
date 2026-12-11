@@ -169,13 +169,13 @@ h1, h2, h3 { margin: 0 0 .6em; text-wrap: balance; color: var(--ink); font-weigh
   --topo-mask: linear-gradient(90deg, transparent 0, #000 var(--fx-l), #000 calc(100% - var(--fx-r)), transparent 100%),
                linear-gradient(180deg, transparent 0, #000 var(--fy-t), #000 calc(100% - var(--fy-b)), transparent 100%);
   position: absolute; pointer-events: none; z-index: -1;
-  background: var(--topo-c, var(--sage)); opacity: var(--topo-o, .12);
   -webkit-mask-image: var(--topo-art), var(--topo-mask); mask-image: var(--topo-art), var(--topo-mask);
   -webkit-mask-size: var(--topo-size, cover), 100% 100%, 100% 100%; mask-size: var(--topo-size, cover), 100% 100%, 100% 100%;
   -webkit-mask-position: var(--topo-pos, center), 0 0, 0 0; mask-position: var(--topo-pos, center), 0 0, 0 0;
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   -webkit-mask-composite: source-in, source-in; mask-composite: intersect, intersect;
 }
+.topo::before { content: ""; position: absolute; inset: 0; background: var(--topo-c, var(--sage)); opacity: var(--topo-o, .12); }
 .topo--band { --topo-art: url("../img/contours-band.svg"); }
 .topo--peak { --topo-art: url("../img/contours-peak.svg"); }
 
@@ -447,7 +447,7 @@ section { position: relative; }
 .svc-toc__list a:hover .i-arrow { transform: translateX(4px); }
 @media (max-width: 999px) { .svc-toc__lead, .svc-toc__list { grid-column: 1 / -1; } .svc-toc__list { margin-top: 3rem; } }
 
-.svc { scroll-margin-top: var(--header-h); }
+.svc { scroll-margin-top: calc(-1rem - 12px); }   /* the page already keeps the header clear (scroll-padding-top); land with the section right under it */
 .svc__title { margin: 0 0 1.5rem; max-width: 12ch; }
 .svc__lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--ink); max-width: 40ch; margin: 0 0 1.5rem; }
 .svc__text { color: var(--ink-soft); max-width: 56ch; }
@@ -858,7 +858,8 @@ section { position: relative; }
    ===================================================================== */
 .has-far { position: relative; isolation: isolate; }
 .far { --fx: 80%; --fy: -600px; --fr: 0px; position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.far__art { position: absolute; inset: 0; background: var(--far-c, var(--ocean)); opacity: var(--far-o, .12);
+.far__art::before { content: ""; position: absolute; inset: 0; background: var(--far-c, var(--ocean)); opacity: var(--far-o, .12); }
+.far__art { position: absolute; inset: 0;
   -webkit-mask: url("../img/contours-far.svg") no-repeat calc(var(--fx) - 2000px) calc(var(--fy) - 100px) / 3000px 7600px;
           mask: url("../img/contours-far.svg") no-repeat calc(var(--fx) - 2000px) calc(var(--fy) - 100px) / 3000px 7600px; }
 .far__cover { position: absolute; inset: 0;
@@ -959,15 +960,41 @@ section { position: relative; }
 @media (prefers-reduced-motion: reduce) { .enter .page-hero__media { animation: none !important; } }
 
 .ab-hero__grid { position: relative; }
-.ab-hero__portrait .photo { max-width: 248px; }
-.ab-hero__field { position: absolute; z-index: -1; right: -916px; bottom: -885px; width: 2080px; height: 2080px; pointer-events: none;
-  background: var(--sage); opacity: .16;
+/* the headshot is held back until a higher-quality one arrives: a labelled blank box, centred in the right-hand columns */
+@media (min-width: 900px) {
+  .ab-hero__grid { align-items: center; }
+  .ab-hero__copy { grid-column: 1 / span 7; }
+  .ab-hero__portrait { grid-column: 8 / span 5; justify-self: center; width: min(340px, 100%); }
+}
+.ab-hold { aspect-ratio: 4 / 5; width: 100%; max-width: 340px; display: grid; place-items: center; text-align: center; padding: 1.5rem;
+  background: #132F3E; border: 1px solid rgba(183, 200, 189, .34); }
+.ab-hold p { margin: 0; max-width: 22ch; font-size: var(--fs-small); line-height: 1.5; color: var(--on-dark-soft); }
+.ab-hold strong { display: block; margin-bottom: .6rem; font-size: var(--fs-label); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--sage); }
+.ab-hero__field { position: absolute; z-index: -1; left: calc(79.4% - 1040px); top: calc(50% - 1040px); width: 2080px; height: 2080px; pointer-events: none;
   --rings: url("../img/contours-rings.svg") center / contain no-repeat;
   --fade: radial-gradient(circle, #000 0, #000 30%, transparent 68%);
   -webkit-mask: var(--rings), var(--fade); mask: var(--rings), var(--fade);
   -webkit-mask-composite: source-in; mask-composite: intersect; }
 .enter .ab-hero__field { animation: field-in 1800ms var(--ease-out) 200ms both; }
-@keyframes field-in { from { opacity: 0; transform: scale(.94); } to { opacity: .16; transform: none; } }
+@keyframes field-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+.ab-hero__field::before { content: ""; position: absolute; inset: 0; background: var(--sage); opacity: .16; }
 @media (prefers-reduced-motion: reduce) { .enter .ab-hero__field { animation: none !important; } }
 @media (max-width: 899px) { .ab-hero__field { display: none; } }
 @media print { .ab-hero__field, .page-hero__media { display: none !important; } }
+
+/* =====================================================================
+   Contour lines fade away around the cursor (11 Dec 2026)
+   A round, soft-edged patch in the section's own background colour sits
+   just above each contour layer and follows the cursor (main.js sets its
+   transform), so the lines clear in the area around the pointer.
+   Mouse only; off for reduced motion.
+   ===================================================================== */
+.fade { position: absolute; z-index: -1; left: 0; top: 0; width: 560px; height: 560px; margin: -280px 0 0 -280px; pointer-events: none; opacity: 0;
+  --c: var(--fade-bg, var(--far-bg, var(--navy)));
+  background: radial-gradient(circle closest-side, var(--c) 0, var(--c) 38%, transparent 100%);
+  transform: translate3d(-2000px, -2000px, 0); transition: opacity 500ms var(--ease-out); }
+.far .fade { z-index: auto; }
+.fade.is-on { opacity: 1; }
+.site-footer .fade { --fade-bg: var(--abyss); }
+.closing .fade { --fade-bg: var(--ivory); }
+@media print { .fade { display: none; } }
