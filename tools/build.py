@@ -371,19 +371,7 @@ def jsonld():
 # Licensed photographs (Wikimedia Commons); listed on credits.html:
 # (file, original title, author, licence, source page)
 # ---------------------------------------------------------------------------
-CREDITS = [
-    ('fjord-tip', 'Tip of the fjord-Abstract.jpg', 'Marius Valen', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Tip_of_the_fjord-Abstract.jpg'),
-    ('cargo-ship-aerial', 'Aerial photograph of a cargo ship.jpg', 'Wilfredor', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_a_cargo_ship.jpg'),
-    ('hull-drydock-barge', 'Tank Barge GM 11105 in Dry Dock.jpg', 'GuavaTrain', 'CC0', 'https://commons.wikimedia.org/wiki/File:Tank_Barge_GM_11105_in_Dry_Dock.jpg'),
-    ('container-port-aerial', 'MAERSK HANOI Container Ship (Port Koper SIKOP, 2023).jpg', 'Petar Milošević', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:MAERSK_HANOI_Container_Ship_(Port_Koper_SIKOP,_2023).jpg'),
-    ('arctic-container-ship', '2017-09-25 01 NUKA ARCTICA - IMO 9100231 - Sikuki Nuuk, Greenland.jpg', 'Gordon Leggett', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:2017-09-25_01_NUKA_ARCTICA_-_IMO_9100231_-_Sikuki_Nuuk,_Greenland.jpg'),
-    ('cargo-ship-panorama', '2023-05-18 01 NCL IKORNNES – IMO 9347798.jpg', 'Gordon Leggett', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:2023-05-18_01_NCL_IKORNNES_%E2%80%93_IMO_9347798.jpg'),
-    ('pier-aerial', 'Construction of deepwater pier number 38 (5).jpg', 'IvanStudenov', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Construction_of_deepwater_pier_number_38_(5).jpg'),
-    ('ballast-discharge', 'Tugboat Boss discharging ballast water before departure.jpg', 'W.carter', 'CC0', 'https://commons.wikimedia.org/wiki/File:Tugboat_Boss_discharging_ballast_water_before_departure.jpg'),
-    ('hull-inspection', 'Inspection du sondeur sous la coque de la Thalassa dans le port de Brest (Ifremer 00567-67907 - 24981).jpg', 'Olivier Dugornay (Ifremer)', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Inspection_du_sondeur_sous_la_coque_de_la_Thalassa_dans_le_port_de_Brest_(Ifremer_00567-67907_-_24981).jpg'),
-    ('harbour-dusk', 'Sète Harbour Sunset 04.jpg', 'Christian Ferrer', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:S%C3%A8te_Harbour_Sunset_04.jpg'),
-    ('bulk-carrier-bridge', 'Bufflehead-Tacony-MT.jpg', 'Chuck Homler, Focus On Wildlife', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Bufflehead-Tacony-MT.jpg'),
-]
+CREDITS = []   # this version uses only photographs supplied by the client
 LICENCE_URL = {
     "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
     "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
@@ -399,17 +387,17 @@ LICENCE_URL = {
 FOUNDER_PHOTO = ("marcie-wmd-podium", "50% 40%", "Marcie speaking at the 2026 World Maritime Day Parallel Event, South Korea.")
 
 EXPERTISE = [
-    ("ballast-water", "Ballast Water Management", "cargo-ship-aerial", "50% 40%",
-     "A cargo ship under way on open water, seen from above",
+    ("ballast-water", "Ballast Water Management", "bwms-sampling-point", "50% 50%",
+     "A ballast water treatment system sampling point on board a ship",
      "IMO Convention, US Coast Guard and EPA requirements, from management plans to day-to-day compliance."),
-    ("biofouling", "Biofouling Management", "hull-drydock-barge", "40% 55%",
-     "A weathered hull in dry dock",
+    ("biofouling", "Biofouling Management", "bulk-carrier", "70% 60%",
+     "The hull of a tanker moored at a loading terminal",
      "Involved in developing international biofouling management regulations, and in preparing ships to meet them."),
-    ("programs", "Compliance Programs", "arctic-container-ship", "50% 55%",
-     "A container ship working cargo beneath snow-covered mountains",
+    ("programs", "Compliance Programs", "crew-boarding", "50% 62%",
+     "People in safety gear walking down a ship's gangway",
      "Programs, training and monitoring for ships, managed from scope to completion."),
-    ("approvals", "System Approvals", "container-port-aerial", "55% 50%",
-     "A container ship alongside a port terminal, seen from above",
+    ("approvals", "System Approvals", "fremantle-harbor", "78% 50%",
+     "Container ships under the cranes at Fremantle Harbour",
      "Approval support for ballast water management systems, including chemical-based systems."),
 ]
 
@@ -451,11 +439,11 @@ why_items = "".join(f'''
 home = head("Topography Consulting | Maritime Environmental Compliance",
             "Ballast water management, biofouling management and maritime environmental compliance consulting. IMO, USCG and EPA expertise from an independent consultant with 26 years in the field.",
             "", extra=jsonld(),
-            preload='<link rel="preload" as="image" type="image/webp" href="assets/img/opt/fjord-tip-1200.webp" imagesrcset="assets/img/opt/fjord-tip-640.webp 640w, assets/img/opt/fjord-tip-1200.webp 1200w, assets/img/opt/fjord-tip-2000.webp 2000w" imagesizes="100vw" fetchpriority="high">\n'
+            preload='<link rel="preload" as="image" type="image/webp" href="assets/img/opt/coast-california-1200.webp" imagesrcset="assets/img/opt/coast-california-640.webp 640w, assets/img/opt/coast-california-1200.webp 1200w, assets/img/opt/coast-california-2000.webp 2000w" imagesizes="100vw" fetchpriority="high">\n'
             ) + header("home") + f'''
 <main id="main">
 <section class="hero on-dark" data-hero>
-  <div class="hero__media">{pic("fjord-tip", "", "100vw", eager=True, pos="60% 50%")}</div>
+  <div class="hero__media">{pic("coast-california", "", "100vw", eager=True, pos="40% 50%")}</div>
   <div class="hero__grain" aria-hidden="true"></div>
   <div class="hero__field" aria-hidden="true"><div class="hero__rings" data-rings></div></div>
   <div class="wrap hero__grid">
@@ -545,7 +533,7 @@ home = head("Topography Consulting | Maritime Environmental Compliance",
   </div>
 </section>
 
-<div class="band" data-parallax aria-hidden="true">{pic("cargo-ship-panorama", "", "100vw", pos="50% 55%")}</div>
+<div class="band" data-parallax aria-hidden="true">{pic("galapagos-shore", "", "100vw", pos="50% 55%")}</div>
 
 ''' + "</main>\n" + footer(lead=True)
 
@@ -592,14 +580,14 @@ def svc_sections():
     <p class="svc__text">{SVC_TEXT[k1]}</p>
     {svc_list(l1)}
   </div>
-  <div class="photo-wrap"><div class="photo rp">{pic("ballast-discharge", "A tugboat discharging ballast water over its side before departure", "(min-width: 1000px) 50vw, 100vw", pos="45% 60%")}</div></div>
+  <div class="photo-wrap"><div class="photo rp">{pic("vgp-regulations", "The US Vessel General Permit and the Coast Guard rule on ballast water discharge", "(min-width: 1000px) 50vw, 100vw", pos="50% 50%")}</div></div>
 </section>
 
 <section class="svc svc--offset section on-dark bg-navy" id="{k2}" aria-labelledby="{k2}-title">
   <div class="wrap g12 svc__grid">
     <figure>
-      <div class="photo rp">{pic("hull-inspection", "A diver inspecting equipment beneath the hull of a research vessel", "(min-width: 1000px) 56vw, 100vw", pos="50% 45%")}</div>
-      <figcaption class="caption">Hull inspection beneath the research vessel Thalassa, Brest</figcaption>
+      <div class="photo rp">{pic("hull-drydock", "A ship's stern, propeller and rudder in dry dock", "(min-width: 1000px) 56vw, 100vw", pos="55% 50%")}</div>
+      <figcaption class="caption">A hull in dry dock, Turkey.</figcaption>
     </figure>
     <div class="svc__body reveal">
       <h2 class="d2 svc__title" id="{k2}-title">{t2}</h2>
@@ -610,7 +598,7 @@ def svc_sections():
   </div>
 </section>
 
-<div class="band" data-parallax aria-hidden="true">{pic("harbour-dusk", "", "100vw", pos="50% 55%")}</div>
+<div class="band" data-parallax aria-hidden="true">{pic("greece-bow", "", "100vw", pos="50% 60%")}</div>
 
 <section class="svc svc--text section bg-sand" id="{k3}" aria-labelledby="{k3}-title">
   <div class="wrap g12">
@@ -634,7 +622,8 @@ def svc_sections():
       {svc_list(l4)}
     </div>
     <figure>
-      <div class="photo rp">{pic("bulk-carrier-bridge", "A bulk carrier passing through an open bascule bridge, seen from above", "(min-width: 1000px) 32vw, 100vw", pos="50% 70%")}</div>
+      <div class="photo rp">{pic("tank-sampling", "A technician kneeling in a ship's ballast tank, taking a water sample", "(min-width: 1000px) 32vw, 100vw", pos="45% 50%")}</div>
+      <figcaption class="caption">Sampling in a ballast tank during system testing, Japan. Photo: Max Hasson.</figcaption>
     </figure>
   </div>
 </section>'''
@@ -655,7 +644,7 @@ services = head("Services | Ballast Water &amp; Biofouling Management Consulting
     <p class="lead page-hero__aside">Consulting for shipowners, technology developers, equipment manufacturers, maritime service providers and regulatory bodies.</p>
   </div>
 </section>
-<div class="band band--tall" data-parallax aria-hidden="true">{pic("pier-aerial", "", "100vw", eager=True, pos="50% 50%")}</div>
+<div class="band band--tall" data-parallax aria-hidden="true">{pic("singapore-anchorage", "", "100vw", eager=True, pos="50% 22%")}</div>
 
 <section class="svc-toc section bg-ivory" aria-label="Overview">
   <div class="wrap g12">
@@ -887,16 +876,14 @@ credit_rows = "".join(
     f'<a href="{LICENCE_URL[lic]}">{lic}</a>, via Wikimedia Commons. Cropped and resized.</span></li>'
     for _f, title, author, lic, page in CREDITS)
 credits = head("Photography credits | Topography Consulting LLC",
-               "Sources and licenses for the photographs used on the Topography Consulting LLC website.",
+               "Sources of the photographs used on the Topography Consulting LLC website.",
                "credits.html") + header("") + f'''
 <main id="main">
 <section class="page-hero on-dark">
   <div class="wrap g12"><div class="page-hero__copy"><h1 class="d1">Photography credits</h1>
-    <p class="lead">The portrait of Marcie Merksamer was supplied by her. All other photographs are used under the licenses below.</p></div></div>
+    <p class="lead">All photographs on this site were supplied by Marcie Merksamer. The ballast tank photograph on the Services page is by Max Hasson.</p></div></div>
 </section>
-<section class="section bg-ivory">
-  <div class="wrap"><ul class="credits">{credit_rows}</ul></div>
-</section>
+
 </main>
 ''' + footer()
 
