@@ -1000,3 +1000,52 @@ section { position: relative; }
 .site-footer .fade { --fade-bg: var(--abyss); }
 .closing .fade { --fade-bg: var(--ivory); }
 @media print { .fade { display: none; } }
+
+/* =====================================================================
+   ABOUT: the story as a pinned, scroll-driven stage (900 px and wider)
+   main.js adds .is-scrub to .ab-story only at 900 px and wider, with
+   motion allowed and script running. Without it the section is the
+   static drawing above. The track gives about 2.2 screens of scroll;
+   the stage holds the heading, the drawing and the three stops while
+   the line draws with scroll and each stop takes focus in turn.
+   ===================================================================== */
+.profile__lit, .profile__halo, .profile__head, .profile__lead { opacity: 0; }
+.profile .profile__lit { fill: var(--copper); stroke: none; }
+.profile .profile__halo { fill: none; stroke: var(--copper); stroke-width: 1; }
+.profile__head { fill: var(--copper); stroke: none; }
+.ab-story .profile .profile__lead { stroke: var(--copper); stroke-width: 2; stroke-dasharray: .028 2; }
+
+@media (min-width: 900px) {
+  .ab-story.is-scrub { padding-top: clamp(3rem, 2rem + 3vw, 5rem); }
+  .is-scrub .ab-story__track { height: calc(100vh - 68px + 220vh); }
+  .is-scrub .ab-story__stage { position: sticky; top: 68px; height: calc(100vh - 68px); display: flex; flex-direction: column; justify-content: center; padding: clamp(1rem, 3vh, 2.5rem) 0; }
+  .is-scrub .ab-story__intro { max-width: 60rem; margin-bottom: clamp(1.25rem, 5vh, 3.5rem); }
+  .is-scrub .ab-story__intro .d1 { font-size: clamp(2rem, 1.3rem + 1.5vw, 2.875rem); line-height: 1.1; margin: 0 0 clamp(.6rem, 1.6vh, 1.1rem); }
+  .is-scrub .ab-story__intro p { max-width: 66ch; font-size: var(--fs-body); }
+  .is-scrub .ab-story__close { margin-top: clamp(3rem, 6vw, 5rem); }
+
+  /* the drawing narrows on short windows so the stops always fit under it */
+  .is-scrub .profile { width: 100%; max-width: calc((100vh - 68px - 23.5rem) * 4); margin: 0 auto; }
+  .is-scrub .profile path, .is-scrub .profile__mark, .is-scrub .profile__feat { transition: none; }
+  /* a gap slightly longer than the line, so no round cap shows at its far end before it is drawn */
+  .is-scrub .profile__line, .is-scrub .profile__echo { stroke-dasharray: 1 1.01; stroke-dashoffset: 1; }
+  .is-scrub .profile__sea { opacity: 0; }
+
+  .is-scrub .profile__mark { opacity: .4; transition: opacity 500ms var(--ease-out); }
+  .is-scrub .profile__mark line { opacity: .2; transition: opacity 500ms var(--ease-out); }
+  .is-scrub .profile__mark.is-reached { opacity: 1; }
+  .is-scrub .profile__mark.is-reached line { opacity: .5; }
+  .is-scrub .profile__lit { transition: opacity 400ms var(--ease-out); }
+  .is-scrub .profile__mark.is-reached .profile__lit { opacity: 1; }
+  .is-scrub .profile__halo { transform-box: fill-box; transform-origin: center; transform: scale(.4); transition: opacity 500ms var(--ease-out), transform 700ms var(--ease-out); }
+  .is-scrub .profile__mark.is-focus .profile__halo { opacity: 1; transform: none; }
+
+  .is-scrub .profile__feats { margin-top: clamp(1rem, 2.5vh, 1.75rem); }
+  .is-scrub .profile__feat h3 { font-size: clamp(1.75rem, 1.2rem + 1.2vw, 2.5rem); line-height: 1.1; margin-bottom: .55rem; }
+  .is-scrub .profile__feat p { font-size: var(--fs-lead); line-height: 1.5; max-width: 34ch; }
+  .is-scrub .profile__feat h3, .is-scrub .profile__feat p { opacity: .24; transform: translateY(14px); transition: opacity 600ms var(--ease-out), transform 900ms var(--ease-out); }
+  .is-scrub .profile__feat p { transition-delay: 70ms; }
+  .is-scrub .profile__feat.is-past h3, .is-scrub .profile__feat.is-past p { opacity: .4; transform: none; }
+  .is-scrub .profile__feat.is-focus h3, .is-scrub .profile__feat.is-focus p,
+  .is-scrub.is-all .profile__feat h3, .is-scrub.is-all .profile__feat p { opacity: 1; transform: none; }
+}

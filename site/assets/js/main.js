@@ -525,6 +525,111 @@
   }
 
   /* ------------------------------------------------------------------
+     About: the story behind Topography, pinned and scroll-driven.
+     At 900 px and wider (and when motion is allowed) the stage sticks
+     under the header for about 2.2 screens. p runs 0..1 across the pin;
+     the keyframes below map it to how much of the terrain line is drawn
+     (d), with a hold at each of the three stops so it can be read. The
+     mapping is continuous, so scrolling back up un-draws it exactly.
+     Otherwise the section stays as the static drawing.
+     ------------------------------------------------------------------ */
+  var story = document.querySelector("[data-story]");
+  var storyFig = story && story.querySelector(".profile");
+  var storySvg = story && story.querySelector(".profile__svg--wide");
+  if (story && storyFig && storySvg && !reduce) {
+    var stTrack = story.querySelector("[data-story-track]");
+    var stStage = story.querySelector("[data-story-stage]");
+    var stLine = storySvg.querySelector("[data-story-line]");
+    var stLead = storySvg.querySelector("[data-story-lead]");
+    var stHead = storySvg.querySelector("[data-story-head]");
+    var stSea = storySvg.querySelector(".profile__sea");
+    var stEchoes = Array.prototype.slice.call(storySvg.querySelectorAll(".profile__echo"));
+    var stMarks = Array.prototype.slice.call(storySvg.querySelectorAll("[data-story-mark]"));
+    var stFeats = Array.prototype.slice.call(story.querySelectorAll("[data-story-feat]"));
+    var stMQ = window.matchMedia("(min-width: 900px) and (min-height: 600px)");
+    var stLen = stLine.getTotalLength();
+    // where along the line (0..1) each stop sits, found by walking the path
+    var stF = stMarks.map(function (m) {
+      var x = parseFloat(m.getAttribute("data-x")), lo = 0, hi = stLen;
+      for (var n = 0; n < 24; n++) {
+        var mid = (lo + hi) / 2;
+        if (stLine.getPointAtLength(mid).x < x) lo = mid; else hi = mid;
+      }
+      return lo / stLen;
+    });
+    // pin progress -> drawn fraction: draw, hold, draw, hold, draw, hold, finish
+    var stP = [0, 0.07, 0.24, 0.40, 0.56, 0.72, 0.82, 0.88, 1];
+    var stD = [0, stF[0], stF[0], stF[1], stF[1], stF[2], stF[2], 1, 1];
+    var stOn = false, stTick = false, stLast = -1, stFocus = -2, stAll = null;
+    var drawnAt = function (p) {
+      for (var i = 1; i < stP.length; i++) {
+        if (p <= stP[i]) {
+          var t = (p - stP[i - 1]) / (stP[i] - stP[i - 1]);
+          t = t * t * (3 - 2 * t);
+          return stD[i - 1] + (stD[i] - stD[i - 1]) * t;
+        }
+      }
+      return 1;
+    };
+    var stClear = function () {
+      [stLine, stLead, stHead, stSea].concat(stEchoes).forEach(function (el) { el.removeAttribute("style"); });
+      stHead.removeAttribute("transform");
+      stMarks.concat(stFeats).forEach(function (el) { el.classList.remove("is-reached", "is-focus", "is-past"); });
+      story.classList.remove("is-all");
+      stLast = -1; stFocus = -2; stAll = null;
+    };
+    var stFrame = function () {
+      stTick = false;
+      if (!stOn) return;
+      var r = stTrack.getBoundingClientRect();
+      var top = parseFloat(getComputedStyle(stStage).top) || 0;
+      var p = clamp((top - r.top) / Math.max(1, r.height - stStage.offsetHeight), 0, 1);
+      if (Math.abs(p - stLast) < 0.0005) return;
+      stLast = p;
+      var d = drawnAt(p);
+      stLine.style.strokeDashoffset = (1 - d).toFixed(4);
+      stEchoes.forEach(function (el, i) { el.style.strokeDashoffset = (1 - clamp(d - 0.015 * (i + 1), 0, 1)).toFixed(4); });
+      stSea.style.opacity = (0.45 * clamp((d - stF[1]) / 0.12, 0, 1)).toFixed(3);
+      var moving = d > 0.002 && d < 0.998;
+      stLead.style.strokeDashoffset = (-(d - 0.028)).toFixed(4);
+      stLead.style.opacity = moving ? "1" : "0";
+      var pt = stLine.getPointAtLength(d * stLen);
+      stHead.setAttribute("transform", "translate(" + pt.x.toFixed(1) + " " + pt.y.toFixed(1) + ")");
+      stHead.style.opacity = moving ? "1" : "0";
+      var reached = -1;
+      for (var i = 0; i < stF.length; i++) if (d >= stF[i] - 0.004) reached = i;
+      var all = p >= stP[7];
+      if (reached !== stFocus || all !== stAll) {
+        stFocus = reached; stAll = all;
+        stMarks.forEach(function (m, k) {
+          m.classList.toggle("is-reached", k <= reached);
+          m.classList.toggle("is-focus", k === reached && !all);
+        });
+        stFeats.forEach(function (f, k) {
+          f.classList.toggle("is-focus", k === reached);
+          f.classList.toggle("is-past", k < reached);
+        });
+        story.classList.toggle("is-all", all);
+      }
+    };
+    var stAsk = function () { if (!stTick) { stTick = true; raf(stFrame); } };
+    var stSet = function () {
+      var on = stMQ.matches;
+      if (on === stOn) { stAsk(); return; }
+      stOn = on;
+      story.classList.toggle("is-scrub", on);
+      storyFig.classList.toggle("draw", !on);
+      storyFig.classList.add("is-in");
+      stClear();
+      if (on) stFrame();
+    };
+    stMQ.addEventListener("change", stSet);
+    window.addEventListener("scroll", stAsk, { passive: true });
+    window.addEventListener("resize", stAsk);
+    stSet();
+  }
+
+  /* ------------------------------------------------------------------
      Contact form
      mode "email":    no form service configured yet; composes an email
                       in the visitor's mail app and says so plainly.

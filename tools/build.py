@@ -311,14 +311,16 @@ def profile_svg():
     echo1 = [(x, y + 12) for x, y in land]
     echo2 = [(x, y + 24) for x, y in land]
     feats = [(200, 30), (600, 122), (1000, 208)]
-    marks = "".join(f'<g class="profile__mark" style="--k:{k}"><line x1="{x}" y1="{y + 10}" x2="{x}" y2="300"/>'
-                    f'<circle cx="{x}" cy="{y}" r="4.5"/></g>' for k, (x, y) in enumerate(feats))
+    # profile__lit and profile__halo stay invisible unless the pinned scroll story is running (CSS, JS)
+    marks = "".join(f'<g class="profile__mark" style="--k:{k}" data-story-mark data-x="{x}"><line x1="{x}" y1="{y + 10}" x2="{x}" y2="300"/>'
+                    f'<circle cx="{x}" cy="{y}" r="4.5"/><circle class="profile__lit" cx="{x}" cy="{y}" r="4.5"/>'
+                    f'<circle class="profile__halo" cx="{x}" cy="{y}" r="12"/></g>' for k, (x, y) in enumerate(feats))
     cols = [
         ("Mountains", "Where the peaks and valleys lie, and how steep the climb will be."),
         ("Coast", "Where the coastline offers a safe haven."),
         ("Sea floor", "How deep the water runs, beneath the peaks and valleys of the waves."),
     ]
-    feat_html = "".join(f'<div class="profile__feat" style="--k:{k}"><h3>{h}</h3><p>{d}</p></div>' for k, (h, d) in enumerate(cols))
+    feat_html = "".join(f'<div class="profile__feat" style="--k:{k}" data-story-feat><h3>{h}</h3><p>{d}</p></div>' for k, (h, d) in enumerate(cols))
     # Narrow screens: the same cross-section with twice the vertical scale and strokes and markers
     # sized for a ~300 px wide drawing, so it stays legible instead of shrinking to a faint strip.
     nar = [(x, y * 2 + 20) for x, y in land]
@@ -330,8 +332,10 @@ def profile_svg():
         <path class="profile__sea" d="M600 122 H1200"/>
         <path class="profile__echo" d="{_smooth(echo2)}" pathLength="1"/>
         <path class="profile__echo" d="{_smooth(echo1)}" pathLength="1"/>
-        <path class="profile__line" d="{_smooth(land)}" pathLength="1"/>
+        <path class="profile__line" d="{_smooth(land)}" pathLength="1" data-story-line/>
+        <path class="profile__lead" d="{_smooth(land)}" pathLength="1" data-story-lead/>
         {marks}
+        <circle class="profile__head" cx="0" cy="0" r="3.5" data-story-head/>
       </svg>
       <svg class="profile__svg profile__svg--narrow" viewBox="0 0 1200 560" fill="none" stroke-linecap="round" focusable="false" aria-hidden="true">
         <path class="profile__sea" d="M600 264 H1200"/>
@@ -770,13 +774,19 @@ about = head("About Marcie Merksamer | Topography Consulting",
   </div>
 </section>
 
-<section class="ab-story section bg-paper" aria-labelledby="ab-story-title">
+<section class="ab-story section bg-paper" aria-labelledby="ab-story-title" data-story>
+  <div class="ab-story__track" data-story-track>
+  <div class="ab-story__stage" data-story-stage>
   <div class="wrap">
     <header class="ab-story__intro">
       <h2 class="d1 reveal" id="ab-story-title">The story behind Topography</h2>
       <p class="reveal">The name reflects Marcie&rsquo;s passion for the Earth: from the mountains to the sea and every environment in between, a planet she wants to explore, protect and preserve for future generations.</p>
     </header>
     {profile_svg()}
+  </div>
+  </div>
+  </div>
+  <div class="wrap">
     <div class="ab-story__close reveal">
       <p>She plans her own explorations, on land and at sea, with paper maps and charts. Their lines also show that there is more than one way to reach a destination: over, under, around or through.</p>
       <p>The compass at the center of the Topography mark is personal as well. For Marcie it is a reminder to stay aligned and true to her own ethics, passions and direction.</p>
