@@ -469,7 +469,7 @@ home = head("Topography Consulting | Maritime Environmental Compliance",
   <div class="wrap">
     <p class="kicker reveal">Topography Consulting LLC</p>
     <p class="statement reveal">A specialized environmental compliance consultancy for the maritime industry, managing the biosecurity risks of aquatic invasive species that ships can carry around the world.</p>
-    <p class="intro__sub reveal">Working with shipowners, technology developers, equipment manufacturers, maritime service providers and regulatory bodies.</p>
+    <p class="intro__sub reveal">Topography facilitates collaboration between shipowners, technology developers, equipment manufacturers, maritime service providers, and the regulatory and scientific communities.</p>
     <p class="reveal"><a class="link" href="about.html">About Topography {ARROW}</a></p>
   </div>
 </section>
@@ -621,6 +621,7 @@ services = head("Services | Ballast Water &amp; Biofouling Management Consulting
   <div class="wrap g12">
     <div class="svc-toc__lead reveal">
       <p class="statement">Support for achieving and maintaining compliance with global ballast water and biofouling management regulations.</p>
+      <p class="svc-toc__sub">Clients work with a specialist who participates at the International Maritime Organization, follows global biosecurity regulation as it develops, and has connections across the regulatory and scientific communities and a global network of service providers.</p>
       <p class="svc-toc__sub">Every engagement is scoped to the project and billed at an hourly consulting rate. There are no fixed packages.</p>
     </div>
     <ol class="svc-toc__list reveal">{svc_toc}</ol>
