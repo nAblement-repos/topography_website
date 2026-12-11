@@ -156,3 +156,48 @@ svg("contours-chart.svg", 2000, 1200, 220, 132,
 svg("contours-band.svg", 2400, 520, 260, 60,
     [(700, 300, 500, 150, 1.0), (1650, 220, 420, 130, 0.8), (2200, 420, 260, 120, 0.5)],
     seed=44, nlevels=30, warp=1.1, index_every=6)
+
+# ---------------------------------------------------------------------------
+# Far field (11 Dec 2026): the hero's rings carried down the home page.
+# Drawn at 1 unit = 1 CSS px and placed by script so that (cx, cy) below sits
+# on the emblem's centre. No lines inside r0, where the hero's own ring field
+# ends. Lines spread further apart and wander more with distance, so far from
+# the logo they read as open terrain rather than a target. Only the part of
+# the field a page can show is drawn: left of, right of and below the emblem.
+# ---------------------------------------------------------------------------
+def far(name, W=3000, H=7600, cx=2000, cy=100, r0=1010, seed=23, cell=20, index_every=5):
+    rng = np.random.default_rng(seed)
+    xs = np.arange(0, W + cell, cell, dtype=float); ys = np.arange(0, H + cell, cell, dtype=float)
+    X, Y = np.meshgrid(xs, ys)
+    R = np.hypot(X - cx, Y - cy)
+    noise = np.zeros_like(X)
+    for _ in range(9):
+        wl = rng.uniform(900, 2600, 2)                      # long wavelengths: slow, wide undulation
+        ph = rng.uniform(0, 2 * np.pi, 2)
+        noise += rng.uniform(0.5, 1.0) * np.sin(X * 2 * np.pi / wl[0] + ph[0]) * np.cos(Y * 2 * np.pi / wl[1] + ph[1])
+    amp = 60 + np.clip((R - r0) / 2600, 0, 1) ** 1.2 * 150  # matches the hero field at r0, looser beyond
+    Z = R + amp * noise
+    # a few summits and basins so the open field reads as terrain
+    for (hx, hy, s, a) in [(520, 1500, 260, 240), (2450, 2500, 220, -200), (900, 3300, 300, 280),
+                           (2200, 4300, 260, 230), (600, 5200, 280, -240), (1700, 6200, 300, 260)]:
+        Z -= a * np.exp(-(((X - hx) / s) ** 2 + ((Y - hy) / s) ** 2))
+    levels, r = [], float(r0)
+    while r < np.hypot(max(cx, W - cx), H - cy):
+        levels.append(r)
+        r += min(58.0, 27 + (r - r0) * 0.013)               # 27 px apart at first (the hero's spacing), opening to 58
+    minor, major = [], []
+    for k, lv in enumerate(levels):
+        for line in join(march(xs, ys, Z, lv)):
+            if len(line) < 8: continue
+            pts = chaikin(line[::3] + ([line[-1]] if (len(line) - 1) % 3 else []), 1)
+            # relative coordinates keep this large file small
+            q = [(round(x), round(y)) for x, y in pts]
+            d = f"M{q[0][0]} {q[0][1]}l" + " ".join(f"{b[0]-a[0]} {b[1]-a[1]}" for a, b in zip(q, q[1:]))
+            (major if k % index_every == 0 else minor).append(d)
+    s = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" fill="none" stroke="#B7C8BD" stroke-linecap="round" stroke-linejoin="round">'
+         f'<path stroke-width="1" d="{"".join(minor)}"/><path stroke-width="1.7" d="{"".join(major)}"/></svg>')
+    s = s.replace(" -", "-")
+    open(os.path.join(out, name), "w").write(s)
+    print(name, len(s) // 1024, "KB", len(levels), "levels")
+
+far("contours-far.svg")

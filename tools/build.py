@@ -383,9 +383,6 @@ LICENCE_URL = {
 # =====================================================================
 # HOME
 # =====================================================================
-# Founder photo on the home page: (image, object-position, caption or None)
-FOUNDER_PHOTO = ("marcie-wmd-podium", "50% 40%", "Marcie speaking at the 2026 World Maritime Day Parallel Event, South Korea.")
-
 EXPERTISE = [
     ("ballast-water", "Ballast Water Management", "bwms-sampling-point", "50% 50%",
      "A ballast water treatment system sampling point on board a ship",
@@ -424,17 +421,20 @@ FRAMEWORK_GROUPS = [
 
 # What clients get: her four points from the questionnaire, in her words.
 WHY = [
-    ("26 years of experience",
-     "In ballast water management and marine environmental compliance, from onboard service technician to global maritime regulatory expert."),
-    ("A participant at the IMO",
+    ("Experience", "26 years in ballast water management",
+     "From onboard service technician to global maritime regulatory expert."),
+    ("Regulation", "A participant at the IMO",
      "Marcie participates at the International Maritime Organization and stays abreast of global regulatory developments in biosecurity."),
-    ("A global network",
-     "Connections across the regulatory and scientific communities, and a global network of service providers."),
-    ("Honesty and integrity",
+    ("Network", "Global connections",
+     "Across the regulatory and scientific communities, with a global network of service providers."),
+    ("Service", "Honesty and integrity",
      "Quality service that supports clients in the most efficient and cost-effective manner."),
 ]
 why_items = "".join(f'''
-          <li class="why__item" data-why-item><h3 class="d3">{t}</h3><p>{d}</p></li>''' for t, d in WHY)
+      <li class="why__row g12 reveal"><p class="kicker why__label">{l}</p><h3 class="why__title">{t}</h3><p class="why__text">{d}</p></li>''' for l, t, d in WHY)
+
+# The hero's ring field carried down the page (placed and grown by main.js).
+FAR = '<div class="far" data-far aria-hidden="true"><div class="far__art"></div><div class="far__cover"></div></div>'
 
 home = head("Topography Consulting | Maritime Environmental Compliance",
             "Ballast water management, biofouling management and maritime environmental compliance consulting. IMO, USCG and EPA expertise from an independent consultant with 26 years in the field.",
@@ -469,7 +469,8 @@ home = head("Topography Consulting | Maritime Environmental Compliance",
   </div>
 </section>
 
-<section class="intro section bg-ivory" aria-label="Introduction">
+<section class="intro section bg-ivory has-far" aria-label="Introduction">
+  {FAR}
   <div class="intro__field" aria-hidden="true"><div class="intro__rings" data-rings-intro></div></div>
   <div class="wrap">
     <p class="kicker reveal">Topography Consulting LLC</p>
@@ -479,7 +480,8 @@ home = head("Topography Consulting | Maritime Environmental Compliance",
   </div>
 </section>
 
-<section class="expertise on-dark" data-exp-root aria-labelledby="exp-title">
+<section class="expertise on-dark has-far" data-exp-root aria-labelledby="exp-title">
+  {FAR}
   <div class="wrap">
     <header class="g12 expertise__head">
       <div><p class="kicker reveal">Areas of expertise</p><h2 class="d2 reveal" id="exp-title">Ballast water and biofouling, from regulation to the ship.</h2></div>
@@ -497,7 +499,8 @@ home = head("Topography Consulting | Maritime Environmental Compliance",
   </div>
 </section>
 
-<section class="frames section--compact bg-paper" aria-labelledby="frames-title">
+<section class="frames section--compact bg-paper has-far" aria-labelledby="frames-title">
+  {FAR}
   <div class="wrap g12">
     <div class="frames__head reveal">
       <p class="kicker">Regulatory frameworks</p>
@@ -510,26 +513,17 @@ home = head("Topography Consulting | Maritime Environmental Compliance",
   </div>
 </section>
 
-<section class="why on-dark" data-why aria-labelledby="why-title">
-  {topo("peak", "why__topo")}
+<section class="why on-dark has-far" aria-labelledby="why-title">
+  {FAR}
   <div class="wrap">
     <header class="why__head">
       <p class="kicker reveal" id="why-title">Why Topography</p>
-      <blockquote class="why__quote reveal"><p class="hang">&ldquo;We&rsquo;ve done everything from the boiler suit to the business&nbsp;suit.&rdquo;</p></blockquote>
-      <p class="why__by reveal">Marcie Merksamer, founder</p>
+      <blockquote class="why__quote reveal"><p><span class="l"><span>&ldquo;We&rsquo;ve done everything from the</span></span> <span class="l"><span>boiler suit to the business&nbsp;suit.&rdquo;</span></span></p></blockquote>
+      <p class="why__sig reveal"><span class="why__face photo">{pic("marcie-merksamer", "", "64px", pos="50% 20%")}</span><span class="why__name"><strong>Marcie Merksamer</strong>Founder, Topography Consulting LLC</span></p>
     </header>
-    <div class="g12 why__body">
-      <figure class="why__photo">
-        <div class="photo rp">{pic(FOUNDER_PHOTO[0], "Marcie Merksamer", "(min-width: 900px) 40vw, 100vw", pos=FOUNDER_PHOTO[1])}</div>
-        {f'<figcaption class="caption">{FOUNDER_PHOTO[2]}</figcaption>' if FOUNDER_PHOTO[2] else ""}
-      </figure>
-      <div class="why__side">
-        <ol class="why__list" data-why-list>
-          <li class="why__route" aria-hidden="true"></li>{why_items}
-        </ol>
-        <p class="why__more"><a class="link" href="about.html">About Marcie {ARROW}</a></p>
-      </div>
-    </div>
+    <ol class="why__rows">{why_items}
+    </ol>
+    <p class="why__more reveal"><a class="link" href="about.html">About Marcie {ARROW}</a></p>
   </div>
 </section>
 
