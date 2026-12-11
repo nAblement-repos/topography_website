@@ -490,6 +490,7 @@ home = head("Topography Consulting | Maritime Environmental Compliance",
     <ul class="wrap">
       <li>26 years in ballast water management</li>
       <li>Participates at the International Maritime Organization</li>
+      <li>In-depth knowledge of chemical-based systems</li>
       <li>Clients worldwide</li>
     </ul>
   </div>
