@@ -402,12 +402,12 @@ EXPERTISE = [
     ("biofouling", "Biofouling Management", "hull-drydock-barge", "40% 55%",
      "A weathered hull in dry dock",
      "Preparing for international hull biofouling requirements as they develop."),
-    ("regulatory", "Regulatory Compliance", "container-port-aerial", "55% 50%",
-     "A container ship alongside a port terminal, seen from above",
-     "IMO, USCG, EPA, national, regional and classification society requirements."),
     ("programs", "Compliance Programs", "arctic-container-ship", "50% 55%",
      "A container ship working cargo beneath snow-covered mountains",
      "Programs, training and monitoring for ships, managed from scope to completion."),
+    ("approvals", "System Approvals", "container-port-aerial", "55% 50%",
+     "A container ship alongside a port terminal, seen from above",
+     "Approval support for ballast water management systems, including chemical-based systems."),
 ]
 
 exp_articles = "".join(f'''
@@ -458,7 +458,7 @@ home = head("Topography Consulting | Maritime Environmental Compliance",
   <div class="hero__legend">
     <ul class="wrap">
       <li>26 years in ballast water management</li>
-      <li>Represents BEMA at the International Maritime Organization</li>
+      <li>Participates at the International Maritime Organization</li>
       <li>Clients worldwide</li>
     </ul>
   </div>
@@ -528,12 +528,12 @@ SERVICE_DETAIL = [
     ("approvals", "System Approvals",
      "Approval support for ballast water management systems, including chemical-based systems.",
      ["Class and administration approvals", "Aquatic toxicology", "Disinfection by-product risk assessment",
-      "Dossiers and data analysis", "Onboard testing logistics"]),
+      "Dossiers and data analysis"]),
 ]
 SVC_TEXT = {
     "ballast-water": "Support for compliance with the ballast water requirements of the International Maritime Organization, the US Coast Guard, the US Environmental Protection Agency, national and regional authorities and ship classification societies.",
     "biofouling": "Hull biofouling is the other main route by which ships carry aquatic invasive species. Topography is involved in the development of international biofouling management regulations and brings more than two decades of ballast water experience to the work.",
-    "programs": "Environmental compliance programs for ships, from ballast water management plans and contingency planning to monitoring and crew training, managed with honesty and integrity and as efficiently as the work allows.",
+    "programs": "Environmental compliance programs for ships, from ballast water management plans and contingency planning to monitoring and crew training, delivered with honesty and integrity in the most efficient and cost-effective manner.",
     "approvals": "Approvals for ballast water management systems through classification societies and international administrations, with in-depth knowledge of chemical-based systems and the chemistry, aquatic toxicology and human health questions that come with them.",
 }
 
@@ -735,7 +735,7 @@ about = head("About Marcie Merksamer | Topography Consulting",
     {profile_svg()}
     <div class="ab-story__close reveal">
       <p>She plans her own explorations, on land and at sea, with paper maps and charts. Their lines also show that there is more than one way to reach a destination: over, under, around or through.</p>
-      <p>The compass at the centre of the Topography mark is personal as well. For Marcie it is a reminder to stay aligned and true to her own ethics, passions and direction.</p>
+      <p>The compass at the center of the Topography mark is personal as well. For Marcie it is a reminder to stay aligned and true to her own ethics, passions and direction.</p>
     </div>
   </div>
 </section>
@@ -846,12 +846,12 @@ credit_rows = "".join(
     f'<a href="{LICENCE_URL[lic]}">{lic}</a>, via Wikimedia Commons. Cropped and resized.</span></li>'
     for _f, title, author, lic, page in CREDITS)
 credits = head("Photography credits | Topography Consulting LLC",
-               "Sources and licences for the photographs used on the Topography Consulting LLC website.",
+               "Sources and licenses for the photographs used on the Topography Consulting LLC website.",
                "credits.html") + header("") + f'''
 <main id="main">
 <section class="page-hero on-dark">
   <div class="wrap g12"><div class="page-hero__copy"><h1 class="d1">Photography credits</h1>
-    <p class="lead">The portrait of Marcie Merksamer was supplied by her. All other photographs are used under the licences below.</p></div></div>
+    <p class="lead">The portrait of Marcie Merksamer was supplied by her. All other photographs are used under the licenses below.</p></div></div>
 </section>
 <section class="section bg-ivory">
   <div class="wrap"><ul class="credits">{credit_rows}</ul></div>
