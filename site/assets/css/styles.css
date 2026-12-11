@@ -1068,3 +1068,8 @@ html[data-cursor="glow"] .fade { display: none; }
     font-family: var(--display); font-size: var(--fs-h3); line-height: 1.4; color: var(--ink); }
   .ab-story__close.g12 > p + p { transition-delay: 120ms; }
 }
+
+/* Home hero: the strip of facts runs the full width of the page */
+.hero__legend ul { justify-content: space-between; gap: 1.5rem; }
+.hero__legend li { white-space: nowrap; }
+@media (max-width: 1279px) { .hero__legend li:nth-child(3) { display: none; } }
