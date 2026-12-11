@@ -447,7 +447,9 @@ section { position: relative; }
 .svc-toc__list a:hover .i-arrow { transform: translateX(4px); }
 @media (max-width: 999px) { .svc-toc__lead, .svc-toc__list { grid-column: 1 / -1; } .svc-toc__list { margin-top: 3rem; } }
 
-.svc { scroll-margin-top: calc(-1rem - 12px); }   /* the page already keeps the header clear (scroll-padding-top); land with the section right under it */
+.svc { scroll-margin-top: calc(-1rem - 12px); }
+/* sections whose picture sits inside the section's padding: land with the picture a short way under the header */
+.svc--offset, .svc--wide { scroll-margin-top: calc(2.75rem - 1rem - 12px - var(--section)); }   /* the page already keeps the header clear (scroll-padding-top); land with the section right under it */
 .svc__title { margin: 0 0 1.5rem; max-width: 12ch; }
 .svc__lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--ink); max-width: 40ch; margin: 0 0 1.5rem; }
 .svc__text { color: var(--ink-soft); max-width: 56ch; }
