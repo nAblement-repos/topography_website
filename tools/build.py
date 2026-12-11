@@ -195,7 +195,7 @@ def header(active):
 
 def topo(kind, cls=""):
     """Static contour signature drawn as a CSS mask (closing band and footer only)."""
-    return f'<div class="topo topo--{kind}{(" " + cls) if cls else ""}" aria-hidden="true"></div><i class="fade" data-fade aria-hidden="true"></i>'
+    return f'<div class="topo topo--{kind}{(" " + cls) if cls else ""}" aria-hidden="true"><i class="glow" data-fade aria-hidden="true"></i></div><i class="fade" data-fade aria-hidden="true"></i>'
 
 
 
@@ -441,10 +441,13 @@ why_items = "".join(f'''
       <li class="why__row g12 reveal"><p class="kicker why__label">{l}</p><h3 class="why__title">{t}</h3><p class="why__text">{d}</p></li>''' for l, t, d in WHY)
 
 # The hero's ring field carried down the page (placed and grown by main.js).
-FADE = '<i class="fade" data-fade aria-hidden="true"></i>'   # clears the contour lines around the cursor (main.js)
-FAR = f'<div class="far" data-far aria-hidden="true"><div class="far__art"></div>{FADE}<div class="far__cover"></div></div>'
+# Around the cursor the contour lines either clear (FADE, the default) or brighten (GLOW); both follow the
+# cursor in main.js and CSS shows one of them (html[data-cursor="glow"] selects the second).
+FADE = '<i class="fade" data-fade aria-hidden="true"></i>'
+GLOW = '<i class="glow" data-fade aria-hidden="true"></i>'
+FAR = f'<div class="far" data-far aria-hidden="true"><div class="far__art">{GLOW}</div>{FADE}<div class="far__cover"></div></div>'
 # Home footer: the rings close back into the logo above the closing invitation.
-FAR_END = (f'<div class="far far--end" data-far-end aria-hidden="true"><div class="far__art"></div><div class="far__cover"></div>'
+FAR_END = (f'<div class="far far--end" data-far-end aria-hidden="true"><div class="far__art">{GLOW}</div><div class="far__cover"></div>'
            f'<div class="far__front"></div>{FADE}<i class="far__port"></i></div>')
 
 home = head("Topography Consulting | Maritime Environmental Compliance",
@@ -716,7 +719,7 @@ about = head("About Marcie Merksamer | Topography Consulting",
 <section class="ab-hero on-dark" aria-labelledby="about-title">
   <div class="wrap">
     <div class="g12 ab-hero__grid">
-      <div class="ab-hero__field" aria-hidden="true"></div>{FADE}
+      <div class="ab-hero__field" aria-hidden="true">{GLOW}</div>{FADE}
       <div class="ab-hero__copy">
         <p class="kicker">Founder, Topography Consulting LLC</p>
         <h1 class="ab-hero__name" id="about-title"><span>Marcie</span> <span>Merksamer</span></h1>
@@ -776,9 +779,9 @@ about = head("About Marcie Merksamer | Topography Consulting",
   </div>
   </div>
   <div class="wrap">
-    <div class="ab-story__close reveal">
-      <p>She plans her own explorations, on land and at sea, with paper maps and charts. Their lines also show that there is more than one way to reach a destination: over, under, around or through.</p>
-      <p>The compass at the center of the Topography mark is personal as well. For Marcie it is a reminder to stay aligned and true to her own ethics, passions and direction.</p>
+    <div class="ab-story__close g12">
+      <p class="reveal">She plans her own explorations, on land and at sea, with paper maps and charts. Their lines also show that there is more than one way to reach a destination: over, under, around or through.</p>
+      <p class="reveal">The compass at the center of the Topography mark is personal as well. For Marcie it is a reminder to stay aligned and true to her own ethics, passions and direction.</p>
     </div>
   </div>
 </section>
