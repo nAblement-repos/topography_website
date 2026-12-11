@@ -645,7 +645,8 @@ services = head("Services | Ballast Water &amp; Biofouling Management Consulting
                 "Ballast water management (IMO BWM Convention, US Coast Guard, EPA Vessel General Permit), hull biofouling management, compliance programs and BWMS approvals for the maritime industry.",
                 "services.html") + header("services") + f'''
 <main id="main">
-<section class="page-hero page-hero--split on-dark" aria-labelledby="svc-title">
+<section class="page-hero page-hero--split page-hero--photo on-dark" aria-labelledby="svc-title">
+  <div class="page-hero__media" aria-hidden="true">{pic("pier-aerial", "", "100vw", eager=True, pos="50% 50%")}</div>
   <div class="wrap g12">
     <div class="page-hero__copy">
       <p class="kicker">Services</p>
@@ -654,7 +655,6 @@ services = head("Services | Ballast Water &amp; Biofouling Management Consulting
     <p class="lead page-hero__aside">Consulting for shipowners, technology developers, equipment manufacturers, maritime service providers and regulatory bodies.</p>
   </div>
 </section>
-<div class="band band--tall" data-parallax aria-hidden="true">{pic("pier-aerial", "", "100vw", eager=True, pos="50% 50%")}</div>
 
 <section class="svc-toc section bg-ivory" aria-label="Overview">
   <div class="wrap g12">
@@ -722,13 +722,14 @@ about = head("About Marcie Merksamer | Topography Consulting",
 <section class="ab-hero on-dark" aria-labelledby="about-title">
   <div class="wrap">
     <div class="g12 ab-hero__grid">
+      <div class="ab-hero__field" aria-hidden="true"></div>
       <div class="ab-hero__copy">
         <p class="kicker">Founder, Topography Consulting LLC</p>
         <h1 class="ab-hero__name" id="about-title"><span>Marcie</span> <span>Merksamer</span></h1>
         <p class="lead">An environmental biologist with 26 years of specialized experience in aquatic invasive species and ballast water management.</p>
       </div>
       <figure class="ab-hero__portrait">
-        <div class="photo">{pic("marcie-merksamer", "Portrait of Marcie Merksamer", "340px", eager=True)}</div>
+        <div class="photo">{pic("marcie-merksamer", "Portrait of Marcie Merksamer", "248px", eager=True)}</div>
       </figure>
     </div>
     <ul class="g12 ab-creds">

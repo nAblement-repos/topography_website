@@ -880,8 +880,12 @@ section { position: relative; }
 .far__port { position: absolute; left: var(--fx); top: var(--fy); width: 124px; height: 124px; margin: -62px 0 0 -62px; border: 1px solid var(--copper); border-radius: 50%;
   opacity: 0; transform: scale(1.7); transition: opacity 500ms var(--ease-out), transform 900ms var(--ease-out); }
 .far--end.is-arrived .far__port { opacity: .9; transform: none; transition-duration: 900ms, 1300ms; }
+/* the logo sits centred over the invitation, and that block is level with the heading beside it */
+.site-footer--home .site-footer__lead { align-items: center; }
+.site-footer--home .site-footer__invite { grid-column: 9 / span 4; justify-self: center; margin: 0; display: grid; justify-items: center; text-align: center; }
 .site-footer__invite p { margin: 0; }
-.site-footer__mark { display: block; width: 168px; height: auto; margin: 0 0 2.25rem; }
+.site-footer__mark { display: block; width: 168px; height: auto; margin: 0 0 2rem; }
+@media (max-width: 899px) { .site-footer--home .site-footer__invite { grid-column: 1 / -1; justify-self: start; justify-items: start; text-align: left; } }
 .site-footer--home .site-footer__brand p { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { .far__port, .far__front { display: none; } }
 .no-js .far { display: none; }
@@ -933,3 +937,37 @@ section { position: relative; }
 }
 @media (max-width: 899px) { .why__label { margin-bottom: .35rem; } }
 @media (prefers-reduced-motion: reduce) { .js .why__quote .l > span { transform: none !important; } .js .why__row::before { transform: none; } }
+
+/* =====================================================================
+   SERVICES and ABOUT page tops (11 Dec 2026)
+   Services: one full-screen photograph behind the heading, shaded the
+   same way as the home hero, in place of a navy block with a photo
+   strip under it. About: the hero's rings stand around the portrait,
+   and the portrait is shown at a size its file can hold.
+   ===================================================================== */
+.page-hero--photo { position: relative; display: grid; align-items: end; min-height: max(560px, 100vh); min-height: max(560px, 100svh);
+  padding-bottom: clamp(3.5rem, 6vw, 5.5rem); }
+.page-hero__media { position: absolute; inset: 0; z-index: -2; }
+.page-hero__media img { width: 100%; height: 100%; object-fit: cover; }
+.page-hero--photo::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(10, 30, 41, .72) 0, rgba(10, 30, 41, 0) 190px),
+    linear-gradient(90deg, rgba(10, 30, 41, .86) 0%, rgba(10, 30, 41, .58) 50%, rgba(10, 30, 41, .4) 100%),
+    linear-gradient(0deg, rgba(10, 30, 41, .9) 0%, rgba(10, 30, 41, 0) 62%); }
+.enter .page-hero__media { animation: hero-photo 1500ms var(--ease-out) both; }
+@keyframes hero-photo { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .enter .page-hero__media { animation: none !important; } }
+
+.ab-hero__grid { position: relative; }
+.ab-hero__portrait .photo { max-width: 248px; }
+.ab-hero__field { position: absolute; z-index: -1; right: -916px; bottom: -885px; width: 2080px; height: 2080px; pointer-events: none;
+  background: var(--sage); opacity: .16;
+  --rings: url("../img/contours-rings.svg") center / contain no-repeat;
+  --fade: radial-gradient(circle, #000 0, #000 30%, transparent 68%);
+  -webkit-mask: var(--rings), var(--fade); mask: var(--rings), var(--fade);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.enter .ab-hero__field { animation: field-in 1800ms var(--ease-out) 200ms both; }
+@keyframes field-in { from { opacity: 0; transform: scale(.94); } to { opacity: .16; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .enter .ab-hero__field { animation: none !important; } }
+@media (max-width: 899px) { .ab-hero__field { display: none; } }
+@media print { .ab-hero__field, .page-hero__media { display: none !important; } }
