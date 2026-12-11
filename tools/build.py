@@ -206,7 +206,7 @@ def svc_close():
   <div class="wrap g12">
     <h2 class="d2 svc-close__title reveal" id="svc-close-title">Find the right approach for your operations.</h2>
     <div class="svc-close__side reveal">
-      <p>Specialized consulting tailored to your vessels, regulatory requirements and operational priorities.</p>
+      <p>Quality service with honesty and integrity, in the most efficient and cost-effective manner.</p>
       <a class="btn btn--outline" href="contact.html">Contact Topography {ARROW}</a>
     </div>
   </div>
@@ -396,7 +396,7 @@ LICENCE_URL = {
 # HOME
 # =====================================================================
 # Founder photo on the home page: (image, object-position, caption or None)
-FOUNDER_PHOTO = ("marcie-merksamer", "50% 30%", None)
+FOUNDER_PHOTO = ("marcie-wmd-podium", "50% 40%", "Marcie speaking at the 2026 World Maritime Day Parallel Event, South Korea.")
 
 EXPERTISE = [
     ("ballast-water", "Ballast Water Management", "cargo-ship-aerial", "50% 40%",
@@ -433,6 +433,20 @@ FRAMEWORK_GROUPS = [
     ("United States", FRAMEWORKS[2:5]),
     ("National, regional and class", ["National and regional authorities", "Ship classification societies"]),
 ]
+
+# What clients get: her four points from the questionnaire, in her words.
+WHY = [
+    ("26 years of experience",
+     "In ballast water management and marine environmental compliance, from onboard service technician to global maritime regulatory expert."),
+    ("A participant at the IMO",
+     "Marcie participates at the International Maritime Organization and stays abreast of global regulatory developments in biosecurity."),
+    ("A global network",
+     "Connections across the regulatory and scientific communities, and a global network of service providers."),
+    ("Honesty and integrity",
+     "Quality service that supports clients in the most efficient and cost-effective manner."),
+]
+why_items = "".join(f'''
+          <li class="why__item" data-why-item><h3 class="d3">{t}</h3><p>{d}</p></li>''' for t, d in WHY)
 
 home = head("Topography Consulting | Maritime Environmental Compliance",
             "Ballast water management, biofouling management and maritime environmental compliance consulting. IMO, USCG and EPA expertise from an independent consultant with 26 years in the field.",
@@ -508,19 +522,25 @@ home = head("Topography Consulting | Maritime Environmental Compliance",
   </div>
 </section>
 
-<section class="founder section bg-sand" aria-labelledby="founder-title">
-  <div class="wrap g12">
-    <figure class="founder__photo reveal">
-      <div class="photo">{pic(FOUNDER_PHOTO[0], "Marcie Merksamer", "(min-width: 900px) 40vw, 100vw", pos=FOUNDER_PHOTO[1])}</div>
-      {f'<figcaption class="caption">{FOUNDER_PHOTO[2]}</figcaption>' if FOUNDER_PHOTO[2] else ""}
-    </figure>
-    <div class="founder__text reveal">
-      <p class="kicker">The founder</p>
-      <h2 class="d2" id="founder-title">Marcie Merksamer</h2>
-      <p class="statement founder__lead">From onboard service technician to global maritime regulatory expert.</p>
-      <p>Marcie has 26 years of experience in ballast water management and aquatic invasive species. She co-founded BEMA, the global association of the marine biosecurity industry, serves as its Secretary-General, and represents it on the delegation to the International Maritime Organization.</p>
-      <p>Topography is focused on quality service with honesty and integrity, supporting clients in the most efficient and cost-effective manner.</p>
-      <p><a class="link" href="about.html">About Marcie {ARROW}</a></p>
+<section class="why on-dark" data-why aria-labelledby="why-title">
+  {topo("peak", "why__topo")}
+  <div class="wrap">
+    <header class="why__head">
+      <p class="kicker reveal" id="why-title">Why Topography</p>
+      <blockquote class="why__quote reveal"><p class="hang">&ldquo;We&rsquo;ve done everything from the boiler suit to the business&nbsp;suit.&rdquo;</p></blockquote>
+      <p class="why__by reveal">Marcie Merksamer, founder</p>
+    </header>
+    <div class="g12 why__body">
+      <figure class="why__photo">
+        <div class="photo rp">{pic(FOUNDER_PHOTO[0], "Marcie Merksamer", "(min-width: 900px) 40vw, 100vw", pos=FOUNDER_PHOTO[1])}</div>
+        {f'<figcaption class="caption">{FOUNDER_PHOTO[2]}</figcaption>' if FOUNDER_PHOTO[2] else ""}
+      </figure>
+      <div class="why__side">
+        <ol class="why__list" data-why-list>
+          <li class="why__route" aria-hidden="true"></li>{why_items}
+        </ol>
+        <p class="why__more"><a class="link" href="about.html">About Marcie {ARROW}</a></p>
+      </div>
     </div>
   </div>
 </section>
@@ -553,7 +573,7 @@ SERVICE_DETAIL = [
 SVC_TEXT = {
     "ballast-water": "Support for compliance with the ballast water requirements of the International Maritime Organization, the US Coast Guard, the US Environmental Protection Agency, national and regional authorities and ship classification societies.",
     "biofouling": "Hull biofouling is the other main route by which ships carry aquatic invasive species. Topography is involved in the development of international biofouling management regulations and brings more than two decades of ballast water experience to the work.",
-    "programs": "Environmental compliance programs for ships, from ballast water management plans and contingency planning to monitoring and crew training, delivered with honesty and integrity in the most efficient and cost-effective manner.",
+    "programs": "Environmental compliance programs for ships, from ballast water management plans and contingency planning to monitoring and crew training.",
     "approvals": "Approvals for ballast water management systems through classification societies and international administrations, with in-depth knowledge of chemical-based systems and the chemistry, aquatic toxicology and human health questions that come with them.",
 }
 
@@ -641,7 +661,7 @@ services = head("Services | Ballast Water &amp; Biofouling Management Consulting
   <div class="wrap g12">
     <div class="svc-toc__lead reveal">
       <p class="statement">Support for achieving and maintaining compliance with global ballast water and biofouling management regulations.</p>
-      <p class="svc-toc__sub">Clients work with a specialist who participates at the International Maritime Organization, follows global biosecurity regulation as it develops, and has connections across the regulatory and scientific communities and a global network of service providers.</p>
+      <p class="svc-toc__sub">Clients work directly with a specialist who participates at the International Maritime Organization.</p>
       <p class="svc-toc__sub">Every engagement is scoped to the project and billed at an hourly consulting rate. There are no fixed packages.</p>
     </div>
     <ol class="svc-toc__list reveal">{svc_toc}</ol>

@@ -407,6 +407,33 @@
   }
 
   /* ------------------------------------------------------------------
+     Home, "Why Topography": the copper route draws down the list as it
+     passes through the viewport and each waypoint lights as the route
+     reaches it. Continuous both ways. Without script or with reduced
+     motion the route and all waypoints are simply shown.
+     ------------------------------------------------------------------ */
+  var whyList = document.querySelector("[data-why-list]");
+  if (whyList && !reduce) {
+    var whyItems = Array.prototype.slice.call(whyList.querySelectorAll("[data-why-item]"));
+    var whyLast = -1, whyTick = false;
+    whyList.classList.add("is-live");
+    var updateWhy = function () {
+      whyTick = false;
+      var r = whyList.getBoundingClientRect(), vh = window.innerHeight;
+      var p = clamp((vh * 0.7 - r.top) / Math.max(1, r.height * 0.9), 0, 1);
+      if (Math.abs(p - whyLast) < 0.002) return;
+      whyLast = p;
+      whyList.style.setProperty("--why-p", p.toFixed(3));
+      whyItems.forEach(function (it) {
+        it.classList.toggle("is-on", p > 0 && it.offsetTop / Math.max(1, r.height) <= p + 0.02);
+      });
+    };
+    window.addEventListener("scroll", function () { if (!whyTick) { whyTick = true; raf(updateWhy); } }, { passive: true });
+    window.addEventListener("resize", updateWhy);
+    updateWhy();
+  }
+
+  /* ------------------------------------------------------------------
      Contact form
      mode "email":    no form service configured yet; composes an email
                       in the visitor's mail app and says so plainly.

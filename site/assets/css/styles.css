@@ -847,16 +847,41 @@ section { position: relative; }
 }
 
 /* =====================================================================
-   HOME: founder (restored 11 Dec 2026)
+   HOME: why Topography (11 Dec 2026)
+   Her quote, her photograph, and the four things clients get as
+   waypoints on a copper route that draws as the visitor scrolls (the
+   same route colour as the logo animation in the hero). Without script
+   or with reduced motion the route and all four waypoints are shown.
    ===================================================================== */
-.founder .g12 { row-gap: 2.5rem; align-items: center; }
-.founder__photo { margin: 0; max-width: 460px; }
-.founder__photo .photo { aspect-ratio: 4 / 5; }
-.founder__text > * + * { margin-top: 1.25rem; }
-.founder__text .d2 { margin-top: .75rem; }
-.founder__lead { margin-top: 1.5rem; max-width: 22ch; }
-.founder__text p:not(.kicker):not(.statement) { max-width: 56ch; color: var(--ink-soft); }
+.why { position: relative; background: var(--deep-green); padding: var(--section) 0; }
+.why__topo { inset: 0 0 0 30%; --topo-c: var(--sage); --topo-o: .1; --topo-size: 1500px auto; --topo-pos: 80% 30%; --fx-l: 45%; --fx-r: 4%; --fy-t: 12%; --fy-b: 35%; }
+.why__head { margin-bottom: clamp(3rem, 6vw, 5.5rem); }
+.why__quote { margin: 0; }
+.why__quote p { font-family: var(--display); font-size: clamp(2rem, 1.1rem + 3.6vw, 4.5rem); line-height: 1.12; color: var(--on-dark); max-width: 19ch; margin: 0; text-wrap: balance; }
+.why__by { margin: 1.75rem 0 0; font-size: var(--fs-ui); color: var(--on-dark-soft); }
+.why__by::before { content: ""; display: inline-block; width: 2.5rem; height: 1px; margin: 0 1rem .3em 0; background: var(--copper); }
+.why__body { row-gap: 3rem; align-items: start; }
+.why__photo { margin: 0; }
+.why__photo .photo { aspect-ratio: 4 / 5; }
+.why__photo .caption { margin-top: 1rem; }
+.why__list { position: relative; list-style: none; margin: 0; padding: 0 0 0 2.75rem; }
+.why__list::before, .why__route { content: ""; position: absolute; left: 5px; top: .7rem; bottom: 0; width: 1px; }
+.why__list::before { background: var(--line-dark); }
+.why__route { left: 4.5px; width: 2px; background: var(--copper); transform-origin: 50% 0; transform: scaleY(var(--why-p, 1)); }
+.why__item { position: relative; padding: 0 0 clamp(2rem, 3.4vw, 3rem); }
+.why__item:last-of-type { padding-bottom: 0; }
+/* the route stops at the last waypoint */
+.why__item:last-of-type::after { content: ""; position: absolute; left: -2.75rem; top: calc(.45rem + 11px); bottom: -1px; width: 11px; background: var(--deep-green); }
+.why__item::before { content: ""; position: absolute; z-index: 1; left: -2.75rem; top: .45rem; width: 11px; height: 11px; border-radius: 50%;
+  border: 1px solid var(--copper); background: var(--copper); box-shadow: 0 0 0 5px var(--deep-green); transition: background-color 500ms var(--ease-out), transform 500ms var(--ease-out); }
+.why__item h3 { margin: 0 0 .6rem; color: var(--on-dark); }
+.why__item p { margin: 0; max-width: 46ch; color: var(--on-dark-soft); }
+.why__item h3, .why__item p { transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
+.js .why__list.is-live .why__item:not(.is-on)::before { background: var(--deep-green); transform: scale(.72); }
+.js .why__list.is-live .why__item:not(.is-on) h3, .js .why__list.is-live .why__item:not(.is-on) p { opacity: .28; transform: translateY(8px); }
+.why__more { margin: clamp(2rem, 3.4vw, 3rem) 0 0 2.75rem; }
 @media (min-width: 900px) {
-  .founder__photo { grid-column: 1 / span 5; }
-  .founder__text { grid-column: 7 / span 6; }
+  .why__photo { grid-column: 1 / span 5; }
+  .why__side { grid-column: 7 / span 6; padding-top: .5rem; }
 }
+@media (max-width: 899px) { .why__photo { max-width: 460px; } .why__topo { inset: 0; } }
