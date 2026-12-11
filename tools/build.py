@@ -242,16 +242,19 @@ def emerging_contours():
 def footer(lead=False):
     """Site footer. On the home page (lead=True) it opens with the closing invitation and the
     contour lines that emerge with scroll, so the end of the page is one composition."""
-    lead_html = f'''{emerging_contours()}
+    lead_html = f'''{FAR_END}
   <div class="wrap g12 site-footer__lead" data-emerge-root>
     <h2 class="site-footer__title reveal"><span>Independent expertise.</span> <span>Global perspective.</span></h2>
-    <p class="site-footer__invite reveal"><a class="arrow-link" href="contact.html"><span>Work with Topography</span>{ARROW}</a></p>
+    <div class="site-footer__invite">
+      <img class="site-footer__mark" src="assets/logo/Topography-Logo-White-Knockout.svg" alt="Topography Consulting LLC" width="168" height="146" loading="lazy" data-end-mark>
+      <p class="reveal"><a class="arrow-link" href="contact.html"><span>Work with Topography</span>{ARROW}</a></p>
+    </div>
   </div>'''
     return f'''<footer class="site-footer{' site-footer--home' if lead else ''}">
   {lead_html if lead else topo("band", "site-footer__topo")}
   <div class="wrap g12 site-footer__top">
     <div class="site-footer__brand">
-      <img src="assets/logo/Topography-Logo-White-Knockout.svg" alt="Topography Consulting LLC" width="152" height="132" loading="lazy">
+      {'' if lead else '<img src="assets/logo/Topography-Logo-White-Knockout.svg" alt="Topography Consulting LLC" width="152" height="132" loading="lazy">'}
       <p>Environmental Compliance Solutions</p>
     </div>
     <nav class="site-footer__nav" aria-label="Footer">
@@ -435,6 +438,9 @@ why_items = "".join(f'''
 
 # The hero's ring field carried down the page (placed and grown by main.js).
 FAR = '<div class="far" data-far aria-hidden="true"><div class="far__art"></div><div class="far__cover"></div></div>'
+# Home footer: the rings close back into the logo above the closing invitation.
+FAR_END = ('<div class="far far--end" data-far-end aria-hidden="true"><div class="far__art"></div><div class="far__cover"></div>'
+           '<div class="far__front"></div><i class="far__port"></i></div>')
 
 home = head("Topography Consulting | Maritime Environmental Compliance",
             "Ballast water management, biofouling management and maritime environmental compliance consulting. IMO, USCG and EPA expertise from an independent consultant with 26 years in the field.",
@@ -480,8 +486,7 @@ home = head("Topography Consulting | Maritime Environmental Compliance",
   </div>
 </section>
 
-<section class="expertise on-dark has-far" data-exp-root aria-labelledby="exp-title">
-  {FAR}
+<section class="expertise on-dark" data-exp-root aria-labelledby="exp-title">
   <div class="wrap">
     <header class="g12 expertise__head">
       <div><p class="kicker reveal">Areas of expertise</p><h2 class="d2 reveal" id="exp-title">Ballast water and biofouling, from regulation to the ship.</h2></div>
@@ -629,7 +634,8 @@ services = head("Services | Ballast Water &amp; Biofouling Management Consulting
                 "Ballast water management (IMO BWM Convention, US Coast Guard, EPA Vessel General Permit), hull biofouling management, compliance programs and BWMS approvals for the maritime industry.",
                 "services.html") + header("services") + f'''
 <main id="main">
-<section class="page-hero page-hero--split on-dark" aria-labelledby="svc-title">
+<section class="page-hero page-hero--split page-hero--photo on-dark" aria-labelledby="svc-title">
+  <div class="page-hero__media" aria-hidden="true">{pic("singapore-anchorage", "", "100vw", eager=True, pos="50% 30%")}</div>
   <div class="wrap g12">
     <div class="page-hero__copy">
       <p class="kicker">Services</p>
@@ -638,7 +644,6 @@ services = head("Services | Ballast Water &amp; Biofouling Management Consulting
     <p class="lead page-hero__aside">Consulting for shipowners, technology developers, equipment manufacturers, maritime service providers and regulatory bodies.</p>
   </div>
 </section>
-<div class="band band--tall" data-parallax aria-hidden="true">{pic("singapore-anchorage", "", "100vw", eager=True, pos="50% 22%")}</div>
 
 <section class="svc-toc section bg-ivory" aria-label="Overview">
   <div class="wrap g12">
@@ -706,13 +711,14 @@ about = head("About Marcie Merksamer | Topography Consulting",
 <section class="ab-hero on-dark" aria-labelledby="about-title">
   <div class="wrap">
     <div class="g12 ab-hero__grid">
+      <div class="ab-hero__field" aria-hidden="true"></div>
       <div class="ab-hero__copy">
         <p class="kicker">Founder, Topography Consulting LLC</p>
         <h1 class="ab-hero__name" id="about-title"><span>Marcie</span> <span>Merksamer</span></h1>
         <p class="lead">An environmental biologist with 26 years of specialized experience in aquatic invasive species and ballast water management.</p>
       </div>
       <figure class="ab-hero__portrait">
-        <div class="photo">{pic("marcie-merksamer", "Portrait of Marcie Merksamer", "340px", eager=True)}</div>
+        <div class="photo">{pic("marcie-merksamer", "Portrait of Marcie Merksamer", "248px", eager=True)}</div>
       </figure>
     </div>
     <ul class="g12 ab-creds">

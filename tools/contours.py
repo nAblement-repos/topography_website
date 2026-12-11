@@ -201,3 +201,43 @@ def far(name, W=3000, H=7600, cx=2000, cy=100, r0=1010, seed=23, cell=20, index_
     print(name, len(s) // 1024, "KB", len(levels), "levels")
 
 far("contours-far.svg")
+
+
+# ---------------------------------------------------------------------------
+# Home footer: the rings that close back into the footer logo. 1 unit = 1px.
+# The emblem sits at (cx, cy); the lines are tight around it
+# and open with distance, so the whole footer is covered before they close.
+# ---------------------------------------------------------------------------
+def close(name, W=3600, H=2000, cx=1900, cy=500, r0=64, seed=31, cell=10, index_every=5):
+    rng = np.random.default_rng(seed)
+    xs = np.arange(0, W + cell, cell, dtype=float); ys = np.arange(0, H + cell, cell, dtype=float)
+    X, Y = np.meshgrid(xs, ys)
+    R = np.hypot(X - cx, Y - cy)
+    noise = np.zeros_like(X)
+    for _ in range(8):
+        wl = rng.uniform(500, 1700, 2)
+        ph = rng.uniform(0, 2 * np.pi, 2)
+        noise += rng.uniform(0.5, 1.0) * np.sin(X * 2 * np.pi / wl[0] + ph[0]) * np.cos(Y * 2 * np.pi / wl[1] + ph[1])
+    amp = np.clip((R - r0) / 900, 0, 1) ** 1.3 * 110         # true circles at the emblem, terrain further out
+    Z = R + amp * noise
+    for (hx, hy, s, a) in [(700, 1100, 260, 210), (2900, 1250, 230, -170), (3000, 250, 200, 150)]:
+        Z -= a * np.exp(-(((X - hx) / s) ** 2 + ((Y - hy) / s) ** 2))
+    levels, r = [], float(r0)
+    while r < np.hypot(max(cx, W - cx), max(cy, H - cy)):
+        levels.append(r)
+        r += min(46.0, 10 + (r - r0) * 0.045)
+    minor, major = [], []
+    for k, lv in enumerate(levels):
+        for line in join(march(xs, ys, Z, lv)):
+            if len(line) < 8: continue
+            pts = chaikin(line[::2] + ([line[-1]] if (len(line) - 1) % 2 else []), 1)
+            q = [(round(x), round(y)) for x, y in pts]
+            d = f"M{q[0][0]} {q[0][1]}l" + " ".join(f"{b[0]-a[0]} {b[1]-a[1]}" for a, b in zip(q, q[1:]))
+            (major if k % index_every == 0 else minor).append(d)
+    s = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" fill="none" stroke="#B7C8BD" stroke-linecap="round" stroke-linejoin="round">'
+         f'<path stroke-width="1" d="{"".join(minor)}"/><path stroke-width="1.7" d="{"".join(major)}"/></svg>')
+    s = s.replace(" -", "-")
+    open(os.path.join(out, name), "w").write(s)
+    print(name, len(s) // 1024, "KB", len(levels), "levels")
+
+close("contours-close.svg")

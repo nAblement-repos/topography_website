@@ -454,6 +454,47 @@
   }
 
   /* ------------------------------------------------------------------
+     Home footer: the rings close back into the logo.
+     The page opens with the lines spreading out from the logo; it ends
+     with them drawing inward around the logo above the closing
+     invitation. --fr (the radius still showing) shrinks as the footer
+     scrolls into view and reverses on the way back up. A fine copper
+     ring settles round the emblem when the lines have closed.
+     ------------------------------------------------------------------ */
+  var endLayer = document.querySelector("[data-far-end]");
+  var endMark = document.querySelector("[data-end-mark]");
+  if (endLayer && endMark && !reduce) {
+    var end = { s0: 0, s1: 1, big: 0 }, endTick = false, endLast = -1;
+    var updateEnd = function () {
+      endTick = false;
+      var e = clamp((window.scrollY - end.s0) / Math.max(1, end.s1 - end.s0), 0, 1);
+      if (Math.abs(e - endLast) < 0.0015) return;
+      endLast = e;
+      endLayer.style.setProperty("--fr", (190 + (end.big - 190) * Math.pow(1 - e, 1.35)).toFixed(0) + "px");
+      endLayer.classList.toggle("is-arrived", e > 0.985);
+    };
+    var layoutEnd = function () {
+      var sy = window.scrollY, vw = document.documentElement.clientWidth;
+      var f = endLayer.getBoundingClientRect(), m = endMark.getBoundingClientRect();
+      var x = m.left + m.width * 0.497 - f.left, y = m.top + m.height * 0.365 - f.top;   // the emblem's centre
+      endLayer.style.setProperty("--fx", x.toFixed(1) + "px");
+      endLayer.style.setProperty("--fy", y.toFixed(1) + "px");
+      // from the footer entering at the bottom of the screen to the emblem reaching mid-screen
+      // (or the end of the page, whichever comes first), so the lines close while the logo is in view
+      var vh = window.innerHeight;
+      end.s0 = f.top + sy - vh;
+      end.s1 = Math.min(document.documentElement.scrollHeight - vh, f.top + sy + y - vh * 0.46);
+      end.big = Math.hypot(Math.max(x, vw - x), Math.max(y, f.height - y)) + 330;
+      endLast = -1; updateEnd();
+    };
+    var endRt;
+    window.addEventListener("scroll", function () { if (!endTick) { endTick = true; raf(updateEnd); } }, { passive: true });
+    window.addEventListener("resize", function () { clearTimeout(endRt); endRt = setTimeout(layoutEnd, 160); });
+    window.addEventListener("load", layoutEnd);
+    layoutEnd();
+  }
+
+  /* ------------------------------------------------------------------
      Contact form
      mode "email":    no form service configured yet; composes an email
                       in the visitor's mail app and says so plainly.
