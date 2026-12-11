@@ -407,30 +407,50 @@
   }
 
   /* ------------------------------------------------------------------
-     Home, "Why Topography": the copper route draws down the list as it
-     passes through the viewport and each waypoint lights as the route
-     reaches it. Continuous both ways. Without script or with reduced
-     motion the route and all waypoints are simply shown.
+     Home: the ring field carried down the page. Every [data-far] layer
+     shows the same artwork, placed so its origin is the emblem's centre
+     (--fx / --fy, in the layer's own coordinates). --fr is how far the
+     field has spread: it grows with scroll so the leading edge stays in
+     the lower part of the screen, directly below the emblem, and reaches
+     the far side of each section a little later. Continuous both ways.
+     Reduced motion: the layers are placed and the whole field is shown.
      ------------------------------------------------------------------ */
-  var whyList = document.querySelector("[data-why-list]");
-  if (whyList && !reduce) {
-    var whyItems = Array.prototype.slice.call(whyList.querySelectorAll("[data-why-item]"));
-    var whyLast = -1, whyTick = false;
-    whyList.classList.add("is-live");
-    var updateWhy = function () {
-      whyTick = false;
-      var r = whyList.getBoundingClientRect(), vh = window.innerHeight;
-      var p = clamp((vh * 0.7 - r.top) / Math.max(1, r.height * 0.9), 0, 1);
-      if (Math.abs(p - whyLast) < 0.002) return;
-      whyLast = p;
-      whyList.style.setProperty("--why-p", p.toFixed(3));
-      whyItems.forEach(function (it) {
-        it.classList.toggle("is-on", p > 0 && it.offsetTop / Math.max(1, r.height) <= p + 0.02);
+  var fars = Array.prototype.slice.call(document.querySelectorAll("[data-far]"));
+  if (fars.length && hero) {
+    var farC = { x: 0, y: 0 }, farLast = -1, farTick = false;
+    var updateFar = function () {
+      farTick = false;
+      if (reduce) return;
+      var vh = window.innerHeight, sy = window.scrollY;
+      var r = Math.max(0, sy + vh * 0.88 - farC.y);
+      if (Math.abs(r - farLast) < 0.5) return;
+      farLast = r;
+      fars.forEach(function (f) {
+        if (f._top < sy + vh * 1.5 && f._top + f._h > sy - vh * 0.5) f.style.setProperty("--fr", r.toFixed(0) + "px");
       });
     };
-    window.addEventListener("scroll", function () { if (!whyTick) { whyTick = true; raf(updateWhy); } }, { passive: true });
-    window.addEventListener("resize", updateWhy);
-    updateWhy();
+    var layoutFar = function () {
+      var sy = window.scrollY, h = hero.getBoundingClientRect(), m = mark && mark.getBoundingClientRect();
+      if (m && m.width) {
+        var vb = mark.viewBox.baseVal, k = m.width / vb.width;
+        farC.x = m.left + (EMBLEM.x - vb.x) * k; farC.y = m.top + sy + (EMBLEM.y - vb.y) * k;
+      } else {                                  // emblem hidden (short phones): where it would sit
+        var narrow = h.width < 900;
+        farC.x = h.left + h.width * (narrow ? 0.15 : 0.8); farC.y = h.top + sy + h.height * (narrow ? 0.32 : 0.45);
+      }
+      fars.forEach(function (f) {
+        var r = f.getBoundingClientRect();
+        f._top = r.top + sy; f._h = r.height;
+        f.style.setProperty("--fx", (farC.x - r.left).toFixed(1) + "px");
+        f.style.setProperty("--fy", (farC.y - f._top).toFixed(1) + "px");
+      });
+      farLast = -1; updateFar();
+    };
+    var farRt;
+    window.addEventListener("scroll", function () { if (!farTick) { farTick = true; raf(updateFar); } }, { passive: true });
+    window.addEventListener("resize", function () { clearTimeout(farRt); farRt = setTimeout(layoutFar, 140); });
+    window.addEventListener("load", layoutFar);
+    layoutFar();
   }
 
   /* ------------------------------------------------------------------

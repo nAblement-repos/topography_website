@@ -847,41 +847,72 @@ section { position: relative; }
 }
 
 /* =====================================================================
-   HOME: why Topography (11 Dec 2026)
-   Her quote, her photograph, and the four things clients get as
-   waypoints on a copper route that draws as the visitor scrolls (the
-   same route colour as the logo animation in the hero). Without script
-   or with reduced motion the route and all four waypoints are shown.
+   HOME: the ring field carried down the page (11 Dec 2026)
+   One artwork (contours-far.svg, 1 unit = 1px) placed in every section so
+   that its origin sits on the emblem in the hero; main.js sets --fx / --fy
+   (the emblem's centre in the section's own coordinates). The lines are
+   static. A cover in the section's own colour, with a round opening of
+   radius --fr centred on the emblem, hides what the field has not reached
+   yet; --fr grows with scroll, so the lines keep spreading outward from
+   the logo all the way down. Reduced motion: the whole field is shown.
    ===================================================================== */
-.why { position: relative; background: var(--deep-green); padding: var(--section) 0; }
-.why__topo { inset: 0 0 0 30%; --topo-c: var(--sage); --topo-o: .1; --topo-size: 1500px auto; --topo-pos: 80% 30%; --fx-l: 45%; --fx-r: 4%; --fy-t: 12%; --fy-b: 35%; }
-.why__head { margin-bottom: clamp(3rem, 6vw, 5.5rem); }
+.has-far { position: relative; isolation: isolate; }
+.far { --fx: 80%; --fy: -600px; --fr: 0px; position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.far__art { position: absolute; inset: 0; background: var(--far-c, var(--ocean)); opacity: var(--far-o, .12);
+  -webkit-mask: url("../img/contours-far.svg") no-repeat calc(var(--fx) - 2000px) calc(var(--fy) - 100px) / 3000px 7600px;
+          mask: url("../img/contours-far.svg") no-repeat calc(var(--fx) - 2000px) calc(var(--fy) - 100px) / 3000px 7600px; }
+.far__cover { position: absolute; inset: 0;
+  background: radial-gradient(circle at var(--fx) var(--fy), transparent max(0px, calc(var(--fr) - 340px)), var(--far-bg, var(--ivory)) max(1px, var(--fr))); }
+.intro .far { --far-bg: var(--ivory); --far-c: var(--ocean); --far-o: .12; }
+.frames .far { --far-bg: var(--paper); --far-c: var(--ocean); --far-o: .11; }
+.expertise .far { --far-bg: var(--navy); --far-c: var(--sage); --far-o: .1; }
+.why .far { --far-bg: var(--deep-green); --far-c: var(--sage); --far-o: .13; }
+.no-js .far { display: none; }
+@media (prefers-reduced-motion: reduce) { .far__cover { display: none; } }
+@media print { .far { display: none !important; } }
+
+/* =====================================================================
+   HOME: why Topography (11 Dec 2026)
+   Typography only, on the ring field: her line, her name, and the four
+   things clients get as full-width rows whose rules draw in.
+   ===================================================================== */
+.why { background: var(--deep-green); padding: var(--section) 0; }
 .why__quote { margin: 0; }
-.why__quote p { font-family: var(--display); font-size: clamp(2rem, 1.1rem + 3.6vw, 4.5rem); line-height: 1.12; color: var(--on-dark); max-width: 19ch; margin: 0; text-wrap: balance; }
-.why__by { margin: 1.75rem 0 0; font-size: var(--fs-ui); color: var(--on-dark-soft); }
-.why__by::before { content: ""; display: inline-block; width: 2.5rem; height: 1px; margin: 0 1rem .3em 0; background: var(--copper); }
-.why__body { row-gap: 3rem; align-items: start; }
-.why__photo { margin: 0; }
-.why__photo .photo { aspect-ratio: 4 / 5; }
-.why__photo .caption { margin-top: 1rem; }
-.why__list { position: relative; list-style: none; margin: 0; padding: 0 0 0 2.75rem; }
-.why__list::before, .why__route { content: ""; position: absolute; left: 5px; top: .7rem; bottom: 0; width: 1px; }
-.why__list::before { background: var(--line-dark); }
-.why__route { left: 4.5px; width: 2px; background: var(--copper); transform-origin: 50% 0; transform: scaleY(var(--why-p, 1)); }
-.why__item { position: relative; padding: 0 0 clamp(2rem, 3.4vw, 3rem); }
-.why__item:last-of-type { padding-bottom: 0; }
-/* the route stops at the last waypoint */
-.why__item:last-of-type::after { content: ""; position: absolute; left: -2.75rem; top: calc(.45rem + 11px); bottom: -1px; width: 11px; background: var(--deep-green); }
-.why__item::before { content: ""; position: absolute; z-index: 1; left: -2.75rem; top: .45rem; width: 11px; height: 11px; border-radius: 50%;
-  border: 1px solid var(--copper); background: var(--copper); box-shadow: 0 0 0 5px var(--deep-green); transition: background-color 500ms var(--ease-out), transform 500ms var(--ease-out); }
-.why__item h3 { margin: 0 0 .6rem; color: var(--on-dark); }
-.why__item p { margin: 0; max-width: 46ch; color: var(--on-dark-soft); }
-.why__item h3, .why__item p { transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
-.js .why__list.is-live .why__item:not(.is-on)::before { background: var(--deep-green); transform: scale(.72); }
-.js .why__list.is-live .why__item:not(.is-on) h3, .js .why__list.is-live .why__item:not(.is-on) p { opacity: .28; transform: translateY(8px); }
-.why__more { margin: clamp(2rem, 3.4vw, 3rem) 0 0 2.75rem; }
+.why__quote p { font-family: var(--display); font-size: clamp(2rem, 1.05rem + 3.9vw, 4.75rem); line-height: 1.12; color: var(--on-dark); max-width: none; margin: 0; }
+/* desktop: two set lines that rise from behind their own baseline, like the hero heading */
 @media (min-width: 900px) {
-  .why__photo { grid-column: 1 / span 5; }
-  .why__side { grid-column: 7 / span 6; padding-top: .5rem; }
+  .why__quote .l { display: block; clip-path: inset(0 -1em -.14em -1em); }
+  .why__quote .l > span { display: block; }
+  .why__quote .l:first-child > span { text-indent: -.42em; }
+  .js .why__quote.reveal { opacity: 1; transform: none; }
+  .js .why__quote .l > span { transform: translateY(118%); transition: transform 1300ms var(--ease-out); }
+  .js .why__quote .l:nth-child(2) > span { transition-delay: 130ms; }
+  .js .why__quote.is-in .l > span { transform: none; }
 }
-@media (max-width: 899px) { .why__photo { max-width: 460px; } .why__topo { inset: 0; } }
+/* phones: the quotation wraps naturally and rises as one block */
+@media (max-width: 899px) { .why__quote p { text-indent: -.42em; text-wrap: balance; } }
+.why__sig { display: flex; align-items: center; gap: 1.1rem; margin: clamp(2rem, 3.4vw, 3rem) 0 0; max-width: none; font-size: var(--fs-ui); line-height: 1.5; color: var(--on-dark-soft); }
+.why__face { flex: none; width: 56px; height: 70px; }
+.why__name strong { display: block; font-family: var(--display); font-weight: 400; font-size: 1.25rem; line-height: 1.3; color: var(--on-dark); }
+.why__rows { list-style: none; margin: clamp(3.5rem, 7vw, 6.5rem) 0 0; padding: 0; border-bottom: 1px solid var(--line-dark); }
+.why__row { position: relative; row-gap: .5rem; align-items: baseline; padding: clamp(1.6rem, 2.6vw, 2.4rem) 0 clamp(1.7rem, 2.8vw, 2.6rem); }
+.why__row::before, .why__row::after { content: ""; position: absolute; left: 0; top: 0; height: 1px; transform-origin: 0 50%; }
+.why__row::before { right: 0; background: var(--line-dark); }
+.why__row::after { width: 2.5rem; background: var(--copper); transition: width 600ms var(--ease-out); }
+.js .why__row::before { transform: scaleX(0); transition: transform 1500ms var(--ease-in-out) var(--d, 0ms); }
+.js .why__row.is-in::before { transform: none; }
+.why__label { margin: 0; }
+.why__title { font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 1.1rem + 1.35vw, 2.25rem); line-height: 1.16; color: var(--on-dark); margin: 0; transition: transform 600ms var(--ease-out); }
+.why__text { margin: 0; max-width: 44ch; font-size: var(--fs-ui); line-height: 1.65; color: var(--on-dark-soft); }
+.why__more { margin: clamp(2rem, 3.4vw, 3rem) 0 0; }
+@media (min-width: 900px) {
+  .why__label { grid-column: 1 / span 2; }
+  .why__title { grid-column: 3 / span 6; }
+  .why__text { grid-column: 9 / span 4; }
+}
+@media (hover: hover) and (min-width: 900px) {
+  .why__row:hover::after { width: 6rem; }
+  .why__row:hover .why__title { transform: translateX(.5rem); }
+}
+@media (max-width: 899px) { .why__label { margin-bottom: .35rem; } }
+@media (prefers-reduced-motion: reduce) { .js .why__quote .l > span { transform: none !important; } .js .why__row::before { transform: none; } }
