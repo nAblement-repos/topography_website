@@ -242,16 +242,19 @@ def emerging_contours():
 def footer(lead=False):
     """Site footer. On the home page (lead=True) it opens with the closing invitation and the
     contour lines that emerge with scroll, so the end of the page is one composition."""
-    lead_html = f'''{emerging_contours()}
+    lead_html = f'''{FAR_END}
   <div class="wrap g12 site-footer__lead" data-emerge-root>
     <h2 class="site-footer__title reveal"><span>Independent expertise.</span> <span>Global perspective.</span></h2>
-    <p class="site-footer__invite reveal"><a class="arrow-link" href="contact.html"><span>Work with Topography</span>{ARROW}</a></p>
+    <div class="site-footer__invite">
+      <img class="site-footer__mark" src="assets/logo/Topography-Logo-White-Knockout.svg" alt="Topography Consulting LLC" width="168" height="146" loading="lazy" data-end-mark>
+      <p class="reveal"><a class="arrow-link" href="contact.html"><span>Work with Topography</span>{ARROW}</a></p>
+    </div>
   </div>'''
     return f'''<footer class="site-footer{' site-footer--home' if lead else ''}">
   {lead_html if lead else topo("band", "site-footer__topo")}
   <div class="wrap g12 site-footer__top">
     <div class="site-footer__brand">
-      <img src="assets/logo/Topography-Logo-White-Knockout.svg" alt="Topography Consulting LLC" width="152" height="132" loading="lazy">
+      {'' if lead else '<img src="assets/logo/Topography-Logo-White-Knockout.svg" alt="Topography Consulting LLC" width="152" height="132" loading="lazy">'}
       <p>Environmental Compliance Solutions</p>
     </div>
     <nav class="site-footer__nav" aria-label="Footer">
@@ -447,6 +450,9 @@ why_items = "".join(f'''
 
 # The hero's ring field carried down the page (placed and grown by main.js).
 FAR = '<div class="far" data-far aria-hidden="true"><div class="far__art"></div><div class="far__cover"></div></div>'
+# Home footer: the rings close back into the logo above the closing invitation.
+FAR_END = ('<div class="far far--end" data-far-end aria-hidden="true"><div class="far__art"></div><div class="far__cover"></div>'
+           '<div class="far__front"></div><i class="far__port"></i></div>')
 
 home = head("Topography Consulting | Maritime Environmental Compliance",
             "Ballast water management, biofouling management and maritime environmental compliance consulting. IMO, USCG and EPA expertise from an independent consultant with 26 years in the field.",
@@ -492,8 +498,7 @@ home = head("Topography Consulting | Maritime Environmental Compliance",
   </div>
 </section>
 
-<section class="expertise on-dark has-far" data-exp-root aria-labelledby="exp-title">
-  {FAR}
+<section class="expertise on-dark" data-exp-root aria-labelledby="exp-title">
   <div class="wrap">
     <header class="g12 expertise__head">
       <div><p class="kicker reveal">Areas of expertise</p><h2 class="d2 reveal" id="exp-title">Ballast water and biofouling, from regulation to the ship.</h2></div>

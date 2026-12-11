@@ -865,8 +865,25 @@ section { position: relative; }
   background: radial-gradient(circle at var(--fx) var(--fy), transparent max(0px, calc(var(--fr) - 340px)), var(--far-bg, var(--ivory)) max(1px, var(--fr))); }
 .intro .far { --far-bg: var(--ivory); --far-c: var(--ocean); --far-o: .12; }
 .frames .far { --far-bg: var(--paper); --far-c: var(--ocean); --far-o: .11; }
-.expertise .far { --far-bg: var(--navy); --far-c: var(--sage); --far-o: .1; }
 .why .far { --far-bg: var(--deep-green); --far-c: var(--sage); --far-o: .13; }
+/* Home footer: the rings close back into the logo above the closing invitation (--fr shrinks with scroll). */
+.site-footer .far--end { --far-bg: var(--abyss); --far-c: var(--sage); --far-o: .2; --fx: 72%; --fy: 150px; --fr: 4000px;
+  --close: url("../img/contours-close.svg") no-repeat calc(var(--fx) - 1900px) calc(var(--fy) - 500px) / 3600px 2000px; }
+.far--end .far__art { -webkit-mask: var(--close); mask: var(--close); }
+.far--end .far__cover { background: radial-gradient(circle at var(--fx) var(--fy), transparent max(0px, calc(var(--fr) - 300px)), var(--far-bg) max(1px, var(--fr))); }
+/* the closing front: the lines brighten in a band at the edge as it draws in */
+.far__front { position: absolute; inset: 0; background: var(--sage); opacity: .5;
+  --band: radial-gradient(circle at var(--fx) var(--fy), transparent max(0px, calc(var(--fr) - 330px)), #000 max(1px, calc(var(--fr) - 210px)), transparent max(2px, calc(var(--fr) - 60px)));
+  -webkit-mask: var(--close), var(--band); mask: var(--close), var(--band);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+/* a fine copper ring settles round the emblem once the lines have closed */
+.far__port { position: absolute; left: var(--fx); top: var(--fy); width: 124px; height: 124px; margin: -62px 0 0 -62px; border: 1px solid var(--copper); border-radius: 50%;
+  opacity: 0; transform: scale(1.7); transition: opacity 500ms var(--ease-out), transform 900ms var(--ease-out); }
+.far--end.is-arrived .far__port { opacity: .9; transform: none; transition-duration: 900ms, 1300ms; }
+.site-footer__invite p { margin: 0; }
+.site-footer__mark { display: block; width: 168px; height: auto; margin: 0 0 2.25rem; }
+.site-footer--home .site-footer__brand p { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .far__port, .far__front { display: none; } }
 .no-js .far { display: none; }
 @media (prefers-reduced-motion: reduce) { .far__cover { display: none; } }
 @media print { .far { display: none !important; } }
