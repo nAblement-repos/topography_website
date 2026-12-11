@@ -144,12 +144,12 @@
       var sm = function (a, b, v) { var t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
       var vis = sm(H * 0.1, H * 0.5, y) * (1 - sm(H * 0.7, H * 0.7 + ih * 0.75, y));
       introRings.style.setProperty("--r", r.toFixed(1) + "px");
-      introField.style.setProperty("--ring-i", (0.13 * vis).toFixed(3));
+      introField.style.setProperty("--ring-i", (0.117 * vis).toFixed(3));
     }
     // Ease the whole field out as the hero leaves the screen (smoothstep from
     // 35% to 100% of the hero's scroll range): no visibility switch, no jump.
     var q = clamp((window.scrollY / Math.max(1, hero.offsetHeight) - 0.35) / 0.65, 0, 1);
-    rings.style.setProperty("--ring-o", (0.26 * (1 - q * q * (3 - 2 * q))).toFixed(3));
+    rings.style.setProperty("--ring-o", (0.234 * (1 - q * q * (3 - 2 * q))).toFixed(3));
   }
 
   function tween(ms, fn, done) {
@@ -425,8 +425,15 @@
       var r = Math.max(0, sy + vh * 0.88 - farC.y);
       if (Math.abs(r - farLast) < 0.5) return;
       farLast = r;
-      fars.forEach(function (f) {
+      // where a section pins a stage to the screen, its lines hold still with the stage
+      var holds = fars.map(function (f) {
+        if (!f._pin) return 0;
+        var hd = f._pin.getBoundingClientRect().top - (f._top - sy) - f._base;
+        return hd > 0.5 ? hd : 0;
+      });
+      fars.forEach(function (f, i) {
         if (f._top < sy + vh * 1.5 && f._top + f._h > sy - vh * 0.5) f.style.setProperty("--fr", r.toFixed(0) + "px");
+        if (f._pin) f.style.setProperty("--hold", holds[i].toFixed(1) + "px");
       });
     };
     var layoutFar = function () {
@@ -443,6 +450,19 @@
         f._top = r.top + sy; f._h = r.height;
         f.style.setProperty("--fx", (farC.x - r.left).toFixed(1) + "px");
         f.style.setProperty("--fy", (farC.y - f._top).toFixed(1) + "px");
+        // a pinned (sticky) stage beside this layer, and where it sits in the section before it pins
+        f._pin = null;
+        Array.prototype.forEach.call(f.parentNode.children, function (k) {
+          if (k === f || f._pin) return;
+          [k].concat(Array.prototype.slice.call(k.children)).forEach(function (el) {
+            if (!f._pin && getComputedStyle(el).position === "sticky" && el.offsetHeight > window.innerHeight * 0.6) f._pin = el;
+          });
+        });
+        if (f._pin) {
+          f._pin.style.position = "static";
+          f._base = f._pin.getBoundingClientRect().top - r.top;
+          f._pin.style.position = "";
+        } else f.style.removeProperty("--hold");
       });
       farLast = -1; updateFar();
     };
