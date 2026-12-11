@@ -1049,3 +1049,22 @@ section { position: relative; }
   .is-scrub .profile__feat.is-focus h3, .is-scrub .profile__feat.is-focus p,
   .is-scrub.is-all .profile__feat h3, .is-scrub.is-all .profile__feat p { opacity: 1; transform: none; }
 }
+
+/* Cursor over contour lines, second mode: the lines brighten instead of clearing (html[data-cursor="glow"]). */
+.glow { position: absolute; left: 0; top: 0; width: 620px; height: 620px; margin: -310px 0 0 -310px; pointer-events: none; opacity: 0; display: none;
+  background: radial-gradient(circle closest-side, var(--far-c, var(--topo-c, var(--sage))) 0, transparent 100%);
+  transform: translate3d(-2000px, -2000px, 0); transition: opacity 500ms var(--ease-out); }
+html[data-cursor="glow"] .glow { display: block; }
+html[data-cursor="glow"] .fade { display: none; }
+.glow.is-on { opacity: .5; }
+.bg-ivory .glow, .bg-paper .glow, .intro .glow, .frames .glow, .closing .glow { opacity: 0; }
+.bg-ivory .glow.is-on, .bg-paper .glow.is-on, .intro .glow.is-on, .frames .glow.is-on, .closing .glow.is-on { opacity: .4; }
+@media print { .glow { display: none !important; } }
+
+/* About: the two closing paragraphs of the story stand side by side across the page, each under a rule */
+@media (min-width: 900px) {
+  .ab-story__close.g12 { max-width: none; text-align: left; margin-left: 0; margin-right: 0; row-gap: 2rem; }
+  .ab-story__close.g12 > p { grid-column: span 6; max-width: 46ch; margin: 0; padding-top: 1.5rem; border-top: 1px solid var(--line-strong);
+    font-family: var(--display); font-size: var(--fs-h3); line-height: 1.4; color: var(--ink); }
+  .ab-story__close.g12 > p + p { transition-delay: 120ms; }
+}
